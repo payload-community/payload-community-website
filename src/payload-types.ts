@@ -75,6 +75,9 @@ export interface Config {
     media: Media;
     pages: Page;
     sources: Source;
+    contributors: Contributor;
+    'contribution-repositories': ContributionRepository;
+    contributions: Contribution;
     users: User;
     redirects: Redirect;
     'payload-kv': PayloadKv;
@@ -98,6 +101,9 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     sources: SourcesSelect<false> | SourcesSelect<true>;
+    contributors: ContributorsSelect<false> | ContributorsSelect<true>;
+    'contribution-repositories': ContributionRepositoriesSelect<false> | ContributionRepositoriesSelect<true>;
+    contributions: ContributionsSelect<false> | ContributionsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -819,6 +825,175 @@ export interface CollectionListBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contributors".
+ */
+export interface Contributor {
+  id: string;
+  githubId: string;
+  login: string;
+  avatarUrl?: string | null;
+  lastContributionAt?: string | null;
+  /**
+   * Hide from public listings (GDPR opt-out). Sync still updates the stored data.
+   */
+  hidden?: boolean | null;
+  isMember?: boolean | null;
+  user?: (string | null) | User;
+  stats?: {
+    ecosystem?: {
+      w1?: {
+        score?: number | null;
+        commits?: number | null;
+        pullRequests?: number | null;
+        reviews?: number | null;
+        projects?: number | null;
+      };
+      m1?: {
+        score?: number | null;
+        commits?: number | null;
+        pullRequests?: number | null;
+        reviews?: number | null;
+        projects?: number | null;
+      };
+      m3?: {
+        score?: number | null;
+        commits?: number | null;
+        pullRequests?: number | null;
+        reviews?: number | null;
+        projects?: number | null;
+      };
+      y1?: {
+        score?: number | null;
+        commits?: number | null;
+        pullRequests?: number | null;
+        reviews?: number | null;
+        projects?: number | null;
+      };
+      all?: {
+        score?: number | null;
+        commits?: number | null;
+        pullRequests?: number | null;
+        reviews?: number | null;
+        projects?: number | null;
+      };
+    };
+    core?: {
+      w1?: {
+        score?: number | null;
+        commits?: number | null;
+        pullRequests?: number | null;
+        reviews?: number | null;
+      };
+      m1?: {
+        score?: number | null;
+        commits?: number | null;
+        pullRequests?: number | null;
+        reviews?: number | null;
+      };
+      m3?: {
+        score?: number | null;
+        commits?: number | null;
+        pullRequests?: number | null;
+        reviews?: number | null;
+      };
+      y1?: {
+        score?: number | null;
+        commits?: number | null;
+        pullRequests?: number | null;
+        reviews?: number | null;
+      };
+      all?: {
+        score?: number | null;
+        commits?: number | null;
+        pullRequests?: number | null;
+        reviews?: number | null;
+      };
+    };
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contribution-repositories".
+ */
+export interface ContributionRepository {
+  id: string;
+  fullName: string;
+  scope: 'ecosystem' | 'core';
+  plugin?: (string | null) | Plugin;
+  /**
+   * Left the scan set (hidden, unpublished or fork). Contributions are kept.
+   */
+  excluded?: boolean | null;
+  headOid?: string | null;
+  mergedPrCount?: number | null;
+  lastSyncedAt?: string | null;
+  lastFullSyncAt?: string | null;
+  lastSyncStatus?: ('success' | 'pending' | 'failed' | 'missing') | null;
+  lastSyncError?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contributions".
+ */
+export interface Contribution {
+  id: string;
+  contributor: string | Contributor;
+  repository: string | ContributionRepository;
+  scope: 'ecosystem' | 'core';
+  plugin?: (string | null) | Plugin;
+  /**
+   * Sparse weekly buckets [{w,c,p,r}].
+   */
+  weeks?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  totals?: {
+    w1?: {
+      score?: number | null;
+      commits?: number | null;
+      pullRequests?: number | null;
+      reviews?: number | null;
+    };
+    m1?: {
+      score?: number | null;
+      commits?: number | null;
+      pullRequests?: number | null;
+      reviews?: number | null;
+    };
+    m3?: {
+      score?: number | null;
+      commits?: number | null;
+      pullRequests?: number | null;
+      reviews?: number | null;
+    };
+    y1?: {
+      score?: number | null;
+      commits?: number | null;
+      pullRequests?: number | null;
+      reviews?: number | null;
+    };
+    all?: {
+      score?: number | null;
+      commits?: number | null;
+      pullRequests?: number | null;
+      reviews?: number | null;
+    };
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -999,6 +1174,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'sources';
         value: string | Source;
+      } | null)
+    | ({
+        relationTo: 'contributors';
+        value: string | Contributor;
+      } | null)
+    | ({
+        relationTo: 'contribution-repositories';
+        value: string | ContributionRepository;
+      } | null)
+    | ({
+        relationTo: 'contributions';
+        value: string | Contribution;
       } | null)
     | ({
         relationTo: 'users';
@@ -1537,6 +1724,193 @@ export interface SourcesSelect<T extends boolean = true> {
   lastSyncStatus?: T;
   lastSyncError?: T;
   lastSyncStats?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contributors_select".
+ */
+export interface ContributorsSelect<T extends boolean = true> {
+  githubId?: T;
+  login?: T;
+  avatarUrl?: T;
+  lastContributionAt?: T;
+  hidden?: T;
+  isMember?: T;
+  user?: T;
+  stats?:
+    | T
+    | {
+        ecosystem?:
+          | T
+          | {
+              w1?:
+                | T
+                | {
+                    score?: T;
+                    commits?: T;
+                    pullRequests?: T;
+                    reviews?: T;
+                    projects?: T;
+                  };
+              m1?:
+                | T
+                | {
+                    score?: T;
+                    commits?: T;
+                    pullRequests?: T;
+                    reviews?: T;
+                    projects?: T;
+                  };
+              m3?:
+                | T
+                | {
+                    score?: T;
+                    commits?: T;
+                    pullRequests?: T;
+                    reviews?: T;
+                    projects?: T;
+                  };
+              y1?:
+                | T
+                | {
+                    score?: T;
+                    commits?: T;
+                    pullRequests?: T;
+                    reviews?: T;
+                    projects?: T;
+                  };
+              all?:
+                | T
+                | {
+                    score?: T;
+                    commits?: T;
+                    pullRequests?: T;
+                    reviews?: T;
+                    projects?: T;
+                  };
+            };
+        core?:
+          | T
+          | {
+              w1?:
+                | T
+                | {
+                    score?: T;
+                    commits?: T;
+                    pullRequests?: T;
+                    reviews?: T;
+                  };
+              m1?:
+                | T
+                | {
+                    score?: T;
+                    commits?: T;
+                    pullRequests?: T;
+                    reviews?: T;
+                  };
+              m3?:
+                | T
+                | {
+                    score?: T;
+                    commits?: T;
+                    pullRequests?: T;
+                    reviews?: T;
+                  };
+              y1?:
+                | T
+                | {
+                    score?: T;
+                    commits?: T;
+                    pullRequests?: T;
+                    reviews?: T;
+                  };
+              all?:
+                | T
+                | {
+                    score?: T;
+                    commits?: T;
+                    pullRequests?: T;
+                    reviews?: T;
+                  };
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contribution-repositories_select".
+ */
+export interface ContributionRepositoriesSelect<T extends boolean = true> {
+  fullName?: T;
+  scope?: T;
+  plugin?: T;
+  excluded?: T;
+  headOid?: T;
+  mergedPrCount?: T;
+  lastSyncedAt?: T;
+  lastFullSyncAt?: T;
+  lastSyncStatus?: T;
+  lastSyncError?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contributions_select".
+ */
+export interface ContributionsSelect<T extends boolean = true> {
+  contributor?: T;
+  repository?: T;
+  scope?: T;
+  plugin?: T;
+  weeks?: T;
+  totals?:
+    | T
+    | {
+        w1?:
+          | T
+          | {
+              score?: T;
+              commits?: T;
+              pullRequests?: T;
+              reviews?: T;
+            };
+        m1?:
+          | T
+          | {
+              score?: T;
+              commits?: T;
+              pullRequests?: T;
+              reviews?: T;
+            };
+        m3?:
+          | T
+          | {
+              score?: T;
+              commits?: T;
+              pullRequests?: T;
+              reviews?: T;
+            };
+        y1?:
+          | T
+          | {
+              score?: T;
+              commits?: T;
+              pullRequests?: T;
+              reviews?: T;
+            };
+        all?:
+          | T
+          | {
+              score?: T;
+              commits?: T;
+              pullRequests?: T;
+              reviews?: T;
+            };
+      };
   updatedAt?: T;
   createdAt?: T;
 }

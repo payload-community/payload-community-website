@@ -5,6 +5,9 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { Builds } from './collections/Builds'
+import { ContributionRepositories } from './collections/ContributionRepositories'
+import { Contributions } from './collections/Contributions'
+import { Contributors } from './collections/Contributors'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Plugins } from './collections/Plugins'
@@ -60,7 +63,20 @@ export default buildConfig({
   db: mongooseAdapter({
     url: process.env.DATABASE_URI || '',
   }),
-  collections: [Posts, Resources, Plugins, Builds, PostMedia, Media, Pages, Sources, Users],
+  collections: [
+    Posts,
+    Resources,
+    Plugins,
+    Builds,
+    PostMedia,
+    Media,
+    Pages,
+    Sources,
+    Contributors,
+    ContributionRepositories,
+    Contributions,
+    Users,
+  ],
   cors: [getServerSideURL()].filter(Boolean),
   email: emailAdapter,
   endpoints: [moderationEndpoint, syncEndpoint],
