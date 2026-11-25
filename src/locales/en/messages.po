@@ -62,10 +62,20 @@ msgstr "All builds"
 msgid "All news"
 msgstr "All news"
 
+#. Filter option
+#: src/website/contributors/labels.ts
+msgid "All organizations"
+msgstr "All organizations"
+
 #. Back link on a plugin page
 #: src/app/(frontend)/plugins/[slug]/page.tsx
 msgid "All plugins"
 msgstr "All plugins"
+
+#. Filter option
+#: src/website/contributors/labels.ts
+msgid "All projects"
+msgstr "All projects"
 
 #. Back link on a resource page
 #: src/app/(frontend)/resources/[slug]/page.tsx
@@ -81,6 +91,11 @@ msgstr "All sources"
 #: src/website/listing/copy.ts
 msgid "All tags"
 msgstr "All tags"
+
+#. Contribution period filter
+#: src/website/contributors/labels.ts
+msgid "All time"
+msgstr "All time"
 
 #. Filter option: no GitHub topic filter
 #: src/website/listing/copy.ts
@@ -182,6 +197,11 @@ msgstr "Clear"
 msgid "Close"
 msgstr "Close"
 
+#. Contribution stat label
+#: src/website/contributors/labels.ts
+msgid "Commits"
+msgstr "Commits"
+
 #. Resource type: a community space such as a forum
 #: src/website/labels.ts
 msgid "Community"
@@ -193,10 +213,18 @@ msgctxt "Site wordmark"
 msgid "Community"
 msgstr "Community"
 
+#: src/website/contributors/labels.ts
+msgid "Companies and groups in the Payload community, ranked by the combined ecosystem contributions of their members."
+msgstr "Companies and groups in the Payload community, ranked by the combined ecosystem contributions of their members."
+
 #. Button: link a GitHub/Google account, e.g. 'Connect GitHub'
 #: src/app/(frontend)/account/page.tsx
 msgid "Connect {providerName}"
 msgstr "Connect {providerName}"
+
+#: src/website/contributors/labels.ts
+msgid "Connect GitHub to count your contributions"
+msgstr "Connect GitHub to count your contributions"
 
 #. Status of a linked GitHub/Google account
 #: src/app/(frontend)/account/page.tsx
@@ -217,6 +245,20 @@ msgstr "Connected as {githubLogin}"
 #: src/website/auth/components.tsx
 msgid "Continue with {name}"
 msgstr "Continue with {name}"
+
+#. Page title
+#: src/website/contributors/labels.ts
+msgid "Contributions to Payload core"
+msgstr "Contributions to Payload core"
+
+#: src/website/contributors/labels.ts
+msgid "Contributions to the official Payload repository. These do not count toward the ecosystem ranking."
+msgstr "Contributions to the official Payload repository. These do not count toward the ecosystem ranking."
+
+#. Page title: contributor ranking
+#: src/website/contributors/labels.ts
+msgid "Contributors"
+msgstr "Contributors"
 
 #. Cookie settings dialog title
 #. Footer link that reopens the cookie settings dialog
@@ -244,6 +286,11 @@ msgstr "Copy"
 msgid "Copy the install command for {packageName}"
 msgstr "Copy the install command for {packageName}"
 
+#. Secondary org rating from core contributions
+#: src/website/contributors/labels.ts
+msgid "Core"
+msgstr "Core"
+
 #. Resource type
 #: src/website/labels.ts
 msgid "Course"
@@ -258,6 +305,11 @@ msgstr "Create account"
 #: src/app/(frontend)/sign-up/page.tsx
 msgid "Create an account"
 msgstr "Create an account"
+
+#. Button to create an organization
+#: src/website/contributors/labels.ts
+msgid "Create organization"
+msgstr "Create organization"
 
 #. Plugin card: when the plugin was created
 #: src/website/cards.tsx
@@ -320,6 +372,16 @@ msgstr "Docs, courses, videos, tools and other resources for learning and buildi
 #: src/app/(frontend)/news/[slug]/page.tsx
 msgid "Draft preview: this version is not published."
 msgstr "Draft preview: this version is not published."
+
+#. Contributors page tab
+#: src/website/contributors/labels.ts
+msgid "Ecosystem"
+msgstr "Ecosystem"
+
+#. Link to edit the organization in the admin
+#: src/app/(frontend)/organizations/[slug]/MembershipButton.tsx
+msgid "Edit"
+msgstr "Edit"
 
 #. Form field label
 #. Form field label
@@ -395,6 +457,11 @@ msgstr "If an account with this email is waiting for activation, we sent a new a
 msgid "Included changes"
 msgstr "Included changes"
 
+#. Join organization button
+#: src/website/contributors/labels.ts
+msgid "Join"
+msgstr "Join"
+
 #: src/app/(frontend)/sign-up/page.tsx
 msgid "Join the community to submit news, resources, plugins and builds. Moderators review every submission before it is published."
 msgstr "Join the community to submit news, resources, plugins and builds. Moderators review every submission before it is published."
@@ -403,10 +470,20 @@ msgstr "Join the community to submit news, resources, plugins and builds. Modera
 msgid "Join with GitHub, Google or email to submit news, resources, plugins and builds."
 msgstr "Join with GitHub, Google or email to submit news, resources, plugins and builds."
 
+#. Contribution period filter
+#: src/website/contributors/labels.ts
+msgid "Last 3 months"
+msgstr "Last 3 months"
+
 #. Plugin page fact: last code push on GitHub
 #: src/website/detail-labels.ts
 msgid "Last code update"
 msgstr "Last code update"
+
+#. Contribution period filter
+#: src/website/contributors/labels.ts
+msgid "Last month"
+msgstr "Last month"
 
 #. Plugin page fact: when the latest npm version was published
 #: src/website/detail-labels.ts
@@ -418,10 +495,25 @@ msgstr "Last published"
 msgid "Last updated"
 msgstr "Last updated"
 
+#. Contribution period filter
+#: src/website/contributors/labels.ts
+msgid "Last week"
+msgstr "Last week"
+
+#. Contribution period filter
+#: src/website/contributors/labels.ts
+msgid "Last year"
+msgstr "Last year"
+
 #. Plugin page fact: latest npm version
 #: src/website/detail-labels.ts
 msgid "Latest version"
 msgstr "Latest version"
+
+#. Leave organization button
+#: src/website/contributors/labels.ts
+msgid "Leave"
+msgstr "Leave"
 
 #. Plugin page fact: software license, e.g. MIT
 #: src/website/detail-labels.ts
@@ -437,6 +529,18 @@ msgstr "Light"
 #: src/Header/Nav/index.tsx
 msgid "Main"
 msgstr "Main"
+
+#. Badge for a registered portal member
+#: src/app/(frontend)/contributors/core/page.tsx
+#: src/app/(frontend)/contributors/page.tsx
+#: src/website/contributors/labels.ts
+msgid "Member"
+msgstr "Member"
+
+#. Member count label
+#: src/website/contributors/labels.ts
+msgid "Members"
+msgstr "Members"
 
 #. Account menu item for moderators: the queue of entries waiting for review
 #: src/Header/AccountMenu.tsx
@@ -528,6 +632,16 @@ msgstr "Open navigation menu"
 msgid "or use email"
 msgstr "or use email"
 
+#. Filter label
+#: src/website/contributors/labels.ts
+msgid "Organization"
+msgstr "Organization"
+
+#. Page title
+#: src/website/contributors/labels.ts
+msgid "Organizations"
+msgstr "Organizations"
+
 #. Resource type
 #: src/website/labels.ts
 msgid "Other"
@@ -580,6 +694,11 @@ msgstr "Payload Community is a community project. It is not affiliated with or e
 msgid "Payload Community, home"
 msgstr "Payload Community, home"
 
+#. Contributors page tab
+#: src/website/contributors/labels.ts
+msgid "Payload core"
+msgstr "Payload core"
+
 #: src/website/listing/copy.ts
 msgid "Payload plugins found on GitHub and npm, with stars, versions and weekly downloads."
 msgstr "Payload plugins found on GitHub and npm, with stars, versions and weekly downloads."
@@ -588,6 +707,15 @@ msgstr "Payload plugins found on GitHub and npm, with stars, versions and weekly
 #: src/website/listing/copy.ts
 msgid "Payload version"
 msgstr "Payload version"
+
+#: src/website/contributors/labels.ts
+msgid "People who contribute to Payload plugin repositories on GitHub, ranked by commits, merged pull requests and reviews."
+msgstr "People who contribute to Payload plugin repositories on GitHub, ranked by commits, merged pull requests and reviews."
+
+#. Filter label
+#: src/website/contributors/labels.ts
+msgid "Period"
+msgstr "Period"
 
 #: src/website/auth/SignInForm.tsx
 msgid "Please activate your account with the link we emailed you."
@@ -633,6 +761,26 @@ msgstr "Previous"
 msgid "Profile and notifications"
 msgstr "Profile and notifications"
 
+#. Filter label: a plugin repository
+#: src/website/contributors/labels.ts
+msgid "Project"
+msgstr "Project"
+
+#. Contribution stat label
+#: src/website/contributors/labels.ts
+msgid "Projects"
+msgstr "Projects"
+
+#. Contribution stat label
+#: src/website/contributors/labels.ts
+msgid "Pull requests"
+msgstr "Pull requests"
+
+#. Organization rating column
+#: src/website/contributors/labels.ts
+msgid "Rating"
+msgstr "Rating"
+
 #. Sort option: most recently updated first
 #: src/website/listing/copy.ts
 msgid "Recently updated"
@@ -675,20 +823,40 @@ msgstr "resource"
 msgid "Resources"
 msgstr "Resources"
 
+#. Contribution stat label
+#: src/website/contributors/labels.ts
+msgid "Reviews"
+msgstr "Reviews"
+
 #. Cookie settings dialog button
 #: src/website/consent/ConsentProvider.tsx
 msgid "Save settings"
 msgstr "Save settings"
+
+#. Contribution score column
+#: src/website/contributors/labels.ts
+msgid "Score"
+msgstr "Score"
 
 #. Search field label on the builds listing
 #: src/website/listing/copy.ts
 msgid "Search builds"
 msgstr "Search builds"
 
+#. Search field on contributors
+#: src/website/contributors/labels.ts
+msgid "Search by GitHub login"
+msgstr "Search by GitHub login"
+
 #. Search field label on the news listing
 #: src/website/listing/copy.ts
 msgid "Search news"
 msgstr "Search news"
+
+#. Search field on organizations
+#: src/website/contributors/labels.ts
+msgid "Search organizations"
+msgstr "Search organizations"
 
 #. Search field label on the plugins listing
 #: src/website/listing/copy.ts
@@ -736,6 +904,10 @@ msgstr "Settings"
 #: src/website/auth/SignInForm.tsx
 msgid "Sign in"
 msgstr "Sign in"
+
+#: src/website/contributors/labels.ts
+msgid "Sign in to join"
+msgstr "Sign in to join"
 
 #: src/app/(frontend)/sign-in/page.tsx
 msgid "Sign in to submit news, resources, plugins and builds."
@@ -892,6 +1064,10 @@ msgstr "Use at most 100 characters."
 msgid "Video"
 msgstr "Video"
 
+#: src/website/contributors/labels.ts
+msgid "View contributors"
+msgstr "View contributors"
+
 #. Button on a plugin page
 #: src/app/(frontend)/plugins/[slug]/page.tsx
 msgid "View on npm"
@@ -932,6 +1108,10 @@ msgstr "Weekly downloads"
 #: src/website/listing/copy.ts
 msgid "Write a post"
 msgstr "Write a post"
+
+#: src/website/contributors/labels.ts
+msgid "You already belong to 3 organizations."
+msgstr "You already belong to 3 organizations."
 
 #: src/website/auth/messages.ts
 msgid "Your account was deleted."

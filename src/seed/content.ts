@@ -13,6 +13,8 @@ export const HEADER_NAV = [
   ['Resources', '/resources'],
   ['Plugins', '/plugins'],
   ['Builds', '/builds'],
+  ['Contributors', '/contributors'],
+  ['Organizations', '/organizations'],
   ['Community', '/community'],
   ['About', '/about'],
 ] as const
@@ -42,6 +44,16 @@ export const SECTIONS = [
     title: 'Builds',
     description: 'Payload distributions that bundle fixes and features not yet released upstream.',
     href: '/builds',
+  },
+  {
+    title: 'Contributors',
+    description: 'People who contribute to Payload plugin repositories, ranked by activity.',
+    href: '/contributors',
+  },
+  {
+    title: 'Organizations',
+    description: 'Companies and groups ranked by their members\' ecosystem contributions.',
+    href: '/organizations',
   },
 ] as const
 
@@ -90,9 +102,13 @@ We send emails to activate your account, reset your password, invite you to an a
 
 If the operator enables Google Analytics, it is loaded only after you agree in the cookie banner. You can change your choice at any time with the "Cookie settings" link in the footer.
 
+## Public GitHub contribution data
+
+The Contributors pages list public GitHub activity (login, avatar and contribution counts) for people who have contributed to scanned Payload-related repositories. That data is already public on GitHub. If you want your entry hidden from this site, contact the operator; an administrator can hide it without deleting the stored counts (so un-hiding later is possible).
+
 ## Deleting your account
 
-You can delete your account at any time. Your account data is removed, and the content you published stays on the site without your name.
+You can delete your account at any time. Your account data is removed, and the content you published stays on the site without your name. Your public GitHub contributor row stays listed unless you ask for it to be hidden.
 
 ## Contact
 

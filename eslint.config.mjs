@@ -100,6 +100,7 @@ const eslintConfig = [
       '.ddev/',
       '.next/',
       '.next-e2e/',
+      'apm_modules/',
       'playwright-report/',
       'test-results/',
       'src/locales/**/messages.ts',

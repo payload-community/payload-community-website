@@ -19,7 +19,12 @@ const getPagesSitemap = unstable_cache(
     })
 
     const now = new Date().toISOString()
-    const listings = Object.values(LISTING_PATHS).map((path) => ({
+    const listings = [
+      ...Object.values(LISTING_PATHS),
+      '/contributors',
+      '/contributors/core',
+      '/organizations',
+    ].map((path) => ({
       changefreq: 'daily' as const,
       lastmod: now,
       loc: `${base}${path}`,
