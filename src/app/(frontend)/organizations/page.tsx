@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import type { SearchParams } from 'nuqs/server'
 import React from 'react'
 
-import { periodFromParam } from '@/contributors/score'
+import { DEFAULT_PERIOD_PARAM, periodFromParam } from '@/contributors/score'
 import { initLingui } from '@/lingui/server'
 import {
   EmptyState,
@@ -29,9 +29,12 @@ type Args = { searchParams: Promise<SearchParams> }
 export async function generateMetadata({ searchParams }: Args): Promise<Metadata> {
   const i18n = initLingui()
   const params = await organizationLoader(searchParams)
+  const filtered = Boolean(
+    normalizeQuery(params.q) || params.period !== DEFAULT_PERIOD_PARAM,
+  )
   return pageMetadata({
     description: i18n._(ORGANIZATIONS_COPY.description),
-    noIndex: Boolean(normalizeQuery(params.q)),
+    noIndex: filtered,
     path: '/organizations',
     title: i18n._(ORGANIZATIONS_COPY.title),
   })
@@ -40,7 +43,9 @@ export async function generateMetadata({ searchParams }: Args): Promise<Metadata
 export default async function OrganizationsPage({ searchParams }: Args) {
   const i18n = initLingui()
   const params = await organizationLoader(searchParams)
-  const filtered = Boolean(normalizeQuery(params.q))
+  const filtered = Boolean(
+    normalizeQuery(params.q) || params.period !== DEFAULT_PERIOD_PARAM,
+  )
   const period = periodFromParam(params.period)
   const result = await findOrganizations(params)
   if (!result.docs.length && result.totalDocs > 0) notFound()

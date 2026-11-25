@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import type { SearchParams } from 'nuqs/server'
 import React from 'react'
 
-import { periodFromParam } from '@/contributors/score'
+import { DEFAULT_PERIOD_PARAM, periodFromParam } from '@/contributors/score'
 import { initLingui } from '@/lingui/server'
 import type { Organization } from '@/payload-types'
 import {
@@ -32,7 +32,9 @@ type Args = { searchParams: Promise<SearchParams> }
 export async function generateMetadata({ searchParams }: Args): Promise<Metadata> {
   const i18n = initLingui()
   const params = await contributorLoaders.core(searchParams)
-  const filtered = Boolean(normalizeQuery(params.q) || params.org)
+  const filtered = Boolean(
+    normalizeQuery(params.q) || params.org || params.period !== DEFAULT_PERIOD_PARAM,
+  )
   return pageMetadata({
     description: i18n._(CONTRIBUTORS_COPY.coreDescription),
     noIndex: filtered,
@@ -44,7 +46,9 @@ export async function generateMetadata({ searchParams }: Args): Promise<Metadata
 export default async function CoreContributorsPage({ searchParams }: Args) {
   const i18n = initLingui()
   const params = await contributorLoaders.core(searchParams)
-  const filtered = Boolean(normalizeQuery(params.q) || params.org)
+  const filtered = Boolean(
+    normalizeQuery(params.q) || params.org || params.period !== DEFAULT_PERIOD_PARAM,
+  )
   const period = periodFromParam(params.period)
 
   const [orgs, result] = await Promise.all([

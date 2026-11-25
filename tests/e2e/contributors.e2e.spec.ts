@@ -1,6 +1,22 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
+import { login } from '../helpers/login'
+import { testUsers } from '../helpers/testDatabase'
 import { fixtures } from '../helpers/websiteFixtures'
+
+const signInWebsite = async (
+  page: Page,
+  user: { email: string; password: string },
+  next: string,
+) => {
+  await page.goto(`/sign-in?next=${encodeURIComponent(next)}`)
+  await page.waitForLoadState('networkidle')
+  const form = page.getByTestId('sign-in-form')
+  await form.getByLabel('Email').fill(user.email)
+  await form.getByLabel('Password').fill(user.password)
+  await form.getByRole('button', { name: 'Sign in' }).click()
+  await page.waitForURL(next)
+}
 
 test.describe('Contributors and organizations', () => {
   test('contributors listing shows ranking and period filter', async ({ page }) => {
@@ -15,6 +31,14 @@ test.describe('Contributors and organizations', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
   })
 
+  test('contributors organization filter updates the URL', async ({ page }) => {
+    await page.goto('/contributors')
+    await page.getByLabel('Organization').selectOption(fixtures.organization.slug)
+    await page.getByRole('button', { name: 'Apply' }).click()
+    await page.waitForURL(new RegExp(`org=${fixtures.organization.slug}`))
+    await expect(page.getByTestId('contributors-list').getByText(fixtures.contributor.login)).toBeVisible()
+  })
+
   test('core contributors page and tabs', async ({ page }) => {
     await page.goto('/contributors/core')
     await expect(page.getByRole('heading', { name: 'Contributions to Payload core' })).toBeVisible()
@@ -22,13 +46,42 @@ test.describe('Contributors and organizations', () => {
     await page.waitForURL('/contributors')
   })
 
-  test('organizations listing and detail', async ({ page }) => {
+  test('organizations listing is ordered by rating', async ({ page }) => {
     await page.goto('/organizations')
     const list = page.getByTestId('organizations-list')
-    await expect(list.getByRole('link', { name: fixtures.organization.name })).toBeVisible()
+    const names = list.locator('h2')
+    await expect(names.nth(0)).toHaveText(fixtures.organization.name)
+    await expect(names.nth(1)).toHaveText(fixtures.organizationLow.name)
+  })
+
+  test('organizations detail and join/leave', async ({ page }) => {
+    await page.goto('/organizations')
+    const list = page.getByTestId('organizations-list')
     await list.getByRole('link', { name: fixtures.organization.name }).click()
     await page.waitForURL(`/organizations/${fixtures.organization.slug}`)
     await expect(page.getByRole('heading', { name: fixtures.organization.name })).toBeVisible()
+
+    await signInWebsite(page, testUsers.user, `/organizations/${fixtures.organization.slug}`)
+    await page.getByTestId('org-join').click()
+    await expect(page.getByTestId('org-leave')).toBeVisible({ timeout: 15_000 })
+
+    await page.getByTestId('org-leave').click()
+    await expect(page.getByTestId('org-join')).toBeVisible({ timeout: 15_000 })
+  })
+
+  test('regular user creates an organization in the admin', async ({ page }) => {
+    test.setTimeout(120_000)
+    const name = `E2E Created Org ${Date.now()}`
+    await login({ page, user: testUsers.moderator })
+    await page.goto('/admin/collections/organizations/create', { waitUntil: 'domcontentloaded' })
+    await page.locator('#field-name').waitFor({ state: 'visible', timeout: 60_000 })
+    await page.fill('#field-name', name)
+    await page.click('#action-save')
+    await expect(page.locator('.payload-toast-container')).toContainText(/successfully/i, {
+      timeout: 30_000,
+    })
+    await page.goto('/organizations')
+    await expect(page.getByTestId('organizations-list').getByRole('link', { name })).toBeVisible()
   })
 
   test('navigation includes Contributors and Organizations', async ({ page }) => {

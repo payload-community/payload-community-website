@@ -47,5 +47,5 @@ export async function resetTestDatabase(payload: Payload): Promise<void> {
     userIds.push(String(created.id))
   }
 
-  await createWebsiteFixtures(payload, userIds[0])
+  await createWebsiteFixtures(payload, { adminId: userIds[0], memberId: userIds[2] })
 }

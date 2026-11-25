@@ -14,6 +14,7 @@ export const fixtures = {
   },
   importedPost: { title: 'E2E imported post', url: 'https://example.com/posts/e2e-imported' },
   organization: { name: 'E2E Org', slug: 'e2e-org' },
+  organizationLow: { name: 'E2E Low Org', slug: 'e2e-low-org' },
   pendingResource: { slug: 'e2e-pending-resource', title: 'E2E pending resource' },
   plugin: {
     name: 'E2E manual plugin',
@@ -25,7 +26,11 @@ export const fixtures = {
   video: { slug: 'e2e-video-resource', title: 'E2E video resource' },
 } as const
 
-export async function createWebsiteFixtures(payload: Payload, authorId: string): Promise<void> {
+export async function createWebsiteFixtures(
+  payload: Payload,
+  { adminId, memberId }: { adminId: string; memberId: string },
+): Promise<void> {
+  const authorId = adminId
   const context = SEED_CONTEXT
   const now = new Date().toISOString()
   const state = (status: 'pending' | 'published') => ({
@@ -141,12 +146,15 @@ export async function createWebsiteFixtures(payload: Payload, authorId: string):
     },
   })
 
+  // Link the contributor to the admin before creating orgs so membership rating
+  // recompute picks up the ecosystem score.
   const contributor = await payload.create({
     collection: 'contributors',
     context,
     data: {
       avatarUrl: `https://avatars.githubusercontent.com/u/${fixtures.contributor.githubId}`,
       githubId: fixtures.contributor.githubId,
+      isMember: true,
       login: fixtures.contributor.login,
       stats: {
         ecosystem: {
@@ -157,6 +165,7 @@ export async function createWebsiteFixtures(payload: Payload, authorId: string):
           y1: { commits: 10, projects: 1, pullRequests: 2, reviews: 1, score: 22 },
         },
       },
+      user: authorId,
     },
   })
 
@@ -167,17 +176,45 @@ export async function createWebsiteFixtures(payload: Payload, authorId: string):
       description: 'An organization for the E2E tests.',
       name: fixtures.organization.name,
       owner: authorId,
-      rating: { all: 22, m1: 7, m3: 12, w1: 1, y1: 22 },
       slug: fixtures.organization.slug,
     } as never,
     overrideAccess: true,
   })
   // Owner membership is created by the organization afterChange hook.
 
+  // Owned by a member with no linked contributor.
+  const orgLow = await payload.create({
+    collection: 'organizations',
+    context,
+    data: {
+      description: 'A lower-rated organization for order checks.',
+      name: fixtures.organizationLow.name,
+      owner: memberId,
+      slug: fixtures.organizationLow.slug,
+    } as never,
+    overrideAccess: true,
+  })
+
+  // Membership hooks may recompute before contributor stats are visible; pin ratings for E2E order.
+  await payload.update({
+    collection: 'organizations',
+    context,
+    data: { rating: { all: 22, m1: 7, m3: 12, w1: 1, y1: 22 } },
+    id: org.id,
+    overrideAccess: true,
+  })
+  await payload.update({
+    collection: 'organizations',
+    context,
+    data: { rating: { all: 1, m1: 0, m3: 0, w1: 0, y1: 1 } },
+    id: orgLow.id,
+    overrideAccess: true,
+  })
+
   await payload.update({
     collection: 'contributors',
     context,
-    data: { isMember: true, organizations: [org.id], user: authorId },
+    data: { organizations: [org.id] },
     id: contributor.id,
     overrideAccess: true,
   })

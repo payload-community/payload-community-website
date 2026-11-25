@@ -118,6 +118,7 @@ export function MembershipButton({ organizationId, ownerId, slug }: Props) {
         !isOwner && (
           <button
             className="btn btn--style-secondary btn--size-small"
+            data-testid="org-leave"
             disabled={busy}
             onClick={() => void leave()}
             type="button"
@@ -128,6 +129,7 @@ export function MembershipButton({ organizationId, ownerId, slug }: Props) {
       ) : (
         <button
           className="btn btn--style-primary btn--size-small"
+          data-testid="org-join"
           disabled={busy}
           onClick={() => void join()}
           type="button"
