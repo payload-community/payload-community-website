@@ -1,6 +1,8 @@
 import pLimit from 'p-limit'
 import type { Payload } from 'payload'
 
+import { relinkUser } from '@/contributors/links'
+import { recomputeOrganizationRatings } from '@/contributors/ratings'
 import {
   allPeriodTotals,
   avatarUrlFor,
@@ -653,6 +655,17 @@ export async function syncContributors(
   }
 
   await recomputeAllWindows(payload, now)
+
+  // Refresh member badges and organization totals from the latest scores.
+  const { docs: linkedUsers } = await payload.find({
+    collection: 'users',
+    depth: 0,
+    overrideAccess: true,
+    pagination: false,
+    where: { githubId: { exists: true } },
+  })
+  for (const user of linkedUsers) await relinkUser(payload, user.id)
+  await recomputeOrganizationRatings(payload)
 
   stats.githubRequests = github.requestCount()
   const status: ContributorSyncResult['status'] =

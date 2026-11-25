@@ -81,6 +81,14 @@ export const Contributors: CollectionConfig<'contributors'> = {
       admin: { position: 'sidebar', readOnly: true },
       relationTo: 'users',
     },
+    {
+      name: 'organizations',
+      type: 'relationship',
+      access: { create: noOne, update: noOne },
+      admin: { readOnly: true },
+      hasMany: true,
+      relationTo: 'organizations',
+    },
     contributorStatsGroup(),
   ],
 }

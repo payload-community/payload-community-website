@@ -64,6 +64,9 @@ export const plcTranslations = {
       syncQueued: 'Sync queued. It runs within a minute; reload the list to see the results.',
       syncAlreadyQueued: 'A sync is already queued or running.',
       syncFailed: 'Could not queue the sync.',
+
+      organizationLimitReached:
+        'You already belong to {{count}} organizations. Leave one before joining or creating another.',
     },
   },
 }

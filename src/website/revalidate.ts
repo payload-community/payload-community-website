@@ -16,3 +16,19 @@ export const safeRevalidate = (
     payload.logger.debug({ err: error, msg: 'Skipped revalidation outside Next.js', paths, tags })
   }
 }
+
+/** Revalidate organization listing and, when a slug is known, the detail page. */
+export const revalidateOrganization = (
+  organizationId: number | string,
+  slug?: string | null,
+): void => {
+  try {
+    revalidatePath('/organizations')
+    revalidatePath('/contributors')
+    if (slug) revalidatePath(`/organizations/${slug}`)
+    else revalidatePath(`/organizations`, 'layout')
+  } catch {
+    // Outside Next.js (jobs / seeds) — ISR will catch up.
+  }
+  void organizationId
+}

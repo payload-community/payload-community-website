@@ -13,6 +13,7 @@ import {
   queueInvitation,
 } from './hooks/authHooks'
 import { usersBeforeOperation } from './hooks/beforeOperation'
+import { relinkContributor } from './hooks/relinkContributor'
 
 const self: Access = ({ req: { user } }) => {
   if (!user) return false
@@ -133,7 +134,7 @@ export const Users: CollectionConfig<'users'> = {
     { name: 'invitedAt', type: 'date', admin: { hidden: true } },
   ],
   hooks: {
-    afterChange: [queueInvitation],
+    afterChange: [queueInvitation, relinkContributor],
     afterOperation: [markVerifiedAfterReset],
     beforeDelete: [anonymizeContent],
     beforeLogin: [grantConfiguredAdminRole],

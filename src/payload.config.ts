@@ -9,6 +9,8 @@ import { ContributionRepositories } from './collections/ContributionRepositories
 import { Contributions } from './collections/Contributions'
 import { Contributors } from './collections/Contributors'
 import { Media } from './collections/Media'
+import { OrganizationMembers } from './collections/OrganizationMembers'
+import { Organizations } from './collections/Organizations'
 import { Pages } from './collections/Pages'
 import { Plugins } from './collections/Plugins'
 import { PostMedia } from './collections/PostMedia'
@@ -75,6 +77,8 @@ export default buildConfig({
     Contributors,
     ContributionRepositories,
     Contributions,
+    Organizations,
+    OrganizationMembers,
     Users,
   ],
   cors: [getServerSideURL()].filter(Boolean),

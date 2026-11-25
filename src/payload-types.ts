@@ -78,6 +78,8 @@ export interface Config {
     contributors: Contributor;
     'contribution-repositories': ContributionRepository;
     contributions: Contribution;
+    organizations: Organization;
+    'organization-members': OrganizationMember;
     users: User;
     redirects: Redirect;
     'payload-kv': PayloadKv;
@@ -88,6 +90,9 @@ export interface Config {
     'payload-migrations': PayloadMigration;
   };
   collectionsJoins: {
+    organizations: {
+      members: 'organization-members';
+    };
     'payload-folders': {
       documentsAndFolders: 'payload-folders' | 'media';
     };
@@ -104,6 +109,8 @@ export interface Config {
     contributors: ContributorsSelect<false> | ContributorsSelect<true>;
     'contribution-repositories': ContributionRepositoriesSelect<false> | ContributionRepositoriesSelect<true>;
     contributions: ContributionsSelect<false> | ContributionsSelect<true>;
+    organizations: OrganizationsSelect<false> | OrganizationsSelect<true>;
+    'organization-members': OrganizationMembersSelect<false> | OrganizationMembersSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -840,6 +847,7 @@ export interface Contributor {
   hidden?: boolean | null;
   isMember?: boolean | null;
   user?: (string | null) | User;
+  organizations?: (string | Organization)[] | null;
   stats?: {
     ecosystem?: {
       w1?: {
@@ -910,6 +918,68 @@ export interface Contributor {
         reviews?: number | null;
       };
     };
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "organizations".
+ */
+export interface Organization {
+  id: string;
+  name: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  description?: string | null;
+  website?: string | null;
+  /**
+   * Optional GitHub org/user login used for the avatar.
+   */
+  githubLogin?: string | null;
+  /**
+   * Empty when the owner deleted their account.
+   */
+  owner?: (string | null) | User;
+  members?: {
+    docs?: (string | OrganizationMember)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  memberCount?: number | null;
+  rating?: {
+    w1?: number | null;
+    m1?: number | null;
+    m3?: number | null;
+    y1?: number | null;
+    all?: number | null;
+  };
+  coreRating?: {
+    w1?: number | null;
+    m1?: number | null;
+    m3?: number | null;
+    y1?: number | null;
+    all?: number | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "organization-members".
+ */
+export interface OrganizationMember {
+  id: string;
+  organization: string | Organization;
+  user: string | User;
+  populatedUser?: {
+    id?: string | null;
+    name?: string | null;
+    avatarUrl?: string | null;
+    githubLogin?: string | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -1196,6 +1266,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'contributions';
         value: string | Contribution;
+      } | null)
+    | ({
+        relationTo: 'organizations';
+        value: string | Organization;
+      } | null)
+    | ({
+        relationTo: 'organization-members';
+        value: string | OrganizationMember;
       } | null)
     | ({
         relationTo: 'users';
@@ -1749,6 +1827,7 @@ export interface ContributorsSelect<T extends boolean = true> {
   hidden?: T;
   isMember?: T;
   user?: T;
+  organizations?: T;
   stats?:
     | T
     | {
@@ -1920,6 +1999,59 @@ export interface ContributionsSelect<T extends boolean = true> {
               pullRequests?: T;
               reviews?: T;
             };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "organizations_select".
+ */
+export interface OrganizationsSelect<T extends boolean = true> {
+  name?: T;
+  generateSlug?: T;
+  slug?: T;
+  description?: T;
+  website?: T;
+  githubLogin?: T;
+  owner?: T;
+  members?: T;
+  memberCount?: T;
+  rating?:
+    | T
+    | {
+        w1?: T;
+        m1?: T;
+        m3?: T;
+        y1?: T;
+        all?: T;
+      };
+  coreRating?:
+    | T
+    | {
+        w1?: T;
+        m1?: T;
+        m3?: T;
+        y1?: T;
+        all?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "organization-members_select".
+ */
+export interface OrganizationMembersSelect<T extends boolean = true> {
+  organization?: T;
+  user?: T;
+  populatedUser?:
+    | T
+    | {
+        id?: T;
+        name?: T;
+        avatarUrl?: T;
+        githubLogin?: T;
       };
   updatedAt?: T;
   createdAt?: T;
