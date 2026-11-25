@@ -121,6 +121,19 @@ To add:
 
 ---
 
+## F1 – Contributors and organizations
+
+Independent of M6/M7. Design: [ADR-035](decisions/0035-contribution-rating.md), [ADR-036](decisions/0036-organizations.md), [ADR-037](decisions/0037-contributor-privacy.md).
+
+- [ ] Collections: `contributors`, `contribution-repositories`, `contributions`, `organizations`, `organization-members`
+- [ ] `syncContributors` job (fingerprint change detection, incremental PR fetch, daily schedule, Sync now)
+- [ ] Website: `/contributors`, `/contributors/core`, `/organizations`, `/organizations/[slug]` with period / project / org filters
+- [ ] Self-service join / leave; max 3 memberships; organization ratings
+- [ ] Navigation seed + migration, privacy paragraph, sitemaps
+- [ ] Unit, integration and E2E tests; docs and changelog
+
+---
+
 ## Carry-over items (any milestone)
 
 - [ ] **Manual check before tagging a release**: full OAuth round trip with real GitHub and Google apps, and signing in with both providers using the same verified email leads to one user (bootstrap §6; only the linking logic is automated).
