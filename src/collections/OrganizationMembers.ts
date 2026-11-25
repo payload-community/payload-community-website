@@ -9,7 +9,7 @@ import {
   type Where,
 } from 'payload'
 
-import { adminOnly, isAdmin, isModerator, isSignedIn, noOne } from '@/access'
+import { adminOnly, isAdmin, isModerator, isSignedIn, isSystem, noOne } from '@/access'
 import { assertOrganizationSlot } from '@/contributors/limit'
 import { relinkUser } from '@/contributors/links'
 import { populatedUserField, populateMemberUser } from '@/contributors/populateUser'
@@ -27,6 +27,7 @@ const canDeleteMembership: Access = ({ req: { user } }) => {
 
 const forceSelfAndLimit: CollectionBeforeChangeHook = async ({ data, operation, req }) => {
   if (operation !== 'create' || !data) return data
+  if (isSystem(req)) return data
   if (!req.user) throw new APIError('Unauthorized', 401)
   if (!isAdmin(req.user)) {
     data.user = req.user.id

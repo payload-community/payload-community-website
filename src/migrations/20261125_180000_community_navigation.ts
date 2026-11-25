@@ -37,6 +37,7 @@ export async function up({ payload }: MigrateUpArgs): Promise<void> {
   if (!changed) return
   await payload.updateGlobal({
     slug: 'header',
+    context: { disableRevalidate: true, system: true },
     data: { navItems },
     overrideAccess: true,
   })

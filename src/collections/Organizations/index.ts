@@ -10,7 +10,7 @@ import {
 } from 'payload'
 import { slugify } from 'payload/shared'
 
-import { adminFieldOnly, isAdmin, isModerator, isSignedIn, noOne } from '@/access'
+import { adminFieldOnly, isAdmin, isModerator, isSignedIn, isSystem, noOne } from '@/access'
 import { organizationRatingGroup } from '@/contributors/fields'
 import { assertOrganizationSlot } from '@/contributors/limit'
 import { relinkUser } from '@/contributors/links'
@@ -28,6 +28,10 @@ const canUpdateOrg: Access = ({ req: { user } }) => {
 const setOwnerOnCreate: CollectionBeforeChangeHook = async ({ data, operation, originalDoc, req }) => {
   if (!data) return data
   if (operation === 'create') {
+    if (isSystem(req)) {
+      if (!data.slug && data.name) data.slug = slugify(String(data.name))
+      return data
+    }
     if (!req.user) throw new APIError('Unauthorized', 401)
     if (!req.user._verified && !isAdmin(req.user)) {
       throw new APIError('Verify your email before creating an organization.', 403)

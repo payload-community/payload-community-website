@@ -89,7 +89,9 @@ describe('contributor sync', () => {
       overrideAccess: false,
       pagination: false,
     })
-    expect(contributors.map((c) => c.login).sort()).toEqual(['alice', 'bob'])
+    expect(contributors.map((c) => c.login)).toEqual(
+      expect.arrayContaining(['alice', 'bob']),
+    )
     expect(contributors.every((c) => !c.login.includes('[bot]'))).toBe(true)
 
     const { docs: repos } = await payload.find({

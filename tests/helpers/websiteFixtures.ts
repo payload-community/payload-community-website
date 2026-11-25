@@ -172,13 +172,7 @@ export async function createWebsiteFixtures(payload: Payload, authorId: string):
     } as never,
     overrideAccess: true,
   })
-
-  await payload.create({
-    collection: 'organization-members',
-    context,
-    data: { organization: org.id, user: authorId },
-    overrideAccess: true,
-  })
+  // Owner membership is created by the organization afterChange hook.
 
   await payload.update({
     collection: 'contributors',
