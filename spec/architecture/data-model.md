@@ -195,6 +195,22 @@ Access: read published or authenticated-editor; create/delete admin; update admi
 
 Built-in; `jobsCollectionOverrides` sets admin group "Administration", hidden for non-admins; access admin only.
 
+### 4.12 `contributors` ([ADR-035](../decisions/0035-contribution-rating.md), [ADR-037](../decisions/0037-contributor-privacy.md))
+
+Admin group Synchronization. Public read when `hidden != true`. Profile: `githubId` (unique), `login`, `avatarUrl`, `lastContributionAt`, `hidden` (admin), `isMember`, `user`, `organizations` (hasMany). Totals: `stats.ecosystem|core.{w1,m1,m3,y1,all}.{score,…}`.
+
+### 4.13 `contribution-repositories`
+
+Per-repository sync state (fingerprint `headOid` + `mergedPrCount`, `lastSyncedAt`, `lastFullSyncAt`, `excluded`). Scope `ecosystem` | `core`.
+
+### 4.14 `contributions`
+
+Contributor × repository weekly buckets (`weeks` json) and period totals. Compound unique on `contributor` + `repository`.
+
+### 4.15 `organizations` / `organization-members` ([ADR-036](../decisions/0036-organizations.md))
+
+Self-service; no moderation. Max 3 memberships per user. Rating = sum of members' ecosystem scores. Owner cannot leave.
+
 ---
 
 ## 20. Seeding

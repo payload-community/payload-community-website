@@ -12,6 +12,7 @@ Queues: `default` (emails/notifications), `sync` (synchronizations).
 |---|---|---|---|---|---|
 | `syncPosts` | sync | `0 */6 * * *` | 2 | `{ sourceId? }` | [§11.1](sync.md#111-post-sync-syncposts) |
 | `syncPlugins` | sync | `0 3 * * *` | 2 | `{}` | [§11.2](sync.md#112-plugin-sync-syncplugins) |
+| `syncContributors` | sync | `0 4 * * *` | 2 | `{ full? }` | [§11.5](sync.md#115-contributor-sync-synccontributors) |
 | `sendInvitation` | default | – | 3 | `{ userId }` | `payload.forgotPassword({ disableEmail: true })` → token, extend expiry to 7 days, queue `sendEmail` (invitation template). |
 | `sendEmail` | default | – | 5 (exponential backoff) | `{ to, template, data }` | Render template, `payload.sendEmail`. |
 

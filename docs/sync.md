@@ -1,20 +1,25 @@
 # Synchronization guide
 
-The portal imports community content from two places:
+The portal imports community content from three places:
 
 - **Posts** from the sources listed under *Synchronization → Sources* (today the Payload blog), every 6 hours.
 - **Plugins** from GitHub repositories with the `payload-plugin` topic, enriched with npm data, daily at 03:00 UTC.
+- **Contributors** from those plugin repositories plus `payloadcms/payload`, daily at 04:00 UTC ([ADR-035](../spec/decisions/0035-contribution-rating.md)).
 
-Both run as background jobs on the `sync` queue. The design is in [spec §11](../spec/architecture/sync.md).
+All three run as background jobs on the `sync` queue. The design is in [spec §11](../spec/architecture/sync.md).
 
 ## Running a sync now
 
-- **Admin panel**: *Sync now* on the Sources list (posts) or the Plugins list (plugins). Only admins see the button. The job runs within a minute; reload the list to see the results.
+- **Admin panel**: *Sync now* on the Sources list (posts), the Plugins list (plugins) or the Contributors list. Only admins see the button. The job runs within a minute; reload the list to see the results.
 - **HTTP**, e.g. from a script or a CronJob:
 
   ```bash
   curl -X POST https://<site>/api/sync/posts -H "Authorization: Bearer $CRON_SECRET"
   curl -X POST https://<site>/api/sync/plugins -H "Authorization: Bearer $CRON_SECRET"
+  curl -X POST https://<site>/api/sync/contributors -H "Authorization: Bearer $CRON_SECRET"
+  # Force a full contributor refetch:
+  curl -X POST https://<site>/api/sync/contributors -H "Authorization: Bearer $CRON_SECRET" \
+    -H 'Content-Type: application/json' -d '{"full":true}'
   # One source only:
   curl -X POST https://<site>/api/sync/posts -H "Authorization: Bearer $CRON_SECRET" \
     -H 'Content-Type: application/json' -d '{"sourceId":"<source id>"}'
@@ -46,3 +51,12 @@ Both run as background jobs on the `sync` queue. The design is in [spec §11](..
 | Posts have no images | `S3_*` settings and the job log line `sync posts: image download failed`. |
 | A manual rerun did not update npm downloads | Expected within 12 hours of the last full refresh unless the repository was pushed. |
 | Plugin sync is `partial` with `npmFailures` > 0 | npm rate-limited some download lookups even after retries; those plugins keep their previous count until the next run. A handful per run is normal. |
+| Contributor sync is `partial` with `statsPending` | GitHub is still computing `stats/contributors` (HTTP 202). The old fingerprint is kept so the next run retries. |
+| Contributor sync uses many GitHub requests | Pass `{ "full": true }` only when needed. Normal runs batch fingerprints (~7 queries) and fetch only changed repositories. |
+
+## Contributor sync
+
+- Scans published, non-hidden, non-fork plugins plus `payloadcms/payload` (core scope, separate ranking).
+- Fingerprint change detection: default-branch head OID + merged PR count. Unchanged repositories only have their period windows recomputed from stored weekly buckets.
+- Score: commits ×1 + merged PRs authored ×5 + reviews on others' merged PRs ×2. Periods: last week, month, 3 months, year, all time.
+- Admins can hide a contributor (GDPR opt-out) under *Synchronization → Contributors*.

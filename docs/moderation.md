@@ -2,6 +2,12 @@
 
 For moderators and admins of the Payload Community. Everything happens in the admin panel at `/admin`.
 
+## Organizations and contributors
+
+Organizations are **not** pre-moderated: any verified member can create one and others can join without review ([ADR-036](../spec/decisions/0036-organizations.md)). Moderators and admins can still edit or delete an organization.
+
+Contributors listed on `/contributors` come from public GitHub data. To honour a removal request, open *Synchronization → Contributors*, find the person and tick **Hidden** ([ADR-037](../spec/decisions/0037-contributor-privacy.md)).
+
 ## How pre-moderation works
 
 Community members add and edit **posts, resources, plugins and builds**. Nothing they submit is public until a moderator approves it.

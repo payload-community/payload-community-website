@@ -85,6 +85,10 @@ All calls use `@octokit/rest` with `GITHUB_TOKEN`, `@octokit/plugin-throttling` 
 | registry `time[latest]` | `npmLastPublishedAt` |
 | downloads API `downloads` | `npmWeeklyDownloads` |
 
+### 11.5 Contributor sync (`syncContributors`) ([ADR-035](../decisions/0035-contribution-rating.md))
+
+Daily at 04:00 UTC on the `sync` queue. Builds the repository set from published non-fork plugins plus `payloadcms/payload` (core). Batched GraphQL fingerprints (50 aliases/query); only changed repositories fetch REST `stats/contributors` and GraphQL merged PRs (incremental via `search merged:>=`, full every 30 days or `{ full: true }`). Stores weekly buckets; recomputes period windows and organization ratings every run.
+
 ### 11.3 Sync writes and drafts
 
 - Create: `payload.create({ draft: false, _status: 'published', context: { system: true } })`.
@@ -96,8 +100,8 @@ All calls use `@octokit/rest` with `GITHUB_TOKEN`, `@octokit/plugin-throttling` 
 
 - Schedules and queues: [§9](operations.md#9-jobs-payload-jobs-queue). Code: `src/jobs/syncPosts.ts`, `src/jobs/syncPlugins.ts`.
 - Job failure (so Payload retries, up to 2 times): `syncPosts` throws only when **every** processed source failed; `syncPlugins` throws when the GitHub search failed. Partial results are recorded and do not retry. Both steps are idempotent, so a retry repeats only the missing work.
-- `POST /api/sync/:task` (`src/sync/endpoint.ts`): when a job of the same task is already queued, running or waiting for a retry, it returns `202 { alreadyQueued: true, jobId }` instead of queueing another one (the schedule uses the same rule). Body for `posts`: optional `{ sourceId }`.
-- Admin "Sync now" buttons (`src/sync/components/`): Sources list (posts) and Plugins list (plugins), rendered only for admins; they call the endpoint and show a toast. Results appear on the source (`lastSync*`) and in the job log.
+- `POST /api/sync/:task` (`src/sync/endpoint.ts`, `task ∈ posts | plugins | contributors`): when a job of the same task is already queued, running or waiting for a retry, it returns `202 { alreadyQueued: true, jobId }` instead of queueing another one (the schedule uses the same rule). Body for `posts`: optional `{ sourceId }`; for `contributors`: optional `{ full: true }`.
+- Admin "Sync now" buttons (`src/sync/components/`): Sources list (posts), Plugins list (plugins) and Contributors list, rendered only for admins; they call the endpoint and show a toast. Results appear on the source (`lastSync*`) and in the job log.
 
 ---
 
