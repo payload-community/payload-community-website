@@ -60,6 +60,7 @@ export const plcTranslations = {
       syncNow: 'Sync now',
       syncPostsHint: 'Posts from enabled sources sync every 6 hours.',
       syncPluginsHint: 'Plugins sync from GitHub and npm daily at 03:00 UTC.',
+      syncContributorsHint: 'Contributor ratings sync from GitHub daily at 04:00 UTC.',
       syncQueued: 'Sync queued. It runs within a minute; reload the list to see the results.',
       syncAlreadyQueued: 'A sync is already queued or running.',
       syncFailed: 'Could not queue the sync.',

@@ -68,7 +68,11 @@ export const Contributions: CollectionConfig<'contributions'> = {
     {
       name: 'weeks',
       type: 'json',
-      access: { create: noOne, read: adminOnly, update: noOne },
+      access: {
+        create: noOne,
+        read: ({ req: { user } }) => isAdmin(user),
+        update: noOne,
+      },
       admin: { description: 'Sparse weekly buckets [{w,c,p,r}].', readOnly: true },
     },
     contributionTotalsGroup(),

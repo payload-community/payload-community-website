@@ -14,3 +14,8 @@ export function SyncPostsNow({ user }: ServerProps) {
 export function SyncPluginsNow({ user }: ServerProps) {
   return isAdmin(user) ? <SyncNowButton task="plugins" /> : null
 }
+
+/** Contributors list: "Sync now" for the contributor rating sync (admins only). */
+export function SyncContributorsNow({ user }: ServerProps) {
+  return isAdmin(user) ? <SyncNowButton task="contributors" /> : null
+}

@@ -1,8 +1,7 @@
-import { retry } from '@octokit/plugin-retry'
-import { throttling } from '@octokit/plugin-throttling'
-import { Octokit } from '@octokit/rest'
 import type { Payload } from 'payload'
 import { z } from 'zod'
+
+import { createOctokit, isNotFound, splitFullName } from '../github'
 
 export const SEARCH_QUERY = 'topic:payload-plugin fork:true'
 /** GitHub returns at most this many results per search (spec §11.2, T4). */
@@ -42,41 +41,17 @@ export interface GitHubClient {
   searchPluginRepos(): Promise<SearchResult>
 }
 
-const isNotFound = (err: unknown): boolean => (err as { status?: number })?.status === 404
-
-const split = (fullName: string) => {
-  const [owner, repo] = fullName.split('/')
-  return { owner, repo }
-}
-
 export function createGitHubClient(
   token: string | undefined,
   logger: Payload['logger'],
 ): GitHubClient {
-  const ThrottledOctokit = Octokit.plugin(throttling, retry)
-  const octokit = new ThrottledOctokit({
-    auth: token || undefined,
-    throttle: {
-      onRateLimit: (retryAfter, options, _octokit, retryCount) => {
-        logger.warn({ retryAfter, url: options.url }, 'sync plugins: GitHub rate limit hit')
-        return retryCount < 2
-      },
-      onSecondaryRateLimit: (retryAfter, options) => {
-        logger.warn(
-          { retryAfter, url: options.url },
-          'sync plugins: GitHub secondary rate limit hit',
-        )
-        return true
-      },
-    },
-    userAgent: 'payload-cms-community-portal',
-  })
+  const octokit = createOctokit(token, logger)
 
   return {
     async getPackageJson(fullName) {
       try {
         const { data } = await octokit.rest.repos.getContent({
-          ...split(fullName),
+          ...splitFullName(fullName),
           path: 'package.json',
         })
         if (Array.isArray(data) || data.type !== 'file' || !('content' in data)) return null
@@ -88,7 +63,7 @@ export function createGitHubClient(
     },
     async getRepo(fullName) {
       try {
-        const { data } = await octokit.rest.repos.get(split(fullName))
+        const { data } = await octokit.rest.repos.get(splitFullName(fullName))
         return repoSchema.parse(data)
       } catch (err) {
         if (isNotFound(err)) return null

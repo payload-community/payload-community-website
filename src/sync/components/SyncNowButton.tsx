@@ -7,7 +7,7 @@ import type { PlcTranslationKeys, PlcTranslations } from '@/i18n'
 
 import './index.scss'
 
-type Props = { task: 'plugins' | 'posts' }
+type Props = { task: 'contributors' | 'plugins' | 'posts' }
 
 /** Queues a sync job through `POST /api/sync/:task`; the worker runs it within a minute. */
 export function SyncNowButton({ task }: Props) {
@@ -47,7 +47,13 @@ export function SyncNowButton({ task }: Props) {
   return (
     <div className="plc-sync-now">
       <span className="plc-sync-now__hint">
-        {t(task === 'posts' ? 'plc:syncPostsHint' : 'plc:syncPluginsHint')}
+        {t(
+          task === 'posts'
+            ? 'plc:syncPostsHint'
+            : task === 'plugins'
+              ? 'plc:syncPluginsHint'
+              : 'plc:syncContributorsHint',
+        )}
       </span>
       <Button buttonStyle="secondary" disabled={busy} margin={false} onClick={run} size="small">
         {t('plc:syncNow')}

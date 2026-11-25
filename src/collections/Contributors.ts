@@ -18,6 +18,7 @@ export const Contributors: CollectionConfig<'contributors'> = {
     update: adminOnly,
   },
   admin: {
+    components: { beforeListTable: ['@/sync/components/SyncNow#SyncContributorsNow'] },
     defaultColumns: ['login', 'isMember', 'hidden', 'lastContributionAt'],
     group: 'Synchronization',
     hidden: ({ user }) => !isAdmin(user),

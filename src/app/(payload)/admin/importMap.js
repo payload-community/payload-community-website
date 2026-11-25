@@ -26,6 +26,7 @@ import { SyncPluginsNow as SyncPluginsNow_52ba43e42982b15760d5cc1a9d5ad3bd } fro
 import { FolderTableCell as FolderTableCell_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { FolderField as FolderField_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { SyncPostsNow as SyncPostsNow_52ba43e42982b15760d5cc1a9d5ad3bd } from '@/sync/components/SyncNow'
+import { SyncContributorsNow as SyncContributorsNow_52ba43e42982b15760d5cc1a9d5ad3bd } from '@/sync/components/SyncNow'
 import { HidePasswordOnCreate as HidePasswordOnCreate_1dba91cd72371ae0cc5974f7c00ff398 } from '@/collections/Users/HidePasswordOnCreate'
 import { FolderTypeField as FolderTypeField_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
 import { RowLabel as RowLabel_ec255a65fa6fa8d1faeb09cf35284224 } from '@/Header/RowLabel'
@@ -67,6 +68,7 @@ export const importMap = {
   "@payloadcms/next/rsc#FolderTableCell": FolderTableCell_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/next/rsc#FolderField": FolderField_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@/sync/components/SyncNow#SyncPostsNow": SyncPostsNow_52ba43e42982b15760d5cc1a9d5ad3bd,
+  "@/sync/components/SyncNow#SyncContributorsNow": SyncContributorsNow_52ba43e42982b15760d5cc1a9d5ad3bd,
   "@/collections/Users/HidePasswordOnCreate#HidePasswordOnCreate": HidePasswordOnCreate_1dba91cd72371ae0cc5974f7c00ff398,
   "@payloadcms/next/client#FolderTypeField": FolderTypeField_2b8867833a34864a02ddf429b0728a40,
   "@/Header/RowLabel#RowLabel": RowLabel_ec255a65fa6fa8d1faeb09cf35284224,

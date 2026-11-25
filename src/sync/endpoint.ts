@@ -4,10 +4,19 @@ import { z } from 'zod'
 import { isAdmin } from '@/access'
 import { isCronRequest } from '@/jobs/access'
 
-export const SYNC_TASKS = { plugins: 'syncPlugins', posts: 'syncPosts' } as const
+export const SYNC_TASKS = {
+  contributors: 'syncContributors',
+  plugins: 'syncPlugins',
+  posts: 'syncPosts',
+} as const
 
-const paramsSchema = z.object({ task: z.enum(['plugins', 'posts']) })
-const bodySchema = z.object({ sourceId: z.string().min(1).optional() }).default({})
+const paramsSchema = z.object({ task: z.enum(['contributors', 'plugins', 'posts']) })
+const bodySchema = z
+  .object({
+    full: z.boolean().optional(),
+    sourceId: z.string().min(1).optional(),
+  })
+  .default({})
 
 const error = (message: string, status: number) =>
   Response.json({ errors: [{ message }] }, { status })
@@ -32,8 +41,8 @@ const findOpenJob = async (req: PayloadRequest, taskSlug: string) => {
 }
 
 /**
- * `POST /api/sync/:task` (`posts` | `plugins`, spec §9): admins or `Authorization: Bearer
- * CRON_SECRET`. Only queues the task on the `sync` queue; the worker (or autoRun) runs it.
+ * `POST /api/sync/:task` (`posts` | `plugins` | `contributors`, spec §9): admins or
+ * `Authorization: Bearer CRON_SECRET`. Only queues the task on the `sync` queue.
  */
 export const syncEndpoint: Endpoint = {
   handler: async (req) => {
@@ -53,15 +62,13 @@ export const syncEndpoint: Endpoint = {
     const open = await findOpenJob(req, task)
     if (open) return Response.json({ alreadyQueued: true, jobId: open.id }, { status: 202 })
 
-    const job =
+    const input =
       task === 'syncPosts'
-        ? await req.payload.jobs.queue({
-            input: { sourceId: body.data.sourceId },
-            queue: 'sync',
-            req,
-            task,
-          })
-        : await req.payload.jobs.queue({ input: {}, queue: 'sync', req, task })
+        ? { sourceId: body.data.sourceId }
+        : task === 'syncContributors'
+          ? { full: body.data.full }
+          : {}
+    const job = await req.payload.jobs.queue({ input, queue: 'sync', req, task })
     req.payload.logger.info({ jobId: job.id, task }, 'sync: job queued manually')
     return Response.json({ alreadyQueued: false, jobId: job.id }, { status: 202 })
   },

@@ -5,6 +5,7 @@ import { isAdmin } from '@/access'
 import { isCronRequest } from './access'
 import { sendEmailTask } from './sendEmail'
 import { sendInvitationTask } from './sendInvitation'
+import { syncContributorsTask } from './syncContributors'
 import { syncPluginsTask } from './syncPlugins'
 import { syncPostsTask } from './syncPosts'
 
@@ -33,5 +34,5 @@ export const jobs: JobsConfig = {
     },
   }),
   shouldAutoRun: () => autoRun,
-  tasks: [sendEmailTask, sendInvitationTask, syncPostsTask, syncPluginsTask],
+  tasks: [sendEmailTask, sendInvitationTask, syncPostsTask, syncPluginsTask, syncContributorsTask],
 }

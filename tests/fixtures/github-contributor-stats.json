@@ -1,0 +1,35 @@
+[
+  {
+    "author": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/1?v=4",
+      "id": 1,
+      "login": "alice",
+      "type": "User"
+    },
+    "total": 5,
+    "weeks": [
+      { "a": 0, "c": 2, "d": 0, "w": 1794700800 },
+      { "a": 0, "c": 3, "d": 0, "w": 1795305600 }
+    ]
+  },
+  {
+    "author": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/2?v=4",
+      "id": 2,
+      "login": "bob",
+      "type": "User"
+    },
+    "total": 1,
+    "weeks": [{ "a": 0, "c": 1, "d": 0, "w": 1795305600 }]
+  },
+  {
+    "author": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/3?v=4",
+      "id": 3,
+      "login": "dependabot[bot]",
+      "type": "Bot"
+    },
+    "total": 10,
+    "weeks": [{ "a": 0, "c": 10, "d": 0, "w": 1795305600 }]
+  }
+]

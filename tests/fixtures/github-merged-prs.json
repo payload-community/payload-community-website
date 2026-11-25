@@ -1,0 +1,45 @@
+[
+  {
+    "author": {
+      "__typename": "User",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1?v=4",
+      "databaseId": 1,
+      "login": "alice"
+    },
+    "mergedAt": "2026-11-24T10:00:00Z",
+    "number": 10,
+    "reviews": {
+      "nodes": [
+        {
+          "author": {
+            "__typename": "User",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/2?v=4",
+            "databaseId": 2,
+            "login": "bob"
+          },
+          "state": "APPROVED"
+        },
+        {
+          "author": {
+            "__typename": "User",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/1?v=4",
+            "databaseId": 1,
+            "login": "alice"
+          },
+          "state": "COMMENTED"
+        }
+      ]
+    }
+  },
+  {
+    "author": {
+      "__typename": "Bot",
+      "avatarUrl": null,
+      "databaseId": 3,
+      "login": "dependabot[bot]"
+    },
+    "mergedAt": "2026-11-20T10:00:00Z",
+    "number": 11,
+    "reviews": { "nodes": [] }
+  }
+]

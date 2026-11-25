@@ -138,6 +138,7 @@ export interface Config {
       sendInvitation: TaskSendInvitation;
       syncPosts: TaskSyncPosts;
       syncPlugins: TaskSyncPlugins;
+      syncContributors: TaskSyncContributors;
       schedulePublish: TaskSchedulePublish;
       inline: {
         input: unknown;
@@ -1087,7 +1088,14 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'sendEmail' | 'sendInvitation' | 'syncPosts' | 'syncPlugins' | 'schedulePublish';
+        taskSlug:
+          | 'inline'
+          | 'sendEmail'
+          | 'sendInvitation'
+          | 'syncPosts'
+          | 'syncPlugins'
+          | 'syncContributors'
+          | 'schedulePublish';
         taskID: string;
         input?:
           | {
@@ -1120,7 +1128,9 @@ export interface PayloadJob {
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'sendEmail' | 'sendInvitation' | 'syncPosts' | 'syncPlugins' | 'schedulePublish') | null;
+  taskSlug?:
+    | ('inline' | 'sendEmail' | 'sendInvitation' | 'syncPosts' | 'syncPlugins' | 'syncContributors' | 'schedulePublish')
+    | null;
   queue?: string | null;
   waitUntil?: string | null;
   processing?: boolean | null;
@@ -2250,6 +2260,26 @@ export interface TaskSyncPosts {
  */
 export interface TaskSyncPlugins {
   input?: unknown;
+  output: {
+    result?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSyncContributors".
+ */
+export interface TaskSyncContributors {
+  input: {
+    full?: boolean | null;
+  };
   output: {
     result?:
       | {
