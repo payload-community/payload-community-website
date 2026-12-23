@@ -622,6 +622,11 @@ msgstr "npm package"
 msgid "on {sourceName}"
 msgstr "on {sourceName}"
 
+#. Accessible name of the desktop submenu button; {parentLabel} is the parent nav item, e.g. Community
+#: src/Header/Nav/index.tsx
+msgid "Open {parentLabel} menu"
+msgstr "Open {parentLabel} menu"
+
 #. Accessible name of the menu button shown on small screens
 #: src/Header/Nav/index.tsx
 msgid "Open navigation menu"

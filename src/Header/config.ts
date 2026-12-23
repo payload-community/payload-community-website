@@ -23,6 +23,25 @@ export const Header: GlobalConfig = {
         link({
           appearances: false,
         }),
+        {
+          name: 'children',
+          type: 'array',
+          fields: [
+            link({
+              appearances: false,
+            }),
+          ],
+          maxRows: 8,
+          labels: {
+            plural: 'Submenu items',
+            singular: 'Submenu item',
+          },
+          admin: {
+            description:
+              'Optional second-level links. The parent item still uses its own URL.',
+            initCollapsed: true,
+          },
+        },
       ],
       maxRows: 12,
       admin: {

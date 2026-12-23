@@ -12,6 +12,8 @@ const EXTRA_NAV = [
 export async function up({ payload }: MigrateUpArgs): Promise<void> {
   const header = await payload.findGlobal({ slug: 'header', overrideAccess: true })
   const navItems = Array.isArray(header?.navItems) ? [...header.navItems] : []
+  // Empty headers are filled by the production seed after migrations.
+  if (navItems.length === 0) return
   const existingUrls = new Set(
     navItems
       .map((item) => {

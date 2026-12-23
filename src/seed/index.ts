@@ -7,13 +7,13 @@ import {
   ABOUT_MARKDOWN,
   COMMUNITY_MARKDOWN,
   FOOTER_NAV,
-  HEADER_NAV,
   HOME_CTA,
   HOME_INTRO,
   PAYLOAD_BLOG_SOURCE,
   PRIVACY_MARKDOWN,
   SECTIONS,
 } from './content'
+import { headerNavItems } from './headerNav'
 
 export const SEED_CONTEXT: RequestContext = { disableRevalidate: true, system: true }
 
@@ -98,7 +98,7 @@ const pageData = async (payload: Payload, slug: string): Promise<Omit<Page, 'cre
   }
 }
 
-const navItems = (items: readonly (readonly [string, string])[]) =>
+const footerNavItems = (items: typeof FOOTER_NAV) =>
   items.map(([label, url]) => ({
     link: { label, newTab: url.startsWith('http'), type: 'custom' as const, url },
   }))
@@ -131,14 +131,15 @@ export const seed = async (payload: Payload): Promise<SeedSummary> => {
     summary[`page:${slug}`] = totalDocs === 0 ? 'created' : 'exists'
   }
 
-  for (const [slug, items] of [
-    ['header', HEADER_NAV],
-    ['footer', FOOTER_NAV],
-  ] as const) {
+  for (const slug of ['header', 'footer'] as const) {
     const global = await payload.findGlobal({ slug, depth: 0 })
     const empty = !global.navItems?.length
     if (empty) {
-      await payload.updateGlobal({ slug, context, data: { navItems: navItems(items) } })
+      if (slug === 'header') {
+        await payload.updateGlobal({ slug, context, data: { navItems: headerNavItems() } })
+      } else {
+        await payload.updateGlobal({ slug, context, data: { navItems: footerNavItems(FOOTER_NAV) } })
+      }
     }
     summary[`global:${slug}`] = empty ? 'created' : 'exists'
   }

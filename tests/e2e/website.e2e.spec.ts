@@ -24,9 +24,25 @@ test.describe('Layout and consent', () => {
   test('header navigation and the not-affiliated footer note', async ({ page }) => {
     await page.goto('/')
     const nav = page.getByRole('navigation', { name: 'Main' })
-    for (const label of ['News', 'Resources', 'Plugins', 'Builds']) {
+    for (const label of ['News', 'Organizations', 'Plugins', 'Community']) {
       await expect(nav.getByRole('link', { name: label })).toBeVisible()
     }
+    await expect(nav.getByRole('link', { name: 'Resources' })).toHaveCount(0)
+    await expect(nav.getByRole('link', { name: 'Builds' })).toHaveCount(0)
+    await expect(nav.getByRole('link', { name: 'Contributors' })).toHaveCount(0)
+    await nav.getByRole('link', { name: 'Community' }).hover()
+    for (const label of ['Contributors', 'Builds', 'Resources']) {
+      await expect(page.getByRole('menuitem', { name: label })).toBeVisible()
+    }
+    await page.mouse.move(0, 0)
+    await expect(page.getByRole('menuitem', { name: 'Contributors' })).toHaveCount(0)
+    await nav.getByRole('button', { name: 'Open Community menu' }).click()
+    for (const label of ['Contributors', 'Builds', 'Resources']) {
+      await expect(page.getByRole('menuitem', { name: label })).toBeVisible()
+    }
+    await page.keyboard.press('Escape')
+    await nav.getByRole('link', { name: 'Community' }).click()
+    await page.waitForURL('/community')
     await expect(page.getByTestId('not-affiliated-note')).toContainText('not affiliated')
     // The account menu loads the session in the browser.
     await expect(page.getByRole('banner').getByRole('link', { name: 'Sign in' })).toBeVisible({

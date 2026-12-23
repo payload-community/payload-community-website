@@ -1,6 +1,7 @@
 import * as migration_20261010_084128_unique_optional_fields from './20261010_084128_unique_optional_fields';
 import * as migration_20261125_145500_site_name from './20261125_145500_site_name';
 import * as migration_20261125_180000_community_navigation from './20261125_180000_community_navigation';
+import * as migration_20261223_nested_header_nav from './20261223_nested_header_nav';
 
 export const migrations = [
   {
@@ -17,5 +18,10 @@ export const migrations = [
     up: migration_20261125_180000_community_navigation.up,
     down: migration_20261125_180000_community_navigation.down,
     name: '20261125_180000_community_navigation'
+  },
+  {
+    up: migration_20261223_nested_header_nav.up,
+    down: migration_20261223_nested_header_nav.down,
+    name: '20261223_nested_header_nav'
   },
 ];

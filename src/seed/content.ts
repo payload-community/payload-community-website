@@ -8,15 +8,37 @@ export const PAYLOAD_BLOG_SOURCE = {
 } as const
 
 export const HEADER_NAV = [
-  ['Home', '/'],
-  ['News', '/news'],
-  ['Resources', '/resources'],
-  ['Plugins', '/plugins'],
-  ['Builds', '/builds'],
-  ['Contributors', '/contributors'],
-  ['Organizations', '/organizations'],
-  ['Community', '/community'],
-  ['About', '/about'],
+  { label: 'Home', url: '/' },
+  { label: 'News', url: '/news' },
+  { label: 'Organizations', url: '/organizations' },
+  { label: 'Plugins', url: '/plugins' },
+  {
+    children: [
+      { label: 'Contributors', url: '/contributors' },
+      { label: 'Builds', url: '/builds' },
+      { label: 'Resources', url: '/resources' },
+    ],
+    label: 'Community',
+    url: '/community',
+  },
+  { label: 'About', url: '/about' },
+] as const
+
+/** Flat header URLs seeded before the two-level menu (with or without the F1 items). */
+export const PREVIOUS_FLAT_HEADER_URLS = [
+  '/',
+  '/news',
+  '/resources',
+  '/plugins',
+  '/builds',
+  '/community',
+  '/about',
+] as const
+
+export const PREVIOUS_FLAT_HEADER_URLS_WITH_F1 = [
+  ...PREVIOUS_FLAT_HEADER_URLS,
+  '/contributors',
+  '/organizations',
 ] as const
 
 export const FOOTER_NAV = [
