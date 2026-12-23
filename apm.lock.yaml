@@ -1,0 +1,1258 @@
+lockfile_version: '4'
+apm_version: 1.0.0
+manifest_targets:
+- claude
+- codex
+- copilot
+- cursor
+- grok-build
+- opencode
+dependencies:
+- repo_url: lingui/skills
+  name: lingui
+  host: github.com
+  resolved_commit: 0aae72c4f2733d75276cf7ac083997a29255f007
+  version: 0aae72c
+  package_type: marketplace_plugin
+  deployed_files:
+  - .agents/skills/enhanced-message-context
+  - .agents/skills/enhanced-message-context/LICENSE
+  - .agents/skills/enhanced-message-context/SKILL.md
+  - .agents/skills/find-unwrapped-strings
+  - .agents/skills/find-unwrapped-strings/LICENSE
+  - .agents/skills/find-unwrapped-strings/SKILL.md
+  - .agents/skills/find-unwrapped-strings/references/eslint-config.md
+  - .agents/skills/lingui-best-practices
+  - .agents/skills/lingui-best-practices/LICENSE
+  - .agents/skills/lingui-best-practices/SKILL.md
+  - .agents/skills/lingui-best-practices/references/common-mistakes.md
+  - .agents/skills/lingui-best-practices/references/configuration.md
+  - .agents/skills/lingui-best-practices/references/integration-recipes.md
+  - .agents/skills/lingui-framework-setup
+  - .agents/skills/lingui-framework-setup/LICENSE
+  - .agents/skills/lingui-framework-setup/SKILL.md
+  - .agents/skills/lingui-framework-setup/references/nextjs-app-router.md
+  - .agents/skills/lingui-framework-setup/references/react-router-remix.md
+  - .agents/skills/lingui-framework-setup/references/tanstack-start.md
+  - .agents/skills/lingui-framework-setup/references/vite-spa.md
+  - .agents/skills/lingui-framework-setup/references/vue-vite.md
+  - .agents/skills/migrate-i18next-to-lingui
+  - .agents/skills/migrate-i18next-to-lingui/LICENSE
+  - .agents/skills/migrate-i18next-to-lingui/SKILL.md
+  - .agents/skills/migrate-i18next-to-lingui/references/catalog-conversion.md
+  - .agents/skills/migrate-i18next-to-lingui/references/migration-patterns.md
+  - .agents/skills/swc-plugin-compatibility
+  - .agents/skills/swc-plugin-compatibility/LICENSE
+  - .agents/skills/swc-plugin-compatibility/SKILL.md
+  - .grok/skills/enhanced-message-context
+  - .grok/skills/enhanced-message-context/LICENSE
+  - .grok/skills/enhanced-message-context/SKILL.md
+  - .grok/skills/find-unwrapped-strings
+  - .grok/skills/find-unwrapped-strings/LICENSE
+  - .grok/skills/find-unwrapped-strings/SKILL.md
+  - .grok/skills/find-unwrapped-strings/references/eslint-config.md
+  - .grok/skills/lingui-best-practices
+  - .grok/skills/lingui-best-practices/LICENSE
+  - .grok/skills/lingui-best-practices/SKILL.md
+  - .grok/skills/lingui-best-practices/references/common-mistakes.md
+  - .grok/skills/lingui-best-practices/references/configuration.md
+  - .grok/skills/lingui-best-practices/references/integration-recipes.md
+  - .grok/skills/lingui-framework-setup
+  - .grok/skills/lingui-framework-setup/LICENSE
+  - .grok/skills/lingui-framework-setup/SKILL.md
+  - .grok/skills/lingui-framework-setup/references/nextjs-app-router.md
+  - .grok/skills/lingui-framework-setup/references/react-router-remix.md
+  - .grok/skills/lingui-framework-setup/references/tanstack-start.md
+  - .grok/skills/lingui-framework-setup/references/vite-spa.md
+  - .grok/skills/lingui-framework-setup/references/vue-vite.md
+  - .grok/skills/migrate-i18next-to-lingui
+  - .grok/skills/migrate-i18next-to-lingui/LICENSE
+  - .grok/skills/migrate-i18next-to-lingui/SKILL.md
+  - .grok/skills/migrate-i18next-to-lingui/references/catalog-conversion.md
+  - .grok/skills/migrate-i18next-to-lingui/references/migration-patterns.md
+  - .grok/skills/swc-plugin-compatibility
+  - .grok/skills/swc-plugin-compatibility/LICENSE
+  - .grok/skills/swc-plugin-compatibility/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/enhanced-message-context/LICENSE: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+    .agents/skills/enhanced-message-context/SKILL.md: sha256:438b8ee3d0d91dd34d05ffbdc19f3ccb4208b2d56100d7ebd3d46c6e3eb5d0e5
+    .agents/skills/find-unwrapped-strings/LICENSE: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+    .agents/skills/find-unwrapped-strings/SKILL.md: sha256:1f8b8e2baef5976ece84aa2f8d68179188f8cecbd944069f40cf63902a621389
+    .agents/skills/find-unwrapped-strings/references/eslint-config.md: sha256:1c02dd0f43de817dd0b509c18456daae36ad56e5443c7f723bb3dc7e5aac29bd
+    .agents/skills/lingui-best-practices/LICENSE: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+    .agents/skills/lingui-best-practices/SKILL.md: sha256:50cd0236f36d4711ada3b25daa8334e60c27f0f1051b49a2b852a0e15d968c21
+    .agents/skills/lingui-best-practices/references/common-mistakes.md: sha256:a526e54c932469c927f8db055340a1469b8c688f4d9e3bf865699d2ddc447840
+    .agents/skills/lingui-best-practices/references/configuration.md: sha256:228082b4ad320318bffc442db62d4735ac5778982c6c401538f3fa59d0160b66
+    .agents/skills/lingui-best-practices/references/integration-recipes.md: sha256:8dc65491f67f62e9041869ab9bd973f9dced68d98f607b177053ae68f934f20e
+    .agents/skills/lingui-framework-setup/LICENSE: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+    .agents/skills/lingui-framework-setup/SKILL.md: sha256:8e65591bb48b9a0aff14307f14c79c9da7d7c983d5f5d2b71696b45bba2eca53
+    .agents/skills/lingui-framework-setup/references/nextjs-app-router.md: sha256:8e9490d15fd2c7429e6a6a39feb63b129ca3c068247a4a5eaae9f27d9e1399ba
+    .agents/skills/lingui-framework-setup/references/react-router-remix.md: sha256:5788b3f2fed8f6bb7eb67d7f37acb1be7e98eac722b0a4755d18df195be9e16e
+    .agents/skills/lingui-framework-setup/references/tanstack-start.md: sha256:7697450f203c2da3ed9ed7939b6e3e1fa6985c69e9aacfbb592769fa75137eed
+    .agents/skills/lingui-framework-setup/references/vite-spa.md: sha256:1ed0c29ca0473bd4837f9fa48cef078b80848cd2f99f4aecc43bc6bb7f0b75a8
+    .agents/skills/lingui-framework-setup/references/vue-vite.md: sha256:0666ef30f2d95666fa4b6824a1152f7dd50b8d293d377fa9c2faee04e66599a4
+    .agents/skills/migrate-i18next-to-lingui/LICENSE: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+    .agents/skills/migrate-i18next-to-lingui/SKILL.md: sha256:f6ad26851b64111b3872e770d9daeb0f4c1d7477dbfdad6bb50a4efad8681ab9
+    .agents/skills/migrate-i18next-to-lingui/references/catalog-conversion.md: sha256:254a38d947c81f9c54ba09f798bd2bc0da93be30c406cdb70b4cb148283bd914
+    .agents/skills/migrate-i18next-to-lingui/references/migration-patterns.md: sha256:683422edcb8e88dc6dd33028436c3c1fbd327dcb87a1fd4b00c41cdc5b06e37a
+    .agents/skills/swc-plugin-compatibility/LICENSE: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+    .agents/skills/swc-plugin-compatibility/SKILL.md: sha256:0fb8e40f8e9126afac478258e4b722101cb6e906ed5e48fe4a46da920de6607a
+    .grok/skills/enhanced-message-context/LICENSE: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+    .grok/skills/enhanced-message-context/SKILL.md: sha256:438b8ee3d0d91dd34d05ffbdc19f3ccb4208b2d56100d7ebd3d46c6e3eb5d0e5
+    .grok/skills/find-unwrapped-strings/LICENSE: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+    .grok/skills/find-unwrapped-strings/SKILL.md: sha256:1f8b8e2baef5976ece84aa2f8d68179188f8cecbd944069f40cf63902a621389
+    .grok/skills/find-unwrapped-strings/references/eslint-config.md: sha256:1c02dd0f43de817dd0b509c18456daae36ad56e5443c7f723bb3dc7e5aac29bd
+    .grok/skills/lingui-best-practices/LICENSE: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+    .grok/skills/lingui-best-practices/SKILL.md: sha256:50cd0236f36d4711ada3b25daa8334e60c27f0f1051b49a2b852a0e15d968c21
+    .grok/skills/lingui-best-practices/references/common-mistakes.md: sha256:a526e54c932469c927f8db055340a1469b8c688f4d9e3bf865699d2ddc447840
+    .grok/skills/lingui-best-practices/references/configuration.md: sha256:228082b4ad320318bffc442db62d4735ac5778982c6c401538f3fa59d0160b66
+    .grok/skills/lingui-best-practices/references/integration-recipes.md: sha256:8dc65491f67f62e9041869ab9bd973f9dced68d98f607b177053ae68f934f20e
+    .grok/skills/lingui-framework-setup/LICENSE: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+    .grok/skills/lingui-framework-setup/SKILL.md: sha256:8e65591bb48b9a0aff14307f14c79c9da7d7c983d5f5d2b71696b45bba2eca53
+    .grok/skills/lingui-framework-setup/references/nextjs-app-router.md: sha256:8e9490d15fd2c7429e6a6a39feb63b129ca3c068247a4a5eaae9f27d9e1399ba
+    .grok/skills/lingui-framework-setup/references/react-router-remix.md: sha256:5788b3f2fed8f6bb7eb67d7f37acb1be7e98eac722b0a4755d18df195be9e16e
+    .grok/skills/lingui-framework-setup/references/tanstack-start.md: sha256:7697450f203c2da3ed9ed7939b6e3e1fa6985c69e9aacfbb592769fa75137eed
+    .grok/skills/lingui-framework-setup/references/vite-spa.md: sha256:1ed0c29ca0473bd4837f9fa48cef078b80848cd2f99f4aecc43bc6bb7f0b75a8
+    .grok/skills/lingui-framework-setup/references/vue-vite.md: sha256:0666ef30f2d95666fa4b6824a1152f7dd50b8d293d377fa9c2faee04e66599a4
+    .grok/skills/migrate-i18next-to-lingui/LICENSE: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+    .grok/skills/migrate-i18next-to-lingui/SKILL.md: sha256:f6ad26851b64111b3872e770d9daeb0f4c1d7477dbfdad6bb50a4efad8681ab9
+    .grok/skills/migrate-i18next-to-lingui/references/catalog-conversion.md: sha256:254a38d947c81f9c54ba09f798bd2bc0da93be30c406cdb70b4cb148283bd914
+    .grok/skills/migrate-i18next-to-lingui/references/migration-patterns.md: sha256:683422edcb8e88dc6dd33028436c3c1fbd327dcb87a1fd4b00c41cdc5b06e37a
+    .grok/skills/swc-plugin-compatibility/LICENSE: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+    .grok/skills/swc-plugin-compatibility/SKILL.md: sha256:0fb8e40f8e9126afac478258e4b722101cb6e906ed5e48fe4a46da920de6607a
+  content_hash: sha256:54c141c03821a5133aaffd24bc076c938fe62d7ff5b00eb46cbc6ea1c2a25084
+  declared_license: MIT
+  carried_licenses:
+  - path: .apm/skills/enhanced-message-context/LICENSE
+    source: LICENSE
+    hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+  - path: .apm/skills/find-unwrapped-strings/LICENSE
+    source: LICENSE
+    hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+  - path: .apm/skills/lingui-best-practices/LICENSE
+    source: LICENSE
+    hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+  - path: .apm/skills/lingui-framework-setup/LICENSE
+    source: LICENSE
+    hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+  - path: .apm/skills/migrate-i18next-to-lingui/LICENSE
+    source: LICENSE
+    hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+  - path: .apm/skills/swc-plugin-compatibility/LICENSE
+    source: LICENSE
+    hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+  - path: skills/enhanced-message-context/LICENSE
+    source: LICENSE
+    hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+  - path: skills/find-unwrapped-strings/LICENSE
+    source: LICENSE
+    hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+  - path: skills/lingui-best-practices/LICENSE
+    source: LICENSE
+    hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+  - path: skills/lingui-framework-setup/LICENSE
+    source: LICENSE
+    hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+  - path: skills/migrate-i18next-to-lingui/LICENSE
+    source: LICENSE
+    hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+  - path: skills/swc-plugin-compatibility/LICENSE
+    source: LICENSE
+    hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+  native_plugin:
+    name: lingui
+    root: .agents/plugins/lingui
+    fingerprint: sha256:75ec4cc47cc538df3b7f99e07f95ef3b6812ac4eb3b5188474cf8386a6dd830a
+    marketplace:
+      name: apm-p-44b84598
+      path: ./.agents/plugins
+  native_declared:
+  - claude
+  - copilot
+- repo_url: payloadcms/skills
+  name: skills
+  host: github.com
+  resolved_commit: 832d5bc4258ae784f08cb7f03a3a674d6b2fa5f1
+  version: unknown
+  package_type: skill_bundle
+  deployed_files:
+  - .agents/skills/cms-migration
+  - .agents/skills/cms-migration/SKILL.md
+  - .agents/skills/cms-migration/reference/PAYLOAD-FIELD-REFERENCE.md
+  - .agents/skills/payload
+  - .agents/skills/payload/README.md
+  - .agents/skills/payload/SKILL.md
+  - .agents/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md
+  - .agents/skills/payload/reference/ACCESS-CONTROL.md
+  - .agents/skills/payload/reference/ADAPTERS.md
+  - .agents/skills/payload/reference/ADVANCED.md
+  - .agents/skills/payload/reference/COLLECTIONS.md
+  - .agents/skills/payload/reference/ENDPOINTS.md
+  - .agents/skills/payload/reference/FIELD-TYPE-GUARDS.md
+  - .agents/skills/payload/reference/FIELDS.md
+  - .agents/skills/payload/reference/HOOKS.md
+  - .agents/skills/payload/reference/PLUGIN-DEVELOPMENT.md
+  - .agents/skills/payload/reference/QUERIES.md
+  - .claude/skills/cms-migration
+  - .claude/skills/cms-migration/SKILL.md
+  - .claude/skills/cms-migration/reference/PAYLOAD-FIELD-REFERENCE.md
+  - .claude/skills/payload
+  - .claude/skills/payload/README.md
+  - .claude/skills/payload/SKILL.md
+  - .claude/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md
+  - .claude/skills/payload/reference/ACCESS-CONTROL.md
+  - .claude/skills/payload/reference/ADAPTERS.md
+  - .claude/skills/payload/reference/ADVANCED.md
+  - .claude/skills/payload/reference/COLLECTIONS.md
+  - .claude/skills/payload/reference/ENDPOINTS.md
+  - .claude/skills/payload/reference/FIELD-TYPE-GUARDS.md
+  - .claude/skills/payload/reference/FIELDS.md
+  - .claude/skills/payload/reference/HOOKS.md
+  - .claude/skills/payload/reference/PLUGIN-DEVELOPMENT.md
+  - .claude/skills/payload/reference/QUERIES.md
+  - .grok/skills/cms-migration
+  - .grok/skills/cms-migration/SKILL.md
+  - .grok/skills/cms-migration/reference/PAYLOAD-FIELD-REFERENCE.md
+  - .grok/skills/payload
+  - .grok/skills/payload/README.md
+  - .grok/skills/payload/SKILL.md
+  - .grok/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md
+  - .grok/skills/payload/reference/ACCESS-CONTROL.md
+  - .grok/skills/payload/reference/ADAPTERS.md
+  - .grok/skills/payload/reference/ADVANCED.md
+  - .grok/skills/payload/reference/COLLECTIONS.md
+  - .grok/skills/payload/reference/ENDPOINTS.md
+  - .grok/skills/payload/reference/FIELD-TYPE-GUARDS.md
+  - .grok/skills/payload/reference/FIELDS.md
+  - .grok/skills/payload/reference/HOOKS.md
+  - .grok/skills/payload/reference/PLUGIN-DEVELOPMENT.md
+  - .grok/skills/payload/reference/QUERIES.md
+  deployed_file_hashes:
+    .agents/skills/cms-migration/SKILL.md: sha256:f1799f2471e4d1a35189a6af406677ffb1bc1f83f0681ce0f6a6c7d0fc75c594
+    .agents/skills/cms-migration/reference/PAYLOAD-FIELD-REFERENCE.md: sha256:a716216645e2150d5c8d514dd8f54a78c120e97ebc20f9dd2f3f1b0d6f3f23cb
+    .agents/skills/payload/README.md: sha256:8ae8f66133c15ac2e215c08a85f02c9584b9abb534b3708c646f855b030878d6
+    .agents/skills/payload/SKILL.md: sha256:050fc66234ef54906e34a1c0f5209ad7558f9adc59a7a0efd4db342f81427e20
+    .agents/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md: sha256:d9f8d8dea33afe17cfb060ee2b61bb28917ad366fad0184b8c22013fb37d6609
+    .agents/skills/payload/reference/ACCESS-CONTROL.md: sha256:b2450eae4441a156177215366e9fc49c31966f9d06c7ec8cafd67883f553fbdb
+    .agents/skills/payload/reference/ADAPTERS.md: sha256:b3114cd31914dbc3a79928da5625c39f49a2010428766c6d1eb971f9e809e5eb
+    .agents/skills/payload/reference/ADVANCED.md: sha256:1d05880d9bb88686630aef9489a5d84411ae0aedbbec0d525e68fd66672659e3
+    .agents/skills/payload/reference/COLLECTIONS.md: sha256:7c4d8b95ff6a0e8d01880668656061ed55c17a4715c313474057a3810278a445
+    .agents/skills/payload/reference/ENDPOINTS.md: sha256:126c5bc1d99e794720c21b38b748b85d118a9b6c13fbf7913df7f90ae310f874
+    .agents/skills/payload/reference/FIELD-TYPE-GUARDS.md: sha256:cb8a4eecb78a0cb5eb151345ff8079f33b05a5bb9ce4f182c598416e3bab3951
+    .agents/skills/payload/reference/FIELDS.md: sha256:e7e93833a67b4064fde7d0a8d17e32e4f34cdc6b0c695656e2f88547ced32058
+    .agents/skills/payload/reference/HOOKS.md: sha256:c77dddf075e571818b87e1bd4056c634aae4fbf19bec36624dd11afd91aca6ef
+    .agents/skills/payload/reference/PLUGIN-DEVELOPMENT.md: sha256:cfd8360430e0216328cf07d57fc7722b2a69a257254d9396fc4fd0842342134b
+    .agents/skills/payload/reference/QUERIES.md: sha256:468ca0bb663f3a818ad50072906feafb6b4ee665b4565d93494a89bfe0906ed0
+    .claude/skills/cms-migration/SKILL.md: sha256:f1799f2471e4d1a35189a6af406677ffb1bc1f83f0681ce0f6a6c7d0fc75c594
+    .claude/skills/cms-migration/reference/PAYLOAD-FIELD-REFERENCE.md: sha256:a716216645e2150d5c8d514dd8f54a78c120e97ebc20f9dd2f3f1b0d6f3f23cb
+    .claude/skills/payload/README.md: sha256:8ae8f66133c15ac2e215c08a85f02c9584b9abb534b3708c646f855b030878d6
+    .claude/skills/payload/SKILL.md: sha256:050fc66234ef54906e34a1c0f5209ad7558f9adc59a7a0efd4db342f81427e20
+    .claude/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md: sha256:d9f8d8dea33afe17cfb060ee2b61bb28917ad366fad0184b8c22013fb37d6609
+    .claude/skills/payload/reference/ACCESS-CONTROL.md: sha256:b2450eae4441a156177215366e9fc49c31966f9d06c7ec8cafd67883f553fbdb
+    .claude/skills/payload/reference/ADAPTERS.md: sha256:b3114cd31914dbc3a79928da5625c39f49a2010428766c6d1eb971f9e809e5eb
+    .claude/skills/payload/reference/ADVANCED.md: sha256:1d05880d9bb88686630aef9489a5d84411ae0aedbbec0d525e68fd66672659e3
+    .claude/skills/payload/reference/COLLECTIONS.md: sha256:7c4d8b95ff6a0e8d01880668656061ed55c17a4715c313474057a3810278a445
+    .claude/skills/payload/reference/ENDPOINTS.md: sha256:126c5bc1d99e794720c21b38b748b85d118a9b6c13fbf7913df7f90ae310f874
+    .claude/skills/payload/reference/FIELD-TYPE-GUARDS.md: sha256:cb8a4eecb78a0cb5eb151345ff8079f33b05a5bb9ce4f182c598416e3bab3951
+    .claude/skills/payload/reference/FIELDS.md: sha256:e7e93833a67b4064fde7d0a8d17e32e4f34cdc6b0c695656e2f88547ced32058
+    .claude/skills/payload/reference/HOOKS.md: sha256:c77dddf075e571818b87e1bd4056c634aae4fbf19bec36624dd11afd91aca6ef
+    .claude/skills/payload/reference/PLUGIN-DEVELOPMENT.md: sha256:cfd8360430e0216328cf07d57fc7722b2a69a257254d9396fc4fd0842342134b
+    .claude/skills/payload/reference/QUERIES.md: sha256:468ca0bb663f3a818ad50072906feafb6b4ee665b4565d93494a89bfe0906ed0
+    .grok/skills/cms-migration/SKILL.md: sha256:f1799f2471e4d1a35189a6af406677ffb1bc1f83f0681ce0f6a6c7d0fc75c594
+    .grok/skills/cms-migration/reference/PAYLOAD-FIELD-REFERENCE.md: sha256:a716216645e2150d5c8d514dd8f54a78c120e97ebc20f9dd2f3f1b0d6f3f23cb
+    .grok/skills/payload/README.md: sha256:8ae8f66133c15ac2e215c08a85f02c9584b9abb534b3708c646f855b030878d6
+    .grok/skills/payload/SKILL.md: sha256:050fc66234ef54906e34a1c0f5209ad7558f9adc59a7a0efd4db342f81427e20
+    .grok/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md: sha256:d9f8d8dea33afe17cfb060ee2b61bb28917ad366fad0184b8c22013fb37d6609
+    .grok/skills/payload/reference/ACCESS-CONTROL.md: sha256:b2450eae4441a156177215366e9fc49c31966f9d06c7ec8cafd67883f553fbdb
+    .grok/skills/payload/reference/ADAPTERS.md: sha256:b3114cd31914dbc3a79928da5625c39f49a2010428766c6d1eb971f9e809e5eb
+    .grok/skills/payload/reference/ADVANCED.md: sha256:1d05880d9bb88686630aef9489a5d84411ae0aedbbec0d525e68fd66672659e3
+    .grok/skills/payload/reference/COLLECTIONS.md: sha256:7c4d8b95ff6a0e8d01880668656061ed55c17a4715c313474057a3810278a445
+    .grok/skills/payload/reference/ENDPOINTS.md: sha256:126c5bc1d99e794720c21b38b748b85d118a9b6c13fbf7913df7f90ae310f874
+    .grok/skills/payload/reference/FIELD-TYPE-GUARDS.md: sha256:cb8a4eecb78a0cb5eb151345ff8079f33b05a5bb9ce4f182c598416e3bab3951
+    .grok/skills/payload/reference/FIELDS.md: sha256:e7e93833a67b4064fde7d0a8d17e32e4f34cdc6b0c695656e2f88547ced32058
+    .grok/skills/payload/reference/HOOKS.md: sha256:c77dddf075e571818b87e1bd4056c634aae4fbf19bec36624dd11afd91aca6ef
+    .grok/skills/payload/reference/PLUGIN-DEVELOPMENT.md: sha256:cfd8360430e0216328cf07d57fc7722b2a69a257254d9396fc4fd0842342134b
+    .grok/skills/payload/reference/QUERIES.md: sha256:468ca0bb663f3a818ad50072906feafb6b4ee665b4565d93494a89bfe0906ed0
+  content_hash: sha256:90a4dccd2e21066d83e69a4cf5a53375880e0329ae1402bd028e68ade47ea492
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cms-migration
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cms-migration/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:f1799f2471e4d1a35189a6af406677ffb1bc1f83f0681ce0f6a6c7d0fc75c594
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cms-migration/reference/PAYLOAD-FIELD-REFERENCE.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:a716216645e2150d5c8d514dd8f54a78c120e97ebc20f9dd2f3f1b0d6f3f23cb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/README.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:8ae8f66133c15ac2e215c08a85f02c9584b9abb534b3708c646f855b030878d6
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:050fc66234ef54906e34a1c0f5209ad7558f9adc59a7a0efd4db342f81427e20
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:d9f8d8dea33afe17cfb060ee2b61bb28917ad366fad0184b8c22013fb37d6609
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/ACCESS-CONTROL.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:b2450eae4441a156177215366e9fc49c31966f9d06c7ec8cafd67883f553fbdb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/ADAPTERS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:b3114cd31914dbc3a79928da5625c39f49a2010428766c6d1eb971f9e809e5eb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/ADVANCED.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:1d05880d9bb88686630aef9489a5d84411ae0aedbbec0d525e68fd66672659e3
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/COLLECTIONS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:7c4d8b95ff6a0e8d01880668656061ed55c17a4715c313474057a3810278a445
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/ENDPOINTS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:126c5bc1d99e794720c21b38b748b85d118a9b6c13fbf7913df7f90ae310f874
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/FIELD-TYPE-GUARDS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:cb8a4eecb78a0cb5eb151345ff8079f33b05a5bb9ce4f182c598416e3bab3951
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/FIELDS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:e7e93833a67b4064fde7d0a8d17e32e4f34cdc6b0c695656e2f88547ced32058
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/HOOKS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:c77dddf075e571818b87e1bd4056c634aae4fbf19bec36624dd11afd91aca6ef
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/PLUGIN-DEVELOPMENT.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:cfd8360430e0216328cf07d57fc7722b2a69a257254d9396fc4fd0842342134b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/payload/reference/QUERIES.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:468ca0bb663f3a818ad50072906feafb6b4ee665b4565d93494a89bfe0906ed0
+- kind: project-relative
+  target: codex
+  value: .agents/skills/cms-migration
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/cms-migration/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:f1799f2471e4d1a35189a6af406677ffb1bc1f83f0681ce0f6a6c7d0fc75c594
+- kind: project-relative
+  target: codex
+  value: .agents/skills/cms-migration/reference/PAYLOAD-FIELD-REFERENCE.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:a716216645e2150d5c8d514dd8f54a78c120e97ebc20f9dd2f3f1b0d6f3f23cb
+- kind: project-relative
+  target: codex
+  value: .agents/skills/enhanced-message-context
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/enhanced-message-context/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/enhanced-message-context/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:438b8ee3d0d91dd34d05ffbdc19f3ccb4208b2d56100d7ebd3d46c6e3eb5d0e5
+- kind: project-relative
+  target: codex
+  value: .agents/skills/find-unwrapped-strings
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/find-unwrapped-strings/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/find-unwrapped-strings/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:1f8b8e2baef5976ece84aa2f8d68179188f8cecbd944069f40cf63902a621389
+- kind: project-relative
+  target: codex
+  value: .agents/skills/find-unwrapped-strings/references/eslint-config.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:1c02dd0f43de817dd0b509c18456daae36ad56e5443c7f723bb3dc7e5aac29bd
+- kind: project-relative
+  target: codex
+  value: .agents/skills/lingui-best-practices
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/lingui-best-practices/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/lingui-best-practices/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:50cd0236f36d4711ada3b25daa8334e60c27f0f1051b49a2b852a0e15d968c21
+- kind: project-relative
+  target: codex
+  value: .agents/skills/lingui-best-practices/references/common-mistakes.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:a526e54c932469c927f8db055340a1469b8c688f4d9e3bf865699d2ddc447840
+- kind: project-relative
+  target: codex
+  value: .agents/skills/lingui-best-practices/references/configuration.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:228082b4ad320318bffc442db62d4735ac5778982c6c401538f3fa59d0160b66
+- kind: project-relative
+  target: codex
+  value: .agents/skills/lingui-best-practices/references/integration-recipes.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:8dc65491f67f62e9041869ab9bd973f9dced68d98f607b177053ae68f934f20e
+- kind: project-relative
+  target: codex
+  value: .agents/skills/lingui-framework-setup
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/lingui-framework-setup/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/lingui-framework-setup/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:8e65591bb48b9a0aff14307f14c79c9da7d7c983d5f5d2b71696b45bba2eca53
+- kind: project-relative
+  target: codex
+  value: .agents/skills/lingui-framework-setup/references/nextjs-app-router.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:8e9490d15fd2c7429e6a6a39feb63b129ca3c068247a4a5eaae9f27d9e1399ba
+- kind: project-relative
+  target: codex
+  value: .agents/skills/lingui-framework-setup/references/react-router-remix.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:5788b3f2fed8f6bb7eb67d7f37acb1be7e98eac722b0a4755d18df195be9e16e
+- kind: project-relative
+  target: codex
+  value: .agents/skills/lingui-framework-setup/references/tanstack-start.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:7697450f203c2da3ed9ed7939b6e3e1fa6985c69e9aacfbb592769fa75137eed
+- kind: project-relative
+  target: codex
+  value: .agents/skills/lingui-framework-setup/references/vite-spa.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:1ed0c29ca0473bd4837f9fa48cef078b80848cd2f99f4aecc43bc6bb7f0b75a8
+- kind: project-relative
+  target: codex
+  value: .agents/skills/lingui-framework-setup/references/vue-vite.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:0666ef30f2d95666fa4b6824a1152f7dd50b8d293d377fa9c2faee04e66599a4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/migrate-i18next-to-lingui
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/migrate-i18next-to-lingui/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/migrate-i18next-to-lingui/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:f6ad26851b64111b3872e770d9daeb0f4c1d7477dbfdad6bb50a4efad8681ab9
+- kind: project-relative
+  target: codex
+  value: .agents/skills/migrate-i18next-to-lingui/references/catalog-conversion.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:254a38d947c81f9c54ba09f798bd2bc0da93be30c406cdb70b4cb148283bd914
+- kind: project-relative
+  target: codex
+  value: .agents/skills/migrate-i18next-to-lingui/references/migration-patterns.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:683422edcb8e88dc6dd33028436c3c1fbd327dcb87a1fd4b00c41cdc5b06e37a
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payload
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payload/README.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:8ae8f66133c15ac2e215c08a85f02c9584b9abb534b3708c646f855b030878d6
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payload/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:050fc66234ef54906e34a1c0f5209ad7558f9adc59a7a0efd4db342f81427e20
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:d9f8d8dea33afe17cfb060ee2b61bb28917ad366fad0184b8c22013fb37d6609
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payload/reference/ACCESS-CONTROL.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:b2450eae4441a156177215366e9fc49c31966f9d06c7ec8cafd67883f553fbdb
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payload/reference/ADAPTERS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:b3114cd31914dbc3a79928da5625c39f49a2010428766c6d1eb971f9e809e5eb
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payload/reference/ADVANCED.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:1d05880d9bb88686630aef9489a5d84411ae0aedbbec0d525e68fd66672659e3
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payload/reference/COLLECTIONS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:7c4d8b95ff6a0e8d01880668656061ed55c17a4715c313474057a3810278a445
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payload/reference/ENDPOINTS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:126c5bc1d99e794720c21b38b748b85d118a9b6c13fbf7913df7f90ae310f874
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payload/reference/FIELD-TYPE-GUARDS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:cb8a4eecb78a0cb5eb151345ff8079f33b05a5bb9ce4f182c598416e3bab3951
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payload/reference/FIELDS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:e7e93833a67b4064fde7d0a8d17e32e4f34cdc6b0c695656e2f88547ced32058
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payload/reference/HOOKS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:c77dddf075e571818b87e1bd4056c634aae4fbf19bec36624dd11afd91aca6ef
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payload/reference/PLUGIN-DEVELOPMENT.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:cfd8360430e0216328cf07d57fc7722b2a69a257254d9396fc4fd0842342134b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/payload/reference/QUERIES.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:468ca0bb663f3a818ad50072906feafb6b4ee665b4565d93494a89bfe0906ed0
+- kind: project-relative
+  target: codex
+  value: .agents/skills/swc-plugin-compatibility
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/swc-plugin-compatibility/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/swc-plugin-compatibility/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:0fb8e40f8e9126afac478258e4b722101cb6e906ed5e48fe4a46da920de6607a
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/cms-migration
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: null
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/cms-migration/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:f1799f2471e4d1a35189a6af406677ffb1bc1f83f0681ce0f6a6c7d0fc75c594
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/cms-migration/reference/PAYLOAD-FIELD-REFERENCE.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:a716216645e2150d5c8d514dd8f54a78c120e97ebc20f9dd2f3f1b0d6f3f23cb
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/enhanced-message-context
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: null
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/enhanced-message-context/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/enhanced-message-context/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:438b8ee3d0d91dd34d05ffbdc19f3ccb4208b2d56100d7ebd3d46c6e3eb5d0e5
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/find-unwrapped-strings
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: null
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/find-unwrapped-strings/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/find-unwrapped-strings/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:1f8b8e2baef5976ece84aa2f8d68179188f8cecbd944069f40cf63902a621389
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/find-unwrapped-strings/references/eslint-config.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:1c02dd0f43de817dd0b509c18456daae36ad56e5443c7f723bb3dc7e5aac29bd
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/lingui-best-practices
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: null
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/lingui-best-practices/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/lingui-best-practices/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:50cd0236f36d4711ada3b25daa8334e60c27f0f1051b49a2b852a0e15d968c21
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/lingui-best-practices/references/common-mistakes.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:a526e54c932469c927f8db055340a1469b8c688f4d9e3bf865699d2ddc447840
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/lingui-best-practices/references/configuration.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:228082b4ad320318bffc442db62d4735ac5778982c6c401538f3fa59d0160b66
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/lingui-best-practices/references/integration-recipes.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:8dc65491f67f62e9041869ab9bd973f9dced68d98f607b177053ae68f934f20e
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/lingui-framework-setup
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: null
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/lingui-framework-setup/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/lingui-framework-setup/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:8e65591bb48b9a0aff14307f14c79c9da7d7c983d5f5d2b71696b45bba2eca53
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/lingui-framework-setup/references/nextjs-app-router.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:8e9490d15fd2c7429e6a6a39feb63b129ca3c068247a4a5eaae9f27d9e1399ba
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/lingui-framework-setup/references/react-router-remix.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:5788b3f2fed8f6bb7eb67d7f37acb1be7e98eac722b0a4755d18df195be9e16e
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/lingui-framework-setup/references/tanstack-start.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:7697450f203c2da3ed9ed7939b6e3e1fa6985c69e9aacfbb592769fa75137eed
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/lingui-framework-setup/references/vite-spa.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:1ed0c29ca0473bd4837f9fa48cef078b80848cd2f99f4aecc43bc6bb7f0b75a8
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/lingui-framework-setup/references/vue-vite.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:0666ef30f2d95666fa4b6824a1152f7dd50b8d293d377fa9c2faee04e66599a4
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/migrate-i18next-to-lingui
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: null
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/migrate-i18next-to-lingui/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/migrate-i18next-to-lingui/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:f6ad26851b64111b3872e770d9daeb0f4c1d7477dbfdad6bb50a4efad8681ab9
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/migrate-i18next-to-lingui/references/catalog-conversion.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:254a38d947c81f9c54ba09f798bd2bc0da93be30c406cdb70b4cb148283bd914
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/migrate-i18next-to-lingui/references/migration-patterns.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:683422edcb8e88dc6dd33028436c3c1fbd327dcb87a1fd4b00c41cdc5b06e37a
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/payload
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: null
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/payload/README.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:8ae8f66133c15ac2e215c08a85f02c9584b9abb534b3708c646f855b030878d6
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/payload/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:050fc66234ef54906e34a1c0f5209ad7558f9adc59a7a0efd4db342f81427e20
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/payload/reference/ACCESS-CONTROL-ADVANCED.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:d9f8d8dea33afe17cfb060ee2b61bb28917ad366fad0184b8c22013fb37d6609
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/payload/reference/ACCESS-CONTROL.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:b2450eae4441a156177215366e9fc49c31966f9d06c7ec8cafd67883f553fbdb
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/payload/reference/ADAPTERS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:b3114cd31914dbc3a79928da5625c39f49a2010428766c6d1eb971f9e809e5eb
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/payload/reference/ADVANCED.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:1d05880d9bb88686630aef9489a5d84411ae0aedbbec0d525e68fd66672659e3
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/payload/reference/COLLECTIONS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:7c4d8b95ff6a0e8d01880668656061ed55c17a4715c313474057a3810278a445
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/payload/reference/ENDPOINTS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:126c5bc1d99e794720c21b38b748b85d118a9b6c13fbf7913df7f90ae310f874
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/payload/reference/FIELD-TYPE-GUARDS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:cb8a4eecb78a0cb5eb151345ff8079f33b05a5bb9ce4f182c598416e3bab3951
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/payload/reference/FIELDS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:e7e93833a67b4064fde7d0a8d17e32e4f34cdc6b0c695656e2f88547ced32058
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/payload/reference/HOOKS.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:c77dddf075e571818b87e1bd4056c634aae4fbf19bec36624dd11afd91aca6ef
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/payload/reference/PLUGIN-DEVELOPMENT.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:cfd8360430e0216328cf07d57fc7722b2a69a257254d9396fc4fd0842342134b
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/payload/reference/QUERIES.md
+  runtime: null
+  scope: project
+  owners:
+  - payloadcms/skills
+  active_owner: payloadcms/skills
+  content_hash: sha256:468ca0bb663f3a818ad50072906feafb6b4ee665b4565d93494a89bfe0906ed0
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/swc-plugin-compatibility
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: null
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/swc-plugin-compatibility/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:660966ef4eba3abdbf425b299f77d8594caa524d503336df66eb1af722e7f0b4
+- kind: project-relative
+  target: grok-build
+  value: .grok/skills/swc-plugin-compatibility/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - lingui/skills
+  active_owner: lingui/skills
+  content_hash: sha256:0fb8e40f8e9126afac478258e4b722101cb6e906ed5e48fe4a46da920de6607a

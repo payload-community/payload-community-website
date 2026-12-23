@@ -1,0 +1,22 @@
+name: plc
+version: 1.0.0
+description: APM project for app
+author: Alexey Korepov
+# Which agent platforms to deploy to.
+# Resolution order: --target flag > this field > 'apm config set target'
+# > auto-detect from filesystem.
+# Accepted values: agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, pi, windsurf
+targets:
+  - claude
+  - codex
+  - copilot
+  - cursor
+  - grok-build
+  - opencode
+dependencies:
+  apm:
+    - payloadcms/skills
+    - lingui/skills
+  mcp: []
+includes: auto
+scripts: {}
