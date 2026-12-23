@@ -4,6 +4,8 @@ on:
   push:
     tags:
       - "v*"
+    branches:
+      - develop
   workflow_call:
     inputs:
       version:
@@ -23,13 +25,13 @@ permissions:
   id-token: write
   attestations: write
 
-concurrency:
-  group: image-${{ inputs.version || github.ref_name }}
-  cancel-in-progress: false
-
 jobs:
   push:
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    concurrency:
+      group: image-${{ inputs.version || github.ref_name }}
+      cancel-in-progress: false
     steps:
       - name: Resolve version
         id: version
@@ -87,6 +89,80 @@ jobs:
           build-args: APP_VERSION=${{ steps.version.outputs.value }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Make the package public
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          image="$(echo "${GITHUB_REPOSITORY#*/}" | tr '[:upper:]' '[:lower:]')"
+          gh api --method PUT \
+            -H "Accept: application/vnd.github+json" \
+            "/orgs/${GITHUB_REPOSITORY_OWNER}/packages/container/${image}/visibility" \
+            -f visibility=public
+
+  develop:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: image-develop-${{ github.sha }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Image name
+        id: image
+        run: echo "name=ghcr.io/$(echo "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')" >> "${GITHUB_OUTPUT}"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ steps.image.outputs.name }}
+          tags: |
+            type=sha,format=long,prefix=sha-
+            type=sha,format=short,prefix=sha-
+          labels: |
+            org.opencontainers.image.title=Payload Community
+            org.opencontainers.image.revision=${{ github.sha }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          provenance: true
+          sbom: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: APP_VERSION=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Point dev at this build when it is still the branch tip
+        env:
+          IMAGE: ${{ steps.image.outputs.name }}
+        run: |
+          set -euo pipefail
+          git fetch origin develop
+          tip="$(git rev-parse origin/develop)"
+          if [[ "${tip}" != "${GITHUB_SHA}" ]]; then
+            echo "Skipping the dev tag: origin/develop is ${tip}."
+            exit 0
+          fi
+          docker buildx imagetools create \
+            --tag "${IMAGE}:dev" \
+            "${IMAGE}:sha-${GITHUB_SHA}"
 
       - name: Make the package public
         continue-on-error: true

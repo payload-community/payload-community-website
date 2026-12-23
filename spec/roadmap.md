@@ -15,7 +15,7 @@ Rules from [`AGENTS.md`](../AGENTS.md) apply unchanged (pnpm only, pinned Payloa
 | M0 plan, M1 scaffold, M2 auth/data model/roles, M3 moderation, M4 website, M5 sync jobs | Done |
 | Tests | 117 Vitest (unit + integration on `plc_test`), 22 Playwright E2E; all pass |
 | Runs | From source: `pnpm build && pnpm start` (web) plus `pnpm worker` (jobs), or `pnpm dev` |
-| Production artifacts | Dockerfile and bundled `cli.mjs` (M6.4). GitHub Actions can publish a GitHub release and push the image to GHCR ([ADR-034](decisions/0034-release-it-and-github-image-publish.md)). No Helm chart, OpenTelemetry, health endpoints or security headers yet |
+| Production artifacts | Dockerfile and bundled `cli.mjs` (M6.4). GitHub Actions can publish a GitHub release and push the image to GHCR ([ADR-034](decisions/0034-release-it-and-github-image-publish.md)), and every `develop` commit publishes `sha-<hash>` plus the moving `dev` tag ([ADR-039](decisions/0039-develop-branch-container-images.md)). No Helm chart, OpenTelemetry, health endpoints or security headers yet |
 | Open decisions | None (Q26 and Q27 resolved 2026-11-24, [`open-questions.md`](open-questions.md)) |
 
 **An alpha deployment that is reachable from the internet must not happen before the M6 items marked "before public deployment" are done** (security headers, ingress rate limits, health probes).

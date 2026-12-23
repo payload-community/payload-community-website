@@ -9,6 +9,7 @@ Open items first, then resolved ones (kept for traceability). Product questions 
 | – | Contribution windows use "weeks that overlap the last N days" (includes the current unfinished week). Exact finished-weeks-only is a one-line change in `windowStart`. | Keep as proposed ([ADR-035](decisions/0035-contribution-rating.md)). |
 | – | Repositories that leave the scan set keep their contributions (marked excluded) for long-term charts. | Keep as proposed. |
 | – | Existing privacy pages are not rewritten by a migration; only the seed and a hand edit cover them. | Accept for v1 ([ADR-037](decisions/0037-contributor-privacy.md)). |
+| T9 | Tags for images built from `develop` | Each commit is pushed as `sha-<full hash>` and `sha-<short hash>`. `dev` moves to the latest successful build that is still the branch tip. `APP_VERSION` is the full hash ([ADR-039](decisions/0039-develop-branch-container-images.md)). |
 
 ## Resolved (2026-11-25)
 

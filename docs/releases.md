@@ -45,3 +45,15 @@ Preview the changelog locally with `pnpm release:dry`. That command does not pub
 Actions → Container image → Run workflow, and pass the existing version (`0.1.0-alpha.2`). The workflow checks out tag `v0.1.0-alpha.2`. A push of a `v*` tag (from a local `pnpm release`) starts the same workflow.
 
 The first push creates the GHCR package. The workflow then asks GitHub to make that package public. If the token cannot change visibility, the step is allowed to fail and the image is still private until an owner changes it in the package settings.
+
+## Develop builds
+
+Every push to `develop` builds the same image and pushes it to GHCR ([ADR-039](../spec/decisions/0039-develop-branch-container-images.md)).
+
+| Tag | Use |
+|---|---|
+| `sha-<full commit hash>` | Pin a deployment to that commit. |
+| `sha-<7-character hash>` | Short alias of the same image. |
+| `dev` | Latest successful `develop` build. The workflow moves this tag only when the built commit is still the tip of `develop`. |
+
+`APP_VERSION` in a develop image is the full commit hash. These images are not tagged `latest` or with a release version.
