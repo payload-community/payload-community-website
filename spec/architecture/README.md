@@ -41,7 +41,7 @@ The brief names the technologies; this table pins the concrete packages and thei
 | URL state | `nuqs` | 2.x | listings |
 | External APIs | `@octokit/rest` (+ throttling, retry), `zod`, `p-limit` | 22 / 4 / – | sync |
 | Analytics & consent | GA4 via `@next/third-parties`, `vanilla-cookieconsent` 3, Consent Mode v2 | | [§16](frontend.md#16-seo-analytics-consent-security) |
-| Observability | OpenTelemetry `@opentelemetry/sdk-node` + auto-instrumentations, OTLP/HTTP protobuf; pino logs | 0.223 / 0.81 | Grafana (Tempo, Mimir, Loki). *Planned (M6)*; pino JSON logs exist today |
+| Observability | OpenTelemetry `@opentelemetry/sdk-node` + auto-instrumentations, OTLP/HTTP protobuf; pino logs | 0.223 / 0.81 | Grafana (Tempo, Mimir, Loki). *Planned (M6)*; pino JSON logs exist today (`LOG_PRETTY=true` pretty-prints them locally) |
 | SEO | `plugin-seo`, `next-sitemap`, JSON-LD | | |
 | Tests | Vitest, Playwright, `@axe-core/playwright` | | axe checks *Planned (M7)* |
 | Deployment | Docker (multi-stage), Kubernetes, Helm v4 chart | | [§18](operations.md#18-deployment-model). Image publish to GHCR is in place ([ADR-034](../decisions/0034-release-it-and-github-image-publish.md)); the Helm chart is *Planned (M6)* |

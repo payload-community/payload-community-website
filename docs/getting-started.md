@@ -60,6 +60,8 @@ All variables are documented in [`.env.example`](../.env.example). The most impo
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | See [Google OAuth client](#google-oauth-client) |
 | `GITHUB_TOKEN` | Personal access token for the plugin sync (public read access is enough) |
 | `ADMIN_GITHUB_LOGINS` / `ADMIN_EMAILS` | Comma-separated; these users get the admin role when they sign in |
+| `LOG_LEVEL` | Payload logger level: `trace`, `debug`, `info` (default), `warn`, `error`, `fatal` |
+| `LOG_PRETTY` | Set to `true` locally to pretty-print Payload logs (colors and human-readable time). Leave empty in production so logs stay JSON. |
 
 Never commit `.env`. When you add a variable, add it to `.env.example` with a comment as well.
 

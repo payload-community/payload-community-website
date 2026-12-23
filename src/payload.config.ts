@@ -1,6 +1,6 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import path from 'path'
-import { buildConfig } from 'payload'
+import { buildConfig, defaultLoggerOptions } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
@@ -68,6 +68,8 @@ export default buildConfig({
   i18n,
   jobs,
   logger: {
+    // Payload's defaultLoggerOptions is a pino-pretty stream (colorize, translateTime, ignore pid/hostname).
+    ...(process.env.LOG_PRETTY === 'true' ? { destination: defaultLoggerOptions } : {}),
     options: { level: process.env.LOG_LEVEL || 'info' },
   },
   plugins,

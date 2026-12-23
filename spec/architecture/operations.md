@@ -60,12 +60,12 @@ De-duplication: notifications are queued only on a status **transition** (into `
 
 ## 17. Observability
 
-*Planned (M6)* ([roadmap M6.3](../roadmap.md#m63-opentelemetry)). Today: Payload's pino logger writes JSON to stdout, and jobs and moderation write one structured summary line per run or refusal.
+*Planned (M6)* ([roadmap M6.3](../roadmap.md#m63-opentelemetry)). Today: Payload's pino logger writes JSON to stdout (`LOG_PRETTY=true` switches local runs to Payload's pino-pretty destination: colorize, `translateTime`, ignore `pid`/`hostname`), and jobs and moderation write one structured summary line per run or refusal.
 
 - `src/instrumentation.ts` (Next.js) → `register()` imports `./instrumentation.node` when `NEXT_RUNTIME === 'nodejs'`; `onRequestError` records the exception on the active span and logs it with `payload.logger`.
 - `src/otel/sdk.ts` (shared by web and worker): `@opentelemetry/sdk-node` `NodeSDK` started **only if** `OTEL_EXPORTER_OTLP_ENDPOINT` is set; exporters `@opentelemetry/exporter-{trace,metrics,logs}-otlp-proto`; standard `OTEL_*` variables (`OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`, `OTEL_EXPORTER_OTLP_HEADERS` for Grafana Cloud). Instrumentations from `@opentelemetry/auto-instrumentations-node` limited to `http`, `undici`, `mongodb`, `mongoose`, `pino`, `dns`(off), `fs`(off). Resource: `service.name` (`OTEL_SERVICE_NAME`), `service.version` (`APP_VERSION` build arg / `package.json`), `deployment.environment.name`, `k8s.*` from `OTEL_RESOURCE_ATTRIBUTES` set by Helm via the downward API, plus `@opentelemetry/resource-detector-container`.
 - Worker: same SDK loaded with `NODE_OPTIONS=--import ./dist/otel/register.js` (compiled to JS in the image).
-- Logs: Payload's pino logger (`logger` config: JSON to stdout, level `LOG_LEVEL`), `instrumentation-pino` injects `trace_id`/`span_id` and forwards records to the OTel logs exporter.
+- Logs: Payload's pino logger (`logger` config: JSON to stdout, level `LOG_LEVEL`; `LOG_PRETTY=true` uses Payload's `defaultLoggerOptions` pretty stream for local terminals), `instrumentation-pino` injects `trace_id`/`span_id` and forwards records to the OTel logs exporter.
 - Spans: per job task (`job.syncPosts` …, attributes `job.id`, `job.queue`, counts), per sync item failure as span events; Local API calls traced through MongoDB/Mongoose instrumentation + a span around each moderation action.
 - Metrics (OTel naming; Prometheus names in brackets):
   - `plc.sync.items` counter, attrs `plc.sync.job`, `plc.sync.result` (`created|updated|unchanged|hidden|unhidden|skipped|failed`) [`plc_sync_items_total`]
@@ -101,7 +101,7 @@ Multi-stage `Dockerfile` (Node 24 alpine, `corepack` pnpm, `pnpm install --froze
 
 ### 18.2 Runtime configuration (env)
 Existing: `DATABASE_URI`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`, `CRON_SECRET`, `GITHUB_TOKEN`, `GITHUB_CLIENT_ID/SECRET`, `GOOGLE_CLIENT_ID/SECRET`, `ADMIN_GITHUB_LOGINS`, `ADMIN_EMAILS`, `S3_*`, `SMTP_*`, `EMAIL_FROM_*`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `OTEL_*`.
-Added in M1/M2: `JOBS_AUTORUN` (default `true`), `LOG_LEVEL` (default `info`), `S3_KEY_PREFIX` (empty; `e2e` in tests). `APP_VERSION` is set by the image build argument (empty in `.env` for local development). `DEPLOYMENT_ENVIRONMENT` is still planned with OpenTelemetry (mapped into `OTEL_RESOURCE_ATTRIBUTES`).
+Added in M1/M2: `JOBS_AUTORUN` (default `true`), `LOG_LEVEL` (default `info`), `S3_KEY_PREFIX` (empty; `e2e` in tests). `LOG_PRETTY` (empty; set to `true` locally to pretty-print logs). `APP_VERSION` is set by the image build argument (empty in `.env` for local development). `DEPLOYMENT_ENVIRONMENT` is still planned with OpenTelemetry (mapped into `OTEL_RESOURCE_ATTRIBUTES`).
 
 `NEXT_PUBLIC_*` are inlined at build time: the image is built per environment, or (preferred) GA ID and server URL are read at runtime on the server and passed to client components as props ([ADR-013](../decisions/0013-next-public-env-at-runtime.md)).
 
