@@ -74,6 +74,7 @@ Uploads (the `media` collection) are stored in Garage through `@payloadcms/stora
 - `pnpm migrate` applies the migrations in `src/migrations/` (currently the partial unique indexes for optional unique fields). Run it after pulling new migrations. Create one with `pnpm payload migrate:create <name>`.
 - `pnpm seed` creates the base content if it is missing: the "Payload blog" source, the Home, Community, About and Privacy policy pages, and the header and footer menus (only while they are empty). It never changes existing documents, so it is safe in production.
 - `pnpm seed:dev` runs `pnpm seed`, then adds sample accounts and entries in every moderation status. It refuses to run with `NODE_ENV=production`.
+- Inside the published container image the same steps are `node cli.mjs migrate` and `node cli.mjs seed` ([Deployment](deployment.md)).
 
 Sample accounts from `pnpm seed:dev` (all with the password `plc-dev-password`):
 

@@ -21,11 +21,11 @@ pnpm migrate && pnpm seed:dev
 pnpm dev            # https://plc.ddev.site (website) and /admin
 ```
 
-Details, environment variables and test accounts: [Getting started](docs/getting-started.md). Outside DDEV the alpha runs from source with `pnpm build && pnpm start` (web, `JOBS_AUTORUN=false`) and `pnpm worker` (jobs), given MongoDB, an S3-compatible bucket and SMTP. MongoDB must be reachable during `pnpm build` too (pages are prerendered from the database).
+Details, environment variables and test accounts: [Getting started](docs/getting-started.md). Outside DDEV the alpha runs from source with `pnpm build && pnpm start` (web, `JOBS_AUTORUN=false`) and `pnpm worker` (jobs), given MongoDB, an S3-compatible bucket and SMTP. MongoDB must be reachable during `pnpm build` too (pages are prerendered from the database). The published container image runs migrations and seed with `node cli.mjs migrate` and `node cli.mjs seed`; see [Deployment](docs/deployment.md).
 
 ## Documentation
 
-- [Docs index](docs/README.md): getting started, website development, moderation guide, synchronization guide.
+- [Docs index](docs/README.md): getting started, website development, moderation guide, synchronization guide, releases and deployment.
 - [Specification](spec/README.md): brief, architecture, decisions (ADRs), open questions and the [roadmap](spec/roadmap.md).
 - [AGENTS.md](AGENTS.md): rules and commands for coding agents and contributors.
 

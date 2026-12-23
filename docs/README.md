@@ -5,5 +5,6 @@
 - [Moderation guide](moderation.md): the moderation queue, actions and emails, for moderators and admins.
 - [Synchronization guide](sync.md): post and plugin sync schedules, manual runs and troubleshooting.
 - [Releases](releases.md): cutting a version, the generated changelog, develop-branch images, and the container image on GHCR.
+- [Deployment](deployment.md): running the container image, including migrations and seed (`node cli.mjs migrate`, `node cli.mjs seed`).
 
 Specifications and architecture decisions are in [`spec/`](../spec/README.md).

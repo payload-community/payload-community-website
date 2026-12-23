@@ -57,3 +57,5 @@ Every push to `develop` builds the same image and pushes it to GHCR ([ADR-039](.
 | `dev` | Latest successful `develop` build. The workflow moves this tag only when the built commit is still the tip of `develop`. |
 
 `APP_VERSION` in a develop image is the full commit hash. These images are not tagged `latest` or with a release version.
+
+To apply migrations and seed a database from the image, see [Deployment](deployment.md).
