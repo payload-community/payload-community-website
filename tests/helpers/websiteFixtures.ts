@@ -45,7 +45,7 @@ export async function createWebsiteFixtures(
   })
 
   const { docs: sources } = await payload.find({
-    collection: 'sources',
+    collection: 'post-sources',
     depth: 0,
     limit: 1,
     where: { endpoint: { equals: PAYLOAD_BLOG_SOURCE.endpoint } },

@@ -2,7 +2,7 @@ import { convertLexicalToPlaintext } from '@payloadcms/richtext-lexical/plaintex
 import { slugify } from 'payload/shared'
 import { z } from 'zod'
 
-import type { Source } from '@/payload-types'
+import type { PostSource } from '@/payload-types'
 
 import type { AdapterContext, AdapterResult, NormalizedPost, PostSourceAdapter } from '../types'
 
@@ -96,7 +96,7 @@ const imageOf = (post: PayloadBlogPost): NormalizedPost['image'] => {
  */
 export const mapPayloadBlogPost = (
   post: PayloadBlogPost,
-  source: Pick<Source, 'name' | 'siteUrl'>,
+  source: Pick<PostSource, 'name' | 'siteUrl'>,
   now = new Date(),
 ): NormalizedPost | null => {
   if (!post.publishedOn || new Date(post.publishedOn) > now) return null
@@ -128,7 +128,7 @@ const pageURL = (endpoint: string, page: number): string => {
 
 export const payloadRestAdapter: PostSourceAdapter = {
   type: 'payload-rest',
-  async fetchItems(source: Source, ctx: AdapterContext): Promise<AdapterResult> {
+  async fetchItems(source: PostSource, ctx: AdapterContext): Promise<AdapterResult> {
     const items: NormalizedPost[] = []
     let skipped = 0
 

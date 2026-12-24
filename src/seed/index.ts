@@ -111,14 +111,14 @@ export const seed = async (payload: Payload): Promise<SeedSummary> => {
   const summary: SeedSummary = {}
   const context = SEED_CONTEXT
 
-  const { totalDocs: sources } = await payload.count({
-    collection: 'sources',
+  const { totalDocs: postSources } = await payload.count({
+    collection: 'post-sources',
     where: { endpoint: { equals: PAYLOAD_BLOG_SOURCE.endpoint } },
   })
-  if (sources === 0) {
-    await payload.create({ collection: 'sources', context, data: { ...PAYLOAD_BLOG_SOURCE } })
+  if (postSources === 0) {
+    await payload.create({ collection: 'post-sources', context, data: { ...PAYLOAD_BLOG_SOURCE } })
   }
-  summary['source:payload-blog'] = sources === 0 ? 'created' : 'exists'
+  summary['source:payload-blog'] = postSources === 0 ? 'created' : 'exists'
 
   for (const slug of ['home', 'community', 'about', 'privacy']) {
     const { totalDocs } = await payload.count({

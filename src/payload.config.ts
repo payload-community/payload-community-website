@@ -15,8 +15,8 @@ import { Pages } from './collections/Pages'
 import { Plugins } from './collections/Plugins'
 import { PostMedia } from './collections/PostMedia'
 import { Posts } from './collections/Posts'
+import { PostSources } from './collections/PostSources'
 import { Resources } from './collections/Resources'
-import { Sources } from './collections/Sources'
 import { SyncRuns } from './collections/SyncRuns'
 import { Users } from './collections/Users'
 import { emailAdapter } from './email/adapter'
@@ -82,7 +82,7 @@ export default buildConfig({
     PostMedia,
     Media,
     Pages,
-    Sources,
+    PostSources,
     SyncRuns,
     Contributors,
     ContributionRepositories,

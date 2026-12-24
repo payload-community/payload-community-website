@@ -74,7 +74,7 @@ export interface Config {
     'post-media': PostMedia;
     media: Media;
     pages: Page;
-    sources: Source;
+    'post-sources': PostSource;
     'sync-runs': SyncRun;
     contributors: Contributor;
     'contribution-repositories': ContributionRepository;
@@ -106,7 +106,7 @@ export interface Config {
     'post-media': PostMediaSelect<false> | PostMediaSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
-    sources: SourcesSelect<false> | SourcesSelect<true>;
+    'post-sources': PostSourcesSelect<false> | PostSourcesSelect<true>;
     'sync-runs': SyncRunsSelect<false> | SyncRunsSelect<true>;
     contributors: ContributorsSelect<false> | ContributorsSelect<true>;
     'contribution-repositories': ContributionRepositoriesSelect<false> | ContributionRepositoriesSelect<true>;
@@ -214,7 +214,7 @@ export interface Post {
    */
   generateSlug?: boolean | null;
   slug: string;
-  source?: (string | null) | Source;
+  source?: (string | null) | PostSource;
   author?: string | null;
   url?: string | null;
   externalId?: string | null;
@@ -332,9 +332,9 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "sources".
+ * via the `definition` "post-sources".
  */
-export interface Source {
+export interface PostSource {
   id: string;
   name: string;
   type: 'payload-rest';
@@ -1289,8 +1289,8 @@ export interface PayloadLockedDocument {
         value: string | Page;
       } | null)
     | ({
-        relationTo: 'sources';
-        value: string | Source;
+        relationTo: 'post-sources';
+        value: string | PostSource;
       } | null)
     | ({
         relationTo: 'sync-runs';
@@ -1841,9 +1841,9 @@ export interface CollectionListBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "sources_select".
+ * via the `definition` "post-sources_select".
  */
-export interface SourcesSelect<T extends boolean = true> {
+export interface PostSourcesSelect<T extends boolean = true> {
   name?: T;
   type?: T;
   endpoint?: T;

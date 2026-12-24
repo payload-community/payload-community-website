@@ -96,7 +96,7 @@ export const Posts = moderatedCollection(
         index: true,
       },
       slugField(),
-      { name: 'source', type: 'relationship', relationTo: 'sources', ...syncField },
+      { name: 'source', type: 'relationship', relationTo: 'post-sources', ...syncField },
       { name: 'author', type: 'text', ...syncField },
       {
         name: 'url',

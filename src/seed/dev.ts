@@ -91,10 +91,10 @@ export const seedDev = async (payload: Payload): Promise<SeedSummary> => {
   )
 
   const sourceId = await ensure(
-    'sources',
+    'post-sources',
     'source:payload-blog',
     { endpoint: { equals: PAYLOAD_BLOG_SOURCE.endpoint } },
-    () => payload.create({ collection: 'sources', context, data: { ...PAYLOAD_BLOG_SOURCE } }),
+    () => payload.create({ collection: 'post-sources', context, data: { ...PAYLOAD_BLOG_SOURCE } }),
   )
 
   const statuses: Status[] = ['published', 'pending', 'rejected']

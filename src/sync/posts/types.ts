@@ -1,6 +1,6 @@
 import type { Payload } from 'payload'
 
-import type { Source } from '@/payload-types'
+import type { PostSource } from '@/payload-types'
 
 /** A post from a source, mapped to the Posts fields an adapter owns. */
 export type NormalizedPost = {
@@ -28,8 +28,8 @@ export type AdapterResult = {
   skipped: number
 }
 
-/** One adapter per source type; adding a source type only needs a new adapter (brief, Sources). */
+/** One adapter per source type; adding a source type only needs a new adapter (brief, Post Sources). */
 export interface PostSourceAdapter {
-  fetchItems(source: Source, ctx: AdapterContext): Promise<AdapterResult>
-  type: Source['type']
+  fetchItems(source: PostSource, ctx: AdapterContext): Promise<AdapterResult>
+  type: PostSource['type']
 }

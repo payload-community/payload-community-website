@@ -9,7 +9,7 @@ import { isAdmin } from '@/access'
 import type { SyncRun } from '@/payload-types'
 
 import { SYNC_TASKS, type SyncTaskSlug } from '../queue'
-import { loadSourcesForSync, loadSyncHistory, loadSyncSummaries, SYNC_STATUS_PAGE_SIZE } from '../status'
+import { loadPostSourcesForSync, loadSyncHistory, loadSyncSummaries, SYNC_STATUS_PAGE_SIZE } from '../status'
 import { SyncNowButton } from './SyncNowButton'
 import { SyncStatusPoller } from './SyncStatusPoller'
 
@@ -79,7 +79,7 @@ export async function SyncStatusView({ initPageResult, params, searchParams }: A
   const [summaries, history, sources] = await Promise.all([
     loadSyncSummaries(payload),
     loadSyncHistory(payload, { page, task }),
-    loadSourcesForSync(payload),
+    loadPostSourcesForSync(payload),
   ])
   const pages = Math.max(1, Math.ceil(history.total / SYNC_STATUS_PAGE_SIZE))
   const active = summaries.some((summary) => summary.state === 'queued' || summary.state === 'running')
@@ -151,7 +151,7 @@ export async function SyncStatusView({ initPageResult, params, searchParams }: A
               {sources.map((source) => (
                 <tr key={source.id}>
                   <td>
-                    <Link href={`${adminRoute}/collections/sources/${source.id}`}>{source.name}</Link>
+                    <Link href={`${adminRoute}/collections/post-sources/${source.id}`}>{source.name}</Link>
                   </td>
                   <td>{source.lastSyncStatus ?? '–'}</td>
                   <td>{formatDate(source.lastSyncedAt)}</td>

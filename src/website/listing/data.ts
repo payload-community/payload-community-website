@@ -55,7 +55,7 @@ export const findPostSources = async (): Promise<{ label: string; value: string 
   const ids = await findFilterValues('posts', 'source')
   if (!ids.length) return []
   const { docs } = await payload.find({
-    collection: 'sources',
+    collection: 'post-sources',
     depth: 0,
     limit: ids.length,
     overrideAccess: false,
