@@ -85,7 +85,7 @@ async function upsertImportedOrganization(
         hidden: false,
         name: login,
         origin: 'imported',
-        slug: slugify(login),
+        slug: slugify(login) ?? login,
       },
       depth: 0,
       overrideAccess: true,
