@@ -16,6 +16,7 @@ import {
   ResultCount,
   SelectField,
 } from '@/website/listing/components'
+import { MethodNote } from '@/website/listing/MethodNote'
 import { pageMetadata } from '@/website/metadata'
 import { findContributors, findOrganizationOptions } from '@/website/contributors/data'
 import { CONTRIBUTORS_COPY, PERIOD_LABELS } from '@/website/contributors/labels'
@@ -64,6 +65,13 @@ export default async function CoreContributorsPage({ searchParams }: Args) {
     <div className="container py-16">
       <ListingHeader
         description={i18n._(CONTRIBUTORS_COPY.coreDescription)}
+        note={
+          <MethodNote
+            href="/about#how-contributions-are-rated"
+            linkLabel={i18n._(CONTRIBUTORS_COPY.methodLink)}
+            text={i18n._(CONTRIBUTORS_COPY.coreMethod)}
+          />
+        }
         title={i18n._(CONTRIBUTORS_COPY.coreTitle)}
       />
       <ContributorTabs active="core" />

@@ -35,9 +35,34 @@ const internalDocToHref = ({ linkNode }: { linkNode: SerializedLinkNode }) => {
   return referencePath(relationTo as 'pages' | 'posts', value.slug as string)
 }
 
+const headingText = (node: { children?: unknown[] }): string => {
+  const walk = (value: unknown): string => {
+    if (!value || typeof value !== 'object') return ''
+    if ('text' in value && typeof (value as { text?: unknown }).text === 'string') {
+      return (value as { text: string }).text
+    }
+    if ('children' in value && Array.isArray((value as { children?: unknown }).children)) {
+      return ((value as { children: unknown[] }).children).map(walk).join('')
+    }
+    return ''
+  }
+  return (node.children ?? []).map(walk).join('')
+}
+
+const headingId = (text: string): string =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+
 const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) => ({
   ...defaultConverters,
   ...LinkJSXConverter({ internalDocToHref }),
+  heading: ({ node, nodesToJSX }) => {
+    const Tag = node.tag
+    const id = headingId(headingText(node))
+    return <Tag id={id || undefined}>{nodesToJSX({ nodes: node.children })}</Tag>
+  },
   blocks: {
     banner: ({ node }) => <BannerBlock className="col-start-2 mb-4" {...node.fields} />,
     mediaBlock: ({ node }) => (

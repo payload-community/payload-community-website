@@ -6,5 +6,18 @@ test.describe('Frontend', () => {
     await expect(page).toHaveTitle(/Payload Community/)
     const heading = page.locator('h1').first()
     await expect(heading).toHaveText('Payload Community')
+    await expect(page.getByRole('link', { name: 'How the catalog is built' })).toHaveAttribute(
+      'href',
+      '/about',
+    )
+  })
+
+  test('about page explains the catalog and how lists are collected', async ({ page }) => {
+    await page.goto('/about')
+    await expect(page.getByRole('heading', { name: 'Why this portal exists' })).toBeVisible()
+    await expect(page.getByText('does not keep a catalog of community plugins')).toBeVisible()
+    await expect(page.locator('#how-plugins-are-collected')).toBeVisible()
+    await expect(page.locator('#how-contributions-are-rated')).toBeVisible()
+    await expect(page.locator('#how-organizations-are-ranked')).toBeVisible()
   })
 })

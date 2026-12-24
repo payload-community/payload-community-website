@@ -25,7 +25,7 @@ export const markdownToLexical = async (payload: Payload, markdown: string) =>
     markdown,
   })
 
-const contentBlock = async (payload: Payload, markdown: string): Promise<Page['layout'][0]> => ({
+export const contentBlock = async (payload: Payload, markdown: string): Promise<Page['layout'][0]> => ({
   blockType: 'content',
   columns: [{ richText: await markdownToLexical(payload, markdown), size: 'full' }],
 })
