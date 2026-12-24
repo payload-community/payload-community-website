@@ -1,0 +1,12 @@
+dependencies:
+- name: common
+  repository: oci://ghcr.io/bjw-s-labs/helm
+  version: 5.4.0
+- name: mongodb
+  repository: oci://ghcr.io/helmforgedev/helm
+  version: 1.9.5
+- name: garage
+  repository: oci://ghcr.io/datahub-local/garage
+  version: 1.1.0
+digest: sha256:6e83bc2366a59cd41f1174a95f427b7ac2107c04d8cdd73d7afa5aae07731d2f
+generated: "2026-12-24T09:14:02.982062197+04:00"

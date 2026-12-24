@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/library/common/values.schema.json
+#
+# Helm values — powered by bjw-s common (same as app-template).
+# Docs: https://bjw-s-labs.github.io/helm-charts/docs/app-template/
+
+controllers:
+  main:
+    containers:
+      main:
+        image:
+          repository: ghcr.io/payload-community/payload-community-website
+          tag: latest
+        envFrom:
+        - secretRef:
+            name: "{{ .Release.Name }}-env"
+        env:
+          DATABASE_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: "{{ .Release.Name }}-mongodb"
+                key: mongodb-root-password
+          DATABASE_URI:
+            value: mongodb://root:$(DATABASE_PASSWORD)@{{ .Release.Name }}-mongodb:27017/db?authSource=admin
+          S3_SECRET_ACCESS_KEY:
+            valueFrom:
+              secretKeyRef:
+                name: "{{ .Release.Name }}-garage-secret"
+                key: rpcSecret
+    serviceAccount:
+      identifier: main
+  worker:
+    containers:
+      main:
+        image:
+          repository: ghcr.io/payload-community/payload-community-website
+          tag: latest
+        command: [ "node", "cli.mjs", "worker" ]
+        envFrom:
+        - secretRef:
+            name: "{{ .Release.Name }}-env"
+        env:
+          DATABASE_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: "{{ .Release.Name }}-mongodb"
+                key: mongodb-root-password
+          DATABASE_URI:
+            value: mongodb://root:$(DATABASE_PASSWORD)@{{ .Release.Name }}-mongodb:27017/db?authSource=admin
+          S3_SECRET_ACCESS_KEY:
+            valueFrom:
+              secretKeyRef:
+                name: "{{ .Release.Name }}-garage-secret"
+                key: rpcSecret
+    serviceAccount:
+      identifier: main
+
+secrets:
+  env:
+    suffix: env
+
+service:
+  main:
+    controller: main
+    ports:
+      http:
+        port: 3000
+
+ingress:
+  main:
+    enabled: true
+    annotations:
+      cert-manager.io/cluster-issuer: 'letsencrypt'
+    hosts: {}
+    tls:
+    - hosts: {}
+
+serviceAccount:
+  main:
+    staticToken: true
+  ci:
+    staticToken: true
+
+rbac:
+  roles:
+    deployment-restarter:
+      type: Role
+      suffix: deployment-restarter
+      rules:
+      - apiGroups: [ "apps" ]
+        resources: [ "deployments" ]
+        verbs: [ "get", "list", "watch", "patch" ]
+        # Optional: Restrict to specifically 'my-app-deployment'
+        # resourceNames: ["my-app-deployment"]
+      - apiGroups: [ "apps" ]
+        resources: [ "replicasets" ]
+        verbs: [ "get", "list", "watch" ]
+    namespace-admin:
+      type: Role
+      suffix: namespace-admin
+      rules:
+      - apiGroups: [ "*" ]
+        resources: [ "*" ]
+        verbs: [ "*" ]
+  bindings:
+    ci:
+      type: RoleBinding
+      roleRef:
+        identifier: deployment-restarter
+      subjects:
+      - identifier: ci
+    main:
+      type: RoleBinding
+      roleRef:
+        identifier: namespace-admin
+      subjects:
+      - identifier: main
+
+mongodb:
+  # yaml-language-server: $schema=https://raw.githubusercontent.com/helmforgedev/charts/refs/heads/main/charts/mongodb/values.schema.json
+  # HelmForge chart using the official mongo image (Bitnami replacement).
+  # See https://helmforge.dev/docs/charts/mongodb/
+  persistence:
+    size: 1Gi
+  auth:
+    enabled: true
+
+garage:
+  replicationFactor: 1
