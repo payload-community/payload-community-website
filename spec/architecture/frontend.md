@@ -8,20 +8,20 @@ Part of the [architecture](README.md). Section numbers are global across the arc
 
 | Route | Source | Notes |
 |---|---|---|
-| `/` | page `home` (hero, SectionsOverview, CollectionList ×3) | Hero CTA "Join with GitHub, Google or email and contribute" (→ `/sign-up`; brief: "sign in (GitHub or Google)", extended by [ADR-020](../decisions/0020-email-registration-with-activation.md)). |
+| `/` | page `home` (hero, SectionsOverview, CollectionList ×3) | Hero explains the catalog and links to `/about`. CTA "Join with GitHub, Google or email and contribute" (→ `/sign-up`; brief: "sign in (GitHub or Google)", extended by [ADR-020](../decisions/0020-email-registration-with-activation.md)). |
 | `/news` | Posts listing | search `q` (title, summary), `source`, `tag`, `page`; sort newest first. Cards: imported → external URL (new tab, `rel="noopener noreferrer"`, source name); community → `/news/{slug}` (author, no external label). |
 | `/news/[slug]` | community post | template post rendering; imported slugs 404. |
 | `/resources` | Resources | `q` (title, description), `type`, `tag`, `sort` (`updated`, `newest`), `page`. Cards → `/resources/{slug}`. |
 | `/resources/[slug]` | Resource detail | Title, type, tags, full description, submitter ("Former member" when anonymized), dates, **prominent "Visit {host}" button** to the external URL (new tab, `rel="noopener noreferrer"`). |
-| `/plugins` | Plugins (not hidden) | `q` (name, description), `topic`, `sort` (`stars` default, `updated`), `page`. Card: name, description, created, last update, topics, stars, npm version, weekly downloads. Cards → `/plugins/{slug}`. |
+| `/plugins` | Plugins (not hidden) | `q` (name, description), `topic`, `sort` (`stars` default, `updated`), `page`. Card: name, description, created, last update, topics, stars, npm version, weekly downloads. Cards → `/plugins/{slug}`. Header notes how the list is collected, with a link to `/about#how-plugins-are-collected`. |
 | `/plugins/[slug]` | Plugin detail | Name, owner avatar, description, topics, stars, forks, license, archived/fork badges, GitHub created / last pushed dates, npm package with `pnpm add {package}` copy box, latest version, weekly downloads, last publish date, homepage; **prominent "View repository" button** (and "View on npm"). Hidden plugins 404. |
 | `/builds` | Builds | `q` (name, description), `tag`, `version` (base Payload version), `sort` (`updated`, `newest`), `page`. Cards → `/builds/{slug}`. |
 | `/builds/[slug]` | Build detail | Name, description, base Payload version, tags, npm install box, list of included changes (title → link, notes), homepage/docs; **prominent "View repository" button**. |
-| `/contributors` | Contributors (ecosystem) | `period` (`1w`\|`1m`\|`3m`\|`1y` default\|`all`), `project`, `org`, `q`, `page`. Ranked by score. |
-| `/contributors/core` | Contributions to Payload core | Same filters without `project`. |
-| `/organizations` | Organizations | `period`, `q`, `page`; sorted by rating. |
+| `/contributors` | Contributors (ecosystem) | `period` (`1w`\|`1m`\|`3m`\|`1y` default\|`all`), `project`, `org`, `q`, `page`. Ranked by score. Header notes how the score is gathered, with a link to `/about#how-contributions-are-rated`. |
+| `/contributors/core` | Contributions to Payload core | Same filters without `project`. Same score note, linking to `/about#how-contributions-are-rated`. |
+| `/organizations` | Organizations | `period`, `q`, `page`; sorted by rating. Header notes how the rating is gathered, with a link to `/about#how-organizations-are-ranked`. |
 | `/organizations/[slug]` | Organization detail | Ratings, members, join/leave. |
-| `/community`, `/about`, `/privacy` | pages | `[slug]` route from template. |
+| `/community`, `/about`, `/privacy` | pages | `[slug]` route from template. About describes why the portal exists and how plugins, contributions and organizations are collected. Rich-text headings get slug `id`s so listing pages can link to a section. |
 | `/sign-in` | auth | GitHub/Google buttons (enabled only), email/password form, "Forgot password?" → `/admin/forgot`, link to `/sign-up`, resend activation. `?next=` (relative path, default `/`; the header's "Sign in" passes the current page); signed-in visitors are redirected. `noindex`. |
 | `/sign-up` | auth | GitHub/Google buttons, registration form (name, email, password, confirmation), "check your inbox" state ([§12.2](auth.md#122-email-registration-and-password-sign-in)). |
 | `/account` | auth | Profile summary, **connected accounts** (connect/disconnect GitHub and Google, [§12.3](auth.md#123-connect-another-provider-while-signed-in-approved-idea-i1)), set/change password link, links to admin (my entries, notification settings at `/admin/account`), sign out, **delete account** (confirmation; explains that content is anonymized). |

@@ -64,9 +64,18 @@ export const HOME_CTA = {
   url: '/sign-up',
 } as const
 
-export const HOME_INTRO = `# Payload Community
+/** Seeded home hero before the catalog explanation (migration matcher). */
+export const PREVIOUS_HOME_INTRO = `# Payload Community
 
 News, resources, plugins and builds for [Payload](https://payloadcms.com), collected and shared by the community.`
+
+export const HOME_INTRO = `# Payload Community
+
+A community catalog for [Payload](https://payloadcms.com): news, resources, plugins and builds, together with a public rating of contributors and organizations.
+
+The official Payload website has no catalog of community plugins and no public ranking of the people who maintain them. This site collects those projects from GitHub and npm, scores contribution activity, and keeps the lists current.
+
+[How the catalog is built](/about)`
 
 export const COMMUNITY_MARKDOWN = `## Where to find the community
 
@@ -78,9 +87,69 @@ export const COMMUNITY_MARKDOWN = `## Where to find the community
 
 Sign in with GitHub or Google to submit posts, resources, plugins and builds. Moderators review every submission before it is published.`
 
-export const ABOUT_MARKDOWN = `The Payload Community is a community project that collects news, learning resources, plugins and builds for Payload in one place.
+/** Seeded About article before the catalog explanation (migration matcher). */
+export const PREVIOUS_ABOUT_MARKDOWN = `The Payload Community is a community project that collects news, learning resources, plugins and builds for Payload in one place.
 
 It is not affiliated with or endorsed by Payload.
+
+The source code is on [GitHub](${REPOSITORY_URL}). Ideas and contributions are welcome.`
+
+export const ABOUT_MARKDOWN = `Payload Community is an independent catalog and recognition site for people who build with [Payload](https://payloadcms.com). It gathers news, learning resources, plugins, community builds, contributor rankings and organizations in one place.
+
+## Why this portal exists
+
+The official Payload website publishes product news, documentation and the Payload blog. It does not keep a catalog of community plugins, a public rating of community contributions, or other social recognition for the people and organizations that maintain the ecosystem. Finding a plugin, seeing who is active, or crediting a company for its work currently means searching GitHub, npm and scattered community threads.
+
+This portal exists to fill that gap. It collects public information about the Payload ecosystem, presents it as browsable lists, and keeps those lists up to date so contributors can be found and recognized.
+
+## What this site collects
+
+- **News** from the Payload blog and articles written on this site.
+- **Resources** such as tutorials, videos, courses and tools, submitted by the community and reviewed by moderators.
+- **Plugins** discovered on GitHub and npm, plus plugins added by hand.
+- **Builds** of Payload that bundle unreleased fixes and features.
+- **Contributors** ranked by public GitHub activity on plugin repositories.
+- **Organizations** that group members and combine their ecosystem scores.
+
+## How plugins are collected
+
+Once a day the portal searches GitHub for repositories tagged with the topic payload-plugin. Original repositories are imported regardless of star count. Forks are imported only when they have more than two stars. Each repository is then enriched with npm data when a published package can be found: the latest version, weekly downloads and the last publish date.
+
+Community members can also submit a plugin by hand, for example when a repository is missing the topic or is not hosted on GitHub. If the same repository later appears in the GitHub search, the existing entry is updated rather than duplicated. Fields filled by the synchronization stay read-only for regular users.
+
+Imported plugins that lose the payload-plugin topic, or whose repository disappears, are hidden from the public list and kept in the database. They reappear if the repository comes back. Stars, topics, license, forks and last update come from GitHub. The listing can be searched, filtered by topic, and sorted by stars or last update.
+
+## How contributions are rated
+
+The [Contributors](/contributors) ranking is built from public GitHub activity on the plugin repositories in the catalog: published, visible, non-fork plugins. A separate page ranks contributions to [payloadcms/payload](/contributors/core) so the core repository does not dominate the ecosystem list.
+
+Each contributor's score is:
+
+- 1 point per commit on the default branch
+- 5 points per merged pull request they authored
+- 2 points per review on someone else's merged pull request
+
+Counts are stored by GitHub week (Sunday 00:00 UTC) and summed for the selected period: last week, last month, last 3 months, last year (the default), or all time. A period includes every GitHub week that overlaps those days, including the current unfinished week.
+
+Bots and deleted GitHub accounts are omitted. Registered members of this portal who have linked the same GitHub account get a Member badge. An administrator can hide a contributor on request; the stored counts stay so the entry can be shown again later.
+
+The contributor sync runs daily after the plugin sync. Repositories whose default-branch head and merged pull-request count have not changed are not fully refetched; their period totals are recomputed from the stored weekly counts.
+
+## How organizations are ranked
+
+Anyone signed in can [create an organization](/organizations) or join up to three organizations. Organizations are not moderated in the current version. Moderators and admins can still edit or delete them.
+
+An organization's rating is the sum of its members' ecosystem contribution scores for the selected period. Members without a connected GitHub account can still join; their score stays zero until GitHub is connected. Core contributions are shown separately and do not count toward the main organization rating. One person can belong to up to three organizations, so the same score can appear in more than one total.
+
+## News, resources and builds
+
+News is imported from configured sources (today the official Payload blog) every six hours and combined with community posts written on this portal. Imported posts link to the original article. Community posts have their own page here.
+
+Resources and builds are submitted by signed-in members and published after moderation. A regular user can have at most three pending submissions at a time, counted across posts, resources, plugins and builds.
+
+## Independence
+
+Payload Community is a community project. It is not affiliated with or endorsed by Payload.
 
 The source code is on [GitHub](${REPOSITORY_URL}). Ideas and contributions are welcome.`
 

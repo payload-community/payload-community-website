@@ -14,6 +14,7 @@ import {
   ResultCount,
   SelectField,
 } from '@/website/listing/components'
+import { MethodNote } from '@/website/listing/MethodNote'
 import { pageMetadata } from '@/website/metadata'
 import { findOrganizations } from '@/website/contributors/data'
 import { ORGANIZATIONS_COPY, PERIOD_LABELS } from '@/website/contributors/labels'
@@ -55,6 +56,13 @@ export default async function OrganizationsPage({ searchParams }: Args) {
       <ListingHeader
         action={{ href: '/submit/organizations', label: i18n._(ORGANIZATIONS_COPY.create) }}
         description={i18n._(ORGANIZATIONS_COPY.description)}
+        note={
+          <MethodNote
+            href="/about#how-organizations-are-ranked"
+            linkLabel={i18n._(ORGANIZATIONS_COPY.methodLink)}
+            text={i18n._(ORGANIZATIONS_COPY.method)}
+          />
+        }
         title={i18n._(ORGANIZATIONS_COPY.title)}
       />
       <FilterForm

@@ -8,7 +8,7 @@ import { SITE_NAME } from '@/website/siteName'
 
 export { SITE_NAME }
 
-export const SITE_DESCRIPTION = msg`News, plugins, resources and builds for Payload CMS, collected by the community.`
+export const SITE_DESCRIPTION = msg`News, plugins, resources, builds and contributor rankings for Payload CMS, collected by the community.`
 
 export const pageTitle = (title: string): string => `${title} | ${SITE_NAME}`
 

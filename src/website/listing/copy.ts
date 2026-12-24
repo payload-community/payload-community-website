@@ -33,6 +33,8 @@ export const LISTING_COPY: Record<
   ListingSection,
   {
     description: MessageDescriptor
+    method?: MessageDescriptor
+    methodLink?: MessageDescriptor
     search: MessageDescriptor
     submit: MessageDescriptor
     title: MessageDescriptor
@@ -52,6 +54,11 @@ export const LISTING_COPY: Record<
   },
   plugins: {
     description: msg`Payload plugins found on GitHub and npm, with stars, versions and weekly downloads.`,
+    method: msg`The list is collected from GitHub repositories tagged payload-plugin and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a plugin by hand.`,
+    methodLink: msg({
+      comment: 'Link from the plugins listing to the About page section',
+      message: 'How plugins are collected',
+    }),
     search: msg({
       comment: 'Search field label on the plugins listing',
       message: 'Search plugins',

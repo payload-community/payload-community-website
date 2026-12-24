@@ -99,6 +99,10 @@ test.describe('Listings', () => {
     const cards = page.getByTestId('plugin-card')
     await expect(cards.first()).toContainText(fixtures.importedPlugin.name)
     await expect(cards.filter({ hasText: fixtures.plugin.name })).toHaveCount(1)
+    await expect(page.getByRole('link', { name: 'How plugins are collected' })).toHaveAttribute(
+      'href',
+      '/about#how-plugins-are-collected',
+    )
   })
 
   test('pages past the last one are not found', async ({ page }) => {

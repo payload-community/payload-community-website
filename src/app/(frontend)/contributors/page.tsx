@@ -16,6 +16,7 @@ import {
   ResultCount,
   SelectField,
 } from '@/website/listing/components'
+import { MethodNote } from '@/website/listing/MethodNote'
 import { pageMetadata } from '@/website/metadata'
 import {
   findContributionsForProject,
@@ -78,6 +79,13 @@ export default async function ContributorsPage({ searchParams }: Args) {
     <div className="container py-16">
       <ListingHeader
         description={i18n._(CONTRIBUTORS_COPY.description)}
+        note={
+          <MethodNote
+            href="/about#how-contributions-are-rated"
+            linkLabel={i18n._(CONTRIBUTORS_COPY.methodLink)}
+            text={i18n._(CONTRIBUTORS_COPY.method)}
+          />
+        }
         title={i18n._(CONTRIBUTORS_COPY.title)}
       />
       <ContributorTabs active="ecosystem" />

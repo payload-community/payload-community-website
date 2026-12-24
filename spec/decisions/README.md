@@ -71,3 +71,4 @@ ADR-001 to ADR-022 were written as a single log during M0 and keep their origina
 | [035](0035-contribution-rating.md) | Contribution rating (score, scopes, fingerprint change detection) | Proposed | 2026-11-25 |
 | [036](0036-organizations.md) | Organizations and memberships | Proposed | 2026-11-25 |
 | [037](0037-contributor-privacy.md) | Public contributor data and opt-out | Proposed | 2026-11-25 |
+| [038](0038-about-and-home-catalog-copy.md) | About and Home pages explain the catalog | Proposed | 2026-12-24 |
