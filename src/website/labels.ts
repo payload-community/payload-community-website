@@ -2,7 +2,7 @@ import type { MessageDescriptor } from '@lingui/core'
 import { msg } from '@lingui/core/macro'
 import { useLingui } from '@lingui/react/macro'
 
-import type { Resource } from '@/payload-types'
+import type { Project, Resource } from '@/payload-types'
 
 export const RESOURCE_TYPE_LABELS: Record<Resource['type'], MessageDescriptor> = {
   blog: msg({ comment: 'Resource type', message: 'Blog' }),
@@ -21,4 +21,15 @@ export const RESOURCE_TYPE_LABELS: Record<Resource['type'], MessageDescriptor> =
 export const useResourceTypeLabel = (type: Resource['type']): string => {
   const { t } = useLingui()
   return t(RESOURCE_TYPE_LABELS[type])
+}
+
+export const PROJECT_TYPE_LABELS: Record<Project['type'], MessageDescriptor> = {
+  build: msg({ comment: 'Project type: a community Payload build', message: 'Build' }),
+  demo: msg({ comment: 'Project type: a Payload demo', message: 'Demo' }),
+  plugin: msg({ comment: 'Project type: a Payload plugin', message: 'Plugin' }),
+}
+
+export const useProjectTypeLabel = (type: Project['type']): string => {
+  const { t } = useLingui()
+  return t(PROJECT_TYPE_LABELS[type])
 }

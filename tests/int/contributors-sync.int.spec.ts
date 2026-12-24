@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { CORE_REPOSITORY } from '@/contributors/score'
 import type { ContributorGitHubClient, RepoFingerprint } from '@/sync/contributors/github'
 import { syncContributors } from '@/sync/contributors'
-import type { GitHubClient } from '@/sync/plugins/github'
+import type { GitHubClient } from '@/sync/projects/github'
 import { SYNC_CONTEXT } from '@/sync/write'
 
 import statsFixture from '../fixtures/github-contributor-stats.json'
@@ -16,10 +16,10 @@ let payload: Payload
 
 const NOW = new Date('2026-11-25T12:00:00Z')
 
-const pluginGithub: GitHubClient = {
+const projectGithub: GitHubClient = {
   getPackageJson: async () => null,
   getRepo: async () => null,
-  searchPluginRepos: async () => ({ incomplete: false, invalid: 0, repos: [], totalCount: 0 }),
+  searchProjectRepos: async () => ({ incomplete: false, invalid: 0, repos: [], totalCount: 0 }),
 }
 
 const fakeGithub = (overrides: Partial<ContributorGitHubClient> = {}): ContributorGitHubClient => {
@@ -59,7 +59,7 @@ beforeAll(async () => {
   await resetTestDatabase(payload)
 
   await payload.create({
-    collection: 'plugins',
+    collection: 'projects',
     context: SYNC_CONTEXT,
     data: {
       _status: 'published',
@@ -72,6 +72,25 @@ beforeAll(async () => {
       ownerType: 'User',
       repositoryUrl: 'https://github.com/acme/payload-plugin-demo',
       slug: 'acme-payload-plugin-demo',
+      type: 'plugin',
+    },
+    draft: false,
+  })
+  await payload.create({
+    collection: 'projects',
+    context: SYNC_CONTEXT,
+    data: {
+      _status: 'published',
+      description: 'Test build',
+      fullName: 'acme/payload-build-demo',
+      moderation: { status: 'published' },
+      name: 'Demo build',
+      origin: 'imported',
+      ownerLogin: 'acme',
+      ownerType: 'User',
+      repositoryUrl: 'https://github.com/acme/payload-build-demo',
+      slug: 'acme-payload-build-demo',
+      type: 'build',
     },
     draft: false,
   })
@@ -88,7 +107,7 @@ describe('contributor sync', () => {
       github,
       now: NOW,
       pendingWaitMs: 0,
-      pluginGithub,
+      projectGithub,
     })
     expect(first.status).toBe('success')
     expect(first.contributorsCreated).toBeGreaterThanOrEqual(2)
@@ -111,6 +130,9 @@ describe('contributor sync', () => {
     expect(repos.some((r) => r.fullName === 'acme/payload-plugin-demo' && r.scope === 'ecosystem')).toBe(
       true,
     )
+    expect(repos.some((r) => r.fullName === 'acme/payload-build-demo' && r.scope === 'ecosystem')).toBe(
+      true,
+    )
     expect(repos.some((r) => r.fullName === CORE_REPOSITORY && r.scope === 'core')).toBe(true)
 
     const statsCalls = (github.getContributorStats as ReturnType<typeof vi.fn>).mock.calls.length
@@ -118,7 +140,7 @@ describe('contributor sync', () => {
       github,
       now: NOW,
       pendingWaitMs: 0,
-      pluginGithub,
+      projectGithub,
     })
     expect(second.unchanged).toBeGreaterThanOrEqual(1)
     expect(second.changed).toBe(0)
@@ -156,7 +178,7 @@ describe('contributor sync', () => {
       github,
       now: NOW,
       pendingWaitMs: 0,
-      pluginGithub,
+      projectGithub,
     })
     expect(result.reposMissing).toBeGreaterThanOrEqual(1)
     expect(result.status).toBe('partial')
@@ -178,7 +200,7 @@ describe('contributor sync', () => {
       github,
       now: NOW,
       pendingWaitMs: 0,
-      pluginGithub,
+      projectGithub,
     })
     expect(result.statsPending).toBeGreaterThanOrEqual(1)
     expect(result.status).toBe('partial')

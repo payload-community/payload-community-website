@@ -22,7 +22,7 @@ import { PendingSlotsBanner as PendingSlotsBanner_36dd24590b4ee9315e672179511d01
 import { PendingSlotsNotice as PendingSlotsNotice_36dd24590b4ee9315e672179511d01e6 } from '@/moderation/components/PendingSlotsBanner'
 import { ModeratedPublishButton as ModeratedPublishButton_41a40f606f49dcb77705d67c8b385214 } from '@/moderation/components/ModeratedButtons'
 import { ModeratedUnpublishButton as ModeratedUnpublishButton_41a40f606f49dcb77705d67c8b385214 } from '@/moderation/components/ModeratedButtons'
-import { SyncPluginsNow as SyncPluginsNow_52ba43e42982b15760d5cc1a9d5ad3bd } from '@/sync/components/SyncNow'
+import { SyncProjectsNow as SyncProjectsNow_52ba43e42982b15760d5cc1a9d5ad3bd } from '@/sync/components/SyncNow'
 import { FolderTableCell as FolderTableCell_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { FolderField as FolderField_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { SyncPostsNow as SyncPostsNow_52ba43e42982b15760d5cc1a9d5ad3bd } from '@/sync/components/SyncNow'
@@ -66,7 +66,7 @@ export const importMap = {
   "@/moderation/components/PendingSlotsBanner#PendingSlotsNotice": PendingSlotsNotice_36dd24590b4ee9315e672179511d01e6,
   "@/moderation/components/ModeratedButtons#ModeratedPublishButton": ModeratedPublishButton_41a40f606f49dcb77705d67c8b385214,
   "@/moderation/components/ModeratedButtons#ModeratedUnpublishButton": ModeratedUnpublishButton_41a40f606f49dcb77705d67c8b385214,
-  "@/sync/components/SyncNow#SyncPluginsNow": SyncPluginsNow_52ba43e42982b15760d5cc1a9d5ad3bd,
+  "@/sync/components/SyncNow#SyncProjectsNow": SyncProjectsNow_52ba43e42982b15760d5cc1a9d5ad3bd,
   "@payloadcms/next/rsc#FolderTableCell": FolderTableCell_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/next/rsc#FolderField": FolderField_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@/sync/components/SyncNow#SyncPostsNow": SyncPostsNow_52ba43e42982b15760d5cc1a9d5ad3bd,

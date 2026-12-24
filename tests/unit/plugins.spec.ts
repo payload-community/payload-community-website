@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
 
-import { githubFullName } from '@/collections/Plugins'
+import { githubFullName } from '@/collections/Projects'
 import { isHttpURL } from '@/fields/validateURL'
 
 describe('githubFullName', () => {

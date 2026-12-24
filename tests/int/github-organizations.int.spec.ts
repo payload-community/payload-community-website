@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
 import type { ContributorGitHubClient, RepoFingerprint } from '@/sync/contributors/github'
 import { syncContributors } from '@/sync/contributors'
-import type { GitHubClient } from '@/sync/plugins/github'
+import type { GitHubClient } from '@/sync/projects/github'
 import { SYNC_CONTEXT } from '@/sync/write'
 
 import statsFixture from '../fixtures/github-contributor-stats.json'
@@ -15,10 +15,10 @@ let payload: Payload
 
 const NOW = new Date('2026-11-25T12:00:00Z')
 
-const pluginGithub: GitHubClient = {
+const projectGithub: GitHubClient = {
   getPackageJson: async () => null,
   getRepo: async () => null,
-  searchPluginRepos: async () => ({ incomplete: false, invalid: 0, repos: [], totalCount: 0 }),
+  searchProjectRepos: async () => ({ incomplete: false, invalid: 0, repos: [], totalCount: 0 }),
 }
 
 const fakeGithub = (): ContributorGitHubClient => {
@@ -64,7 +64,7 @@ afterAll(async () => {
 describe('GitHub organization sync', () => {
   it('creates organizations for GitHub Organization owners and skips personal accounts', async () => {
     await payload.create({
-      collection: 'plugins',
+      collection: 'projects',
       context: SYNC_CONTEXT,
       data: {
         _status: 'published',
@@ -77,11 +77,12 @@ describe('GitHub organization sync', () => {
         ownerType: 'Organization',
         repositoryUrl: 'https://github.com/extantape/payload-plugin-playlists',
         slug: 'extantape-payload-plugin-playlists',
+        type: 'plugin',
       },
       draft: false,
     })
     await payload.create({
-      collection: 'plugins',
+      collection: 'projects',
       context: SYNC_CONTEXT,
       data: {
         _status: 'published',
@@ -94,6 +95,25 @@ describe('GitHub organization sync', () => {
         ownerType: 'User',
         repositoryUrl: 'https://github.com/klnap/payload-plugin-personal',
         slug: 'klnap-payload-plugin-personal',
+        type: 'plugin',
+      },
+      draft: false,
+    })
+    await payload.create({
+      collection: 'projects',
+      context: SYNC_CONTEXT,
+      data: {
+        _status: 'published',
+        description: 'Org build',
+        fullName: 'buildorg/payload-build-demo',
+        moderation: { status: 'published' },
+        name: 'Demo build',
+        origin: 'imported',
+        ownerLogin: 'buildorg',
+        ownerType: 'Organization',
+        repositoryUrl: 'https://github.com/buildorg/payload-build-demo',
+        slug: 'buildorg-payload-build-demo',
+        type: 'build',
       },
       draft: false,
     })
@@ -102,7 +122,7 @@ describe('GitHub organization sync', () => {
       github: fakeGithub(),
       now: NOW,
       pendingWaitMs: 0,
-      pluginGithub,
+      projectGithub,
     })
     expect(result.status).toBe('success')
 
@@ -135,6 +155,13 @@ describe('GitHub organization sync', () => {
     expect(orgIds).toContain(orgs[0]?.id)
     expect(orgs[0]?.rating?.all).toBeGreaterThan(0)
     expect(orgs[0]?.contributorCount).toBeGreaterThan(0)
+
+    const { docs: buildOrgs } = await payload.find({
+      collection: 'organizations',
+      overrideAccess: true,
+      where: { githubLogin: { equals: 'buildorg' } },
+    })
+    expect(buildOrgs).toHaveLength(1)
   })
 
   it('adopts a manual organization with the same GitHub login', async () => {
@@ -151,7 +178,7 @@ describe('GitHub organization sync', () => {
       overrideAccess: true,
     })
     await payload.create({
-      collection: 'plugins',
+      collection: 'projects',
       context: SYNC_CONTEXT,
       data: {
         _status: 'published',
@@ -164,6 +191,7 @@ describe('GitHub organization sync', () => {
         ownerType: 'Organization',
         repositoryUrl: 'https://github.com/payloadcms/plugin-cloud-storage',
         slug: 'payloadcms-plugin-cloud-storage',
+        type: 'plugin',
       },
       draft: false,
     })
@@ -172,7 +200,7 @@ describe('GitHub organization sync', () => {
       github: fakeGithub(),
       now: NOW,
       pendingWaitMs: 0,
-      pluginGithub,
+      projectGithub,
     })
 
     const { docs } = await payload.find({

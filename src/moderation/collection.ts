@@ -23,7 +23,7 @@ const components = '@/moderation/components'
 
 /**
  * Adds drafts, the shared moderation fields, workflow hooks, admin components and access rules
- * to Posts, Resources, Plugins and Builds. Collection-specific access entries override the shared
+ * to Posts, Resources and Projects. Collection-specific access entries override the shared
  * ones.
  */
 export const moderatedCollection = (
@@ -49,7 +49,7 @@ export const moderatedCollection = (
       importedOrigin && data?.origin === importedOrigin && config.slug === 'posts'
         ? null
         : generatePreviewPath({
-            collection: config.slug as 'builds' | 'plugins' | 'posts' | 'resources',
+            collection: config.slug as 'posts' | 'projects' | 'resources',
             req,
             slug: data?.slug as string,
           }),

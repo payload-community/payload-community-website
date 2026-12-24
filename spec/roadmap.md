@@ -96,10 +96,10 @@ Already covered (do not duplicate): moderation transitions and emails (integrati
 To add:
 
 - Every main-menu item renders its heading in **light and dark** mode.
-- Listings: builds and plugins filters (topics, tags) and sorting; pagination state in the URL on all four listings.
-- Hidden plugins and rejected/unpublished entries are absent from listings, detail pages and sitemaps (integration covers access; add one E2E pass).
+- Listings: project filters (type, topics) and sorting; pagination state in the URL on all listings.
+- Hidden projects and rejected/unpublished entries are absent from listings, detail pages and sitemaps (integration covers access; add one E2E pass).
 - Submission limit **in the admin UI**: the 4th submission shows the translated error; editing a pending entry still works; after an approval the user can submit again.
-- Regular user creates a Resource **and a manual Plugin** in the admin; every moderator/admin with notifications on gets exactly one email (Mailpit).
+- Regular user creates a Resource **and a manual Project** in the admin; every moderator/admin with notifications on gets exactly one email (Mailpit).
 - Author edits a published Resource: the old version stays visible until approval (E2E on the website).
 - Moderation dashboard: all four types listed oldest first; approve and reject from the dashboard; regular users get no access (403/redirect).
 - A moderator cannot write Post Sources or change roles (admin UI + REST).
@@ -112,7 +112,7 @@ To add:
 
 ### M7.3 Lighthouse
 
-- Lighthouse (CLI or `playwright-lighthouse`; pick with an ADR) on home, `/news`, `/plugins`, one detail page; record scores in `docs/development.md`; budgets for performance ≥ 90 and accessibility/SEO/best practices ≥ 95 on a production build, not `next dev`.
+- Lighthouse (CLI or `playwright-lighthouse`; pick with an ADR) on home, `/news`, `/projects`, one detail page; record scores in `docs/development.md`; budgets for performance ≥ 90 and accessibility/SEO/best practices ≥ 95 on a production build, not `next dev`.
 
 ### M7.4 Remaining docs
 

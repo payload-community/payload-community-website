@@ -5,7 +5,7 @@ import { PAYLOAD_BLOG_SOURCE } from '../../src/seed/content'
 
 /** Website entries the E2E tests read; the admin is the author so the regular user's pending slots stay free. */
 export const fixtures = {
-  build: { name: 'E2E build', slug: 'e2e-build' },
+  build: { name: 'E2E build', slug: 'example-payload-e2e-build' },
   contributor: { githubId: '4242', login: 'e2e-contributor' },
   importedPlugin: {
     fullName: 'e2e-owner/payload-plugin-imported',
@@ -109,7 +109,7 @@ export async function createWebsiteFixtures(
   }
 
   await payload.create({
-    collection: 'plugins',
+    collection: 'projects',
     context,
     data: {
       ...state('published'),
@@ -117,10 +117,12 @@ export async function createWebsiteFixtures(
       name: fixtures.plugin.name,
       npmPackage: fixtures.plugin.npmPackage,
       origin: 'manual',
+      slug: fixtures.plugin.slug,
+      type: 'plugin',
     },
   })
   await payload.create({
-    collection: 'plugins',
+    collection: 'projects',
     context,
     data: {
       ...state('published'),
@@ -132,22 +134,21 @@ export async function createWebsiteFixtures(
       repositoryUrl: `https://github.com/${fixtures.importedPlugin.fullName}`,
       stars: fixtures.importedPlugin.stars,
       topics: ['payload-plugin'],
+      type: 'plugin',
     },
   })
 
   await payload.create({
-    collection: 'builds',
+    collection: 'projects',
     context,
     data: {
       ...state('published'),
-      basePayloadVersion: '3.90.2',
       description: 'A build for the E2E tests.',
-      includedChanges: [{ title: 'E2E fix', url: 'https://github.com/payloadcms/payload/pull/1' }],
       name: fixtures.build.name,
-      origin: 'community',
+      origin: 'manual',
       repositoryUrl: 'https://github.com/example/payload-e2e-build',
       slug: fixtures.build.slug,
-      tags: ['e2e'],
+      type: 'build',
     },
   })
 
@@ -240,7 +241,7 @@ export async function createWebsiteFixtures(
     overrideAccess: true,
   })
   const githubPlugin = await payload.create({
-    collection: 'plugins',
+    collection: 'projects',
     context,
     data: {
       ...state('published'),
@@ -252,6 +253,7 @@ export async function createWebsiteFixtures(
       ownerType: 'Organization',
       repositoryUrl: `https://github.com/${fixtures.organizationGithub.githubLogin}/payload-plugin-e2e-org`,
       slug: 'e2e-github-org-plugin',
+      type: 'plugin',
     },
   })
   const githubRepo = await payload.create({
@@ -260,7 +262,7 @@ export async function createWebsiteFixtures(
     data: {
       fullName: `${fixtures.organizationGithub.githubLogin}/payload-plugin-e2e-org`,
       organization: githubOrg.id,
-      plugin: githubPlugin.id,
+      project: githubPlugin.id,
       scope: 'ecosystem',
     },
     overrideAccess: true,
@@ -270,7 +272,7 @@ export async function createWebsiteFixtures(
     context,
     data: {
       contributor: contributor.id,
-      plugin: githubPlugin.id,
+      project: githubPlugin.id,
       repository: githubRepo.id,
       scope: 'ecosystem',
       totals: {

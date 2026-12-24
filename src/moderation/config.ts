@@ -5,7 +5,7 @@ export const MAX_PENDING_SUBMISSIONS = 3
 export const MODERATION_STATUSES = ['pending', 'published', 'rejected', 'unpublished'] as const
 export type ModerationStatus = (typeof MODERATION_STATUSES)[number]
 
-export const MODERATED_COLLECTIONS = ['posts', 'resources', 'plugins', 'builds'] as const satisfies
+export const MODERATED_COLLECTIONS = ['posts', 'resources', 'projects'] as const satisfies
   readonly CollectionSlug[]
 export type ModeratedCollection = (typeof MODERATED_COLLECTIONS)[number]
 
@@ -28,8 +28,7 @@ export const ACTION_FROM: Record<ModerationAction, readonly ModerationStatus[]> 
 
 /** Portal path prefix of each moderated collection (website routes, M4). */
 export const PORTAL_PATHS: Record<ModeratedCollection, string> = {
-  builds: '/builds',
-  plugins: '/plugins',
   posts: '/news',
+  projects: '/projects',
   resources: '/resources',
 }

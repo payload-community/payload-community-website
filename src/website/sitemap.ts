@@ -13,8 +13,7 @@ export const SITEMAP_PATHS = [
   '/pages-sitemap.xml',
   '/news-sitemap.xml',
   '/resources-sitemap.xml',
-  '/plugins-sitemap.xml',
-  '/builds-sitemap.xml',
+  '/projects-sitemap.xml',
   '/organizations-sitemap.xml',
 ] as const
 

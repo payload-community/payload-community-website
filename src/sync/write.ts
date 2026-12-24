@@ -3,7 +3,7 @@ import type { CollectionSlug, Payload, RequestContext } from 'payload'
 /** Sync writes bypass moderation (`isSystem`) and keep the status of existing entries. */
 export const SYNC_CONTEXT: RequestContext = { system: true }
 
-type SyncedCollection = Extract<CollectionSlug, 'plugins' | 'posts'>
+type SyncedCollection = Extract<CollectionSlug, 'posts' | 'projects'>
 
 /** Fields in `next` whose values differ from `current` (deep comparison through JSON). */
 export const changedFields = <T extends Record<string, unknown>>(

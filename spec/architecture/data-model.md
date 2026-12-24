@@ -6,16 +6,16 @@ Part of the [architecture](README.md). Section numbers are global across the arc
 
 ## 4. Collections
 
-All collections have `createdAt` / `updatedAt`. Admin groups: **Content** (Posts, Resources, Plugins, Builds), **Media** (Media, Post Media), **Website** (Pages, Header, Footer, Redirects), **Synchronization** (Post Sources, Sync runs, Contributors, Contribution repositories, Contributions, Organizations), **Administration** (Users, Jobs).
+All collections have `createdAt` / `updatedAt`. Admin groups: **Content** (Posts, Resources, Projects), **Media** (Media, Post Media), **Website** (Pages, Header, Footer, Redirects), **Synchronization** (Post Sources, Sync runs, Contributors, Contribution repositories, Contributions, Organizations), **Administration** (Users, Jobs).
 
-**Unique-when-set fields** (`users.githubId`, `users.googleId`, `posts.url`, `post-media.originalUrl`, `plugins.fullName`, `organizations.githubLogin`) — [ADR-024](../decisions/0024-unique-optional-fields-partial-indexes.md):
+**Unique-when-set fields** (`users.githubId`, `users.googleId`, `posts.url`, `post-media.originalUrl`, `projects.fullName`, `organizations.githubLogin`) — [ADR-024](../decisions/0024-unique-optional-fields-partial-indexes.md):
 - The field config has `index: true` but **not** `unique: true`. Payload's `unique` on an optional field creates a *sparse* unique index (checked in `@payloadcms/db-mongodb` 3.90.2 `buildSchema`), and MongoDB sparse indexes still index explicit `null`, so two documents with a cleared value would collide.
 - A Payload migration (`src/migrations/*_unique_optional_fields.ts`) creates partial unique indexes: `createIndex({ <field>: 1 }, { name: 'uniq_<field>', unique: true, partialFilterExpression: { <field>: { $type: 'string' } } })`. Missing and `null` values are excluded.
 - A shared field hook `emptyToNull` (in `beforeValidate`) turns `''` and whitespace into `null`, so an empty string never reaches the index.
 - Duplicates are rejected by MongoDB with E11000, which the adapter's `handleError` already maps to Payload's "Value must be unique" error on the right field — so the admin UI and REST show a normal validation error. Versions collections never get these indexes (drafts can hold any value).
 - `users.email` stays a normal required `unique: true` field.
 
-### 4.1 Shared: moderation fields (Posts, Resources, Plugins, Builds)
+### 4.1 Shared: moderation fields (Posts, Resources, Projects)
 
 All four collections have `versions: { drafts: { validate: false }, maxPerDoc: 25 }` (no autosave, no scheduled publish) and this group in the sidebar:
 
@@ -66,7 +66,7 @@ Collection access:
 - **No first-user registration screen**: the `beforeOperation` guard also rejects `/api/users/first-register` (it would bypass verification); first admins come from `ADMIN_GITHUB_LOGINS` / `ADMIN_EMAILS` (OAuth, or a verified password account whose email is listed) or `pnpm seed:dev` locally ([ADR-004](../decisions/0004-first-admin-and-first-register.md)).
 - **Password requirement**: the `beforeOperation` hook on create sets a random 32-byte password for admin-created users and for trusted creates (`overrideAccess` with `_verified: true`, e.g. OAuth and seeds) that pass none. The admin create view requires password inputs, so a UI field pre-fills and hides them (T1). Minimum length 10 for passwords chosen by users.
 - **Populating**: relationships to users return only `name`, `avatarUrl` and `githubLogin` (`defaultPopulate`).
-- **Deletion** (self or admin): `beforeDelete` anonymizes **all** the user's content ([ADR-011](../decisions/0011-account-deletion-anonymizes-content.md)): `createdBy` → `null` on Posts/Resources/Plugins/Builds/Post Media, in every status; entries are shown as "Former member". Pending entries stay in the moderation queue; no author notifications are sent for anonymized entries. The latest version of each entry is cleared too (so the moderation queue shows no author); older versions keep the ID of the deleted user (no personal data beyond the ID).
+- **Deletion** (self or admin): `beforeDelete` anonymizes **all** the user's content ([ADR-011](../decisions/0011-account-deletion-anonymizes-content.md)): `createdBy` → `null` on Posts/Resources/Projects/Post Media, in every status; entries are shown as "Former member". Pending entries stay in the moderation queue; no author notifications are sent for anonymized entries. The latest version of each entry is cleared too (so the moderation queue shows no author); older versions keep the ID of the deleted user (no personal data beyond the ID).
 
 ### 4.3 `post-sources`
 
@@ -86,7 +86,7 @@ Access: read anyone (no secrets; needed for source names on cards), create/updat
 
 ### 4.4 `posts`
 
-`origin`: `imported` | `community`. Versions/drafts + moderation ([§4.1](#41-shared-moderation-fields-posts-resources-plugins-builds)). SEO plugin fields (`meta`) for community posts.
+`origin`: `imported` | `community`. Versions/drafts + moderation ([§4.1](#41-shared-moderation-fields-posts-resources-projects)). SEO plugin fields (`meta`) for community posts.
 
 | Field | Type | Origin | Notes |
 |---|---|---|---|
@@ -134,18 +134,19 @@ Template collection kept for pages (alt, caption). S3 prefix `media/`. Read anyo
 | `type` | select `website` `blog` `docs` `video` `course` `tool` `community` `other`, required, index | |
 | `tags` | text `hasMany`, index | |
 | `origin` | select `community` | Only value now; kept for symmetry and future imports. |
-| moderation group + `createdBy` | [§4.1](#41-shared-moderation-fields-posts-resources-plugins-builds) | |
+| moderation group + `createdBy` | [§4.1](#41-shared-moderation-fields-posts-resources-projects) | |
 
-### 4.8 `plugins`
+### 4.8 `projects` ([ADR-046](../decisions/0046-projects-collection.md))
 
-`origin`: `imported` | `manual`. Validation: manual plugins need `name`, `description`, and `repositoryUrl` **or** `npmPackage`.
+`origin`: `imported` | `manual`. Required `type`: `plugin` | `build` | `demo`. Validation: manual projects need `name`, `description`, and `repositoryUrl` **or** `npmPackage`.
 
 | Field | Type | Writable by | Notes |
 |---|---|---|---|
 | `origin` | select | hook | `imported` when created by sync, else `manual`. |
 | `createdBy` | rel → users | hook | Manual only; kept when sync merges. |
 | `name` | text, required | user (manual) / sync (imported) | |
-| `slug` | `slugField()`, unique | hook | Detail page `/plugins/{slug}`. From `fullName` (`owner-repo`) when known, else from `name`; never changed after creation (stable URLs). |
+| `type` | select `plugin` \| `build` \| `demo`, required, index, default `plugin` | user (manual) / sync (imported) | Listing filter. Imported type follows the winning GitHub topic. |
+| `slug` | `slugField()`, unique | hook | Detail page `/projects/{slug}`. From `fullName` (`owner-repo`) when known, else from `name`; never changed after creation (stable URLs). |
 | `fullName` | text, index, unique when set ([ADR-024](../decisions/0024-unique-optional-fields-partial-indexes.md)) | sync; derived from `repositoryUrl` on save when it is a GitHub URL | `owner/repo`, lower-cased for matching. |
 | `description` | textarea | user (manual) / sync (imported) | |
 | `repositoryUrl` | text (URL) | user (manual) / sync (imported) | |
@@ -165,31 +166,15 @@ Template collection kept for pages (alt, caption). S3 prefix `media/`. Read anyo
 | `npmLatestVersion` | text | sync | |
 | `npmWeeklyDownloads` | number | sync | |
 | `npmLastPublishedAt` | date | sync | |
-| `hidden` | checkbox, index | sync (admin can override) | Imported repos no longer found by the search. |
+| `hidden` | checkbox, index | sync (admin can override) | Imported repos no longer found by any of the three topic searches. |
 | `lastSyncedAt` | date | sync | |
-| moderation group | [§4.1](#41-shared-moderation-fields-posts-resources-plugins-builds) | | |
+| moderation group | [§4.1](#41-shared-moderation-fields-posts-resources-projects) | | |
 
-"Writable by sync" = field access `create`/`update` admin only (`syncFieldAccess`), so they show read-only in the admin panel for everyone else; sync writes with `overrideAccess: true`. Imported plugins: collection `update` access admin only (moderators can still moderate/delete).
-
-### 4.9 `builds`
-
-| Field | Type | Notes |
-|---|---|---|
-| `name` | text, required | |
-| `slug` | `slugField()` unique | Detail page `/builds/{slug}`. |
-| `description` | textarea, required | |
-| `repositoryUrl` | text (URL), required | |
-| `homepage` | text (URL) | |
-| `npmPackage` | text | |
-| `basePayloadVersion` | text, index, validated as semver (`3.90.2`) | Filter values. |
-| `includedChanges` | array: `title` (text, req), `url` (URL, req), `notes` (textarea) | |
-| `tags` | text `hasMany`, index | |
-| `origin` | select `community` | |
-| moderation group + `createdBy` | [§4.1](#41-shared-moderation-fields-posts-resources-plugins-builds) | |
+"Writable by sync" = field access `create`/`update` admin only (`syncFieldAccess`), so they show read-only in the admin panel for everyone else; sync writes with `overrideAccess: true`. Imported projects: collection `update` access admin only (moderators can still moderate/delete).
 
 ### 4.10 `pages` (template)
 
-Kept as is minus the Form block, plus two new layout blocks: **SectionsOverview** (array of title/description/link) and **CollectionList** (select `posts` \| `plugins` \| `builds`, `limit`, `sort` preset; server component reusing the listing cards). Seeded pages: `home`, `community`, `about`, `privacy`.
+Kept as is minus the Form block, plus two new layout blocks: **SectionsOverview** (array of title/description/link) and **CollectionList** (select `posts` \| `projects`, optional `projectType`, `limit`, `sort` preset; server component reusing the listing cards). Seeded pages: `home`, `community`, `about`, `privacy`.
 
 Access: read published or authenticated-editor; create/delete admin; update admin, or moderator when `slug == 'community'` (row-level `where`).
 
@@ -199,7 +184,7 @@ Built-in; `jobsCollectionOverrides` sets admin group "Administration", hidden fo
 
 ### 4.11a `sync-runs` ([ADR-040](../decisions/0040-immediate-sync-and-status.md))
 
-Admin-only history of post, plugin and contributor syncs. Written by the task handlers (`context.system`): `task`, `trigger` (`manual` \| `schedule`), `status` (`running` \| `success` \| `partial` \| `failed`), `jobId`, `input`, `startedAt`, `finishedAt`, `durationMs`, `stats`, `error`. While a run is `running`, the handler heartbeats the Payload job every 15 seconds. Runner startup, the 30-second recovery check, and **Sync now** mark a `running` row `failed` when its job is released as orphaned. Access admin only.
+Admin-only history of post, project and contributor syncs. Written by the task handlers (`context.system`): `task`, `trigger` (`manual` \| `schedule`), `status` (`running` \| `success` \| `partial` \| `failed`), `jobId`, `input`, `startedAt`, `finishedAt`, `durationMs`, `stats`, `error`. While a run is `running`, the handler heartbeats the Payload job every 15 seconds. Runner startup, the 30-second recovery check, and **Sync now** mark a `running` row `failed` when its job is released as orphaned. Access admin only.
 
 ### 4.12 `contributors` ([ADR-035](../decisions/0035-contribution-rating.md), [ADR-037](../decisions/0037-contributor-privacy.md))
 
@@ -207,7 +192,7 @@ Admin group Synchronization. Public read when `hidden != true`. Profile: `github
 
 ### 4.13 `contribution-repositories`
 
-Per-repository sync state (fingerprint `headOid` + `mergedPrCount`, `lastSyncedAt`, `lastFullSyncAt`, `excluded`). Scope `ecosystem` | `core`. Optional `organization` when the plugin owner is a GitHub Organization ([ADR-044](../decisions/0044-github-organization-sync.md)).
+Per-repository sync state (fingerprint `headOid` + `mergedPrCount`, `lastSyncedAt`, `lastFullSyncAt`, `excluded`). Scope `ecosystem` | `core`. Optional `organization` when the project owner is a GitHub Organization ([ADR-044](../decisions/0044-github-organization-sync.md)). Optional `project` relationship to `projects`.
 
 ### 4.14 `contributions`
 
@@ -215,12 +200,12 @@ Contributor × repository weekly buckets (`weeks` json) and period totals. Compo
 
 ### 4.15 `organizations` / `organization-members` ([ADR-036](../decisions/0036-organizations.md), [ADR-044](../decisions/0044-github-organization-sync.md))
 
-Self-service; no moderation. Max 3 memberships per user. Owner cannot leave. `origin` `imported` \| `manual`. Imported rows are GitHub Organizations that own published plugin repos; they have no portal owner and `hidden` when that owner has no remaining published plugin. `githubLogin` unique when set; `githubOwnerType` `Organization` \| `User`. GitHub-backed rating = sum of ecosystem contribution scores on that org's plugin repos; community orgs without a GitHub Organization login keep the member-score rating. `contributorCount` counts GitHub contributors with an all-time score on those repos. `coreRating` sums members' core scores. Public read hides `hidden` organizations.
+Self-service; no moderation. Max 3 memberships per user. Owner cannot leave. `origin` `imported` \| `manual`. Imported rows are GitHub Organizations that own published project repos; they have no portal owner and `hidden` when that owner has no remaining published project. `githubLogin` unique when set; `githubOwnerType` `Organization` \| `User`. GitHub-backed rating = sum of ecosystem contribution scores on that org's project repos; community orgs without a GitHub Organization login keep the member-score rating. `contributorCount` counts GitHub contributors with an all-time score on those repos. `coreRating` sums members' core scores. Public read hides `hidden` organizations.
 
 ---
 
 ## 20. Seeding
 
-- `pnpm seed` (production, idempotent, run by the migrate Job): creates if missing — post source "Payload blog"; pages `home`, `community`, `about`, `privacy` (published); `header` nav items and `footer` links **only when the global is empty**. Never updates an existing document. Uses `context: { system: true }`. The `site_name` migration is an exception for existing content: it replaces the previous public name "Payload CMS Community Portal" with "Payload Community" in `pages` and `posts` documents and their versions ([ADR-032](../decisions/0032-site-name.md)). The `nested_header_nav` migration is the header exception: it rewrites a previous default **flat** header (the original seven URLs, or those plus Contributors and Organizations) into the two-level menu; customized headers are left alone ([ADR-038](../decisions/0038-nested-header-nav.md)). The `rename_sources_to_post_sources` migration renames the MongoDB `sources` collection to `post-sources` and updates matching admin preference keys. The `about_and_home_copy` migration rewrites the Home intro and About article when they still contain the previous seed text ([ADR-045](../decisions/0045-about-and-home-catalog-copy.md)).
-- `pnpm seed:dev` (local only, refuses to run when `NODE_ENV=production`): runs `seed`, then creates sample users (`admin@example.com`, `moderator@example.com`, `user@example.com`, password `plc-dev-password`), sample posts/resources/plugins/builds in each moderation status (published, pending, rejected), an imported post and plugin, and a generated sample image in Post Media. Idempotent (looks entries up by email, title, URL or full name).
-- Test setup (`tests/helpers/testDatabase.ts`, used by `tests/e2e/global-setup.ts` and the Vitest integration tests): empties every collection of `plc_test` except `payload-migrations` (indexes stay), runs migrations and `seed`, creates the three test users and the website fixtures (`tests/helpers/websiteFixtures.ts`: published community and imported posts, resources, plugins and a build, plus one pending resource, authored by the admin so the regular user's pending slots stay free); S3 prefix `e2e/`. Sync tests use `tests/fixtures/payload-blog-posts.json` (trimmed live blog posts), a fake GitHub client and mocked `fetch` for npm and images.
+- `pnpm seed` (production, idempotent, run by the migrate Job): creates if missing — post source "Payload blog"; pages `home`, `community`, `about`, `privacy` (published); `header` nav items and `footer` links **only when the global is empty**. Never updates an existing document. Uses `context: { system: true }`. The `site_name` migration is an exception for existing content: it replaces the previous public name "Payload CMS Community Portal" with "Payload Community" in `pages` and `posts` documents and their versions ([ADR-032](../decisions/0032-site-name.md)). The `nested_header_nav` migration is the header exception: it rewrites a previous default **flat** header (the original seven URLs, or those plus Contributors and Organizations) into the two-level menu; customized headers are left alone ([ADR-038](../decisions/0038-nested-header-nav.md)). The `rename_sources_to_post_sources` migration renames the MongoDB `sources` collection to `post-sources` and updates matching admin preference keys. The `about_and_home_copy` migration rewrites the Home intro and About article when they still contain the previous seed text ([ADR-045](../decisions/0045-about-and-home-catalog-copy.md)). The `plugins_to_projects` migration renames `plugins` to `projects`, backfills `type: plugin`, drops `builds`, rewrites header/pages/contributor refs, and rewrites `syncPlugins` job names. The `projects_page_copy` migration replaces leftover Plugins/Builds seed sentences on existing pages ([ADR-046](../decisions/0046-projects-collection.md)).
+- `pnpm seed:dev` (local only, refuses to run when `NODE_ENV=production`): runs `seed`, then creates sample users (`admin@example.com`, `moderator@example.com`, `user@example.com`, password `plc-dev-password`), sample posts/resources/projects in each moderation status (published, pending, rejected), an imported post and project, and a generated sample image in Post Media. Idempotent (looks entries up by email, title, URL or full name).
+- Test setup (`tests/helpers/testDatabase.ts`, used by `tests/e2e/global-setup.ts` and the Vitest integration tests): empties every collection of `plc_test` except `payload-migrations` (indexes stay), runs migrations and `seed`, creates the three test users and the website fixtures (`tests/helpers/websiteFixtures.ts`: published community and imported posts, resources, projects of type plugin and build, plus one pending resource, authored by the admin so the regular user's pending slots stay free); S3 prefix `e2e/`. Sync tests use `tests/fixtures/payload-blog-posts.json` (trimmed live blog posts), a fake GitHub client and mocked `fetch` for npm and images.

@@ -31,7 +31,7 @@ Guidance for AI agents and developers working in this repository. Read `spec/REA
 - Name every GitHub pull request and merge request with a Conventional Commit title (`type: summary`, optional scope). Use the same types as commits: `feat`, `fix`, `docs`, `chore`, `test`, `ci`, `perf`, `refactor`, `build`, `style`, `revert`. Squash merges copy that title onto `develop` or `main`, and release-it builds the changelog from those commits.
 - Every user-facing website string goes through Lingui macros. The Stop hook runs `pnpm i18n:extract` after website UI changes. Admin panel labels use Payload's `i18n` config.
 - Website data access: Local API with `draft: false` and `overrideAccess: false` (no user) for public pages.
-- Moderated collections (Posts, Resources, Plugins, Builds) share `src/moderation/` hooks; never set `moderation.*` or `_status` directly outside moderation actions, sync jobs or seeds.
+- Moderated collections (Posts, Resources, Projects) share `src/moderation/` hooks; never set `moderation.*` or `_status` directly outside moderation actions, sync jobs or seeds.
 - Emails are only sent from jobs (`payload.jobs.queue`), never inline in a request.
 - External payloads (GitHub, npm, source sites, OAuth providers) are validated with `zod`.
 - Jobs must be idempotent and log one structured summary line.
@@ -85,10 +85,10 @@ docs/            README.md (index), getting-started.md, development.md, moderati
 src/
   access/        role and access helpers
   auth/          test login helper (`testLogin.ts`) and OAuth (`oauth/`)
-  collections/   Users, PostSources, Posts, PostMedia, Media, Resources, Plugins, Builds, Pages
+  collections/   Users, PostSources, Posts, PostMedia, Media, Resources, Projects, Pages
   moderation/    MAX_PENDING_SUBMISSIONS, shared hooks, moderation endpoint, admin view/components
   jobs/          Payload job tasks
-  sync/          post adapters (payload-rest), plugin sync (GitHub, npm), sync endpoint and admin buttons
+  sync/          post adapters (payload-rest), project sync (GitHub, npm), sync endpoint and admin buttons
   email/         react-email templates and messages
   otel/          OpenTelemetry SDK, metrics, span helpers (M6)
   seed/          production and dev seeds

@@ -252,7 +252,11 @@ describe('submission limit', () => {
     }
 
     await expect(
-      payload.create({ collection: 'builds', data: { name: 'Fourth', description: 'x' } as never, ...asUser(users.user) }),
+      payload.create({
+        collection: 'projects',
+        data: { name: 'Fourth', description: 'x', type: 'plugin' } as never,
+        ...asUser(users.user),
+      }),
     ).rejects.toMatchObject({
       data: { limit: 3, pending: 3 },
       message: expect.stringMatching(/You have 3 submissions waiting for review/),

@@ -69,7 +69,7 @@ test.describe('Contributors and organizations', () => {
     await expect(names.nth(2)).toHaveText(fixtures.organizationLow.name)
   })
 
-  test('github organization detail lists contributors from plugin repositories', async ({
+  test('github organization detail lists contributors from project repositories', async ({
     page,
   }) => {
     await page.goto(`/organizations/${fixtures.organizationGithub.slug}`)

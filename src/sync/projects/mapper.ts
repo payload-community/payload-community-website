@@ -2,7 +2,7 @@ import { isHttpURL } from '@/fields/validateURL'
 
 import type { GitHubRepo } from './github'
 
-/** Original repositories always; forks only with more than 2 stars (brief, Plugin synchronization). */
+/** Original repositories always; forks only with more than 2 stars (brief, project synchronization). */
 export const keepRepo = (repo: Pick<GitHubRepo, 'fork' | 'stargazers_count'>): boolean =>
   !repo.fork || repo.stargazers_count > 2
 
@@ -18,7 +18,7 @@ const ownerTypeFromRepo = (repo: GitHubRepo): 'Organization' | 'User' | null => 
   return null
 }
 
-/** GitHub fields every plugin gets from the sync, manual ones included (spec §11.2 mapping table). */
+/** GitHub fields every project gets from the sync, manual ones included (spec §11.2 mapping table). */
 export const githubFields = (repo: GitHubRepo) => ({
   archived: repo.archived,
   forks: repo.forks_count,
@@ -35,7 +35,7 @@ export const githubFields = (repo: GitHubRepo) => ({
   topics: repo.topics ?? [],
 })
 
-/** Fields an imported plugin also takes from GitHub; manual plugins keep the user's values. */
+/** Fields an imported project also takes from GitHub; manual projects keep the user's values. */
 export const importedFields = (repo: GitHubRepo) => ({
   description: repo.description?.trim() || repo.full_name,
   homepage: repo.homepage && isHttpURL(repo.homepage) ? repo.homepage : null,

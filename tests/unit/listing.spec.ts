@@ -10,10 +10,9 @@ import {
   paginationItems,
 } from '@/website/listing/params'
 import {
-  buildsQuery,
   compareVersionsDesc,
   newsQuery,
-  pluginsQuery,
+  projectsQuery,
   resourcesQuery,
 } from '@/website/listing/where'
 
@@ -26,11 +25,12 @@ describe('listing params', () => {
       tag: null,
       type: null,
     })
-    expect(listingLoaders.plugins('?topic=seo&sort=updated&page=3')).toEqual({
+    expect(listingLoaders.projects('?topic=seo&sort=updated&page=3&type=build')).toEqual({
       page: 3,
       q: '',
       sort: 'updated',
       topic: 'seo',
+      type: 'build',
     })
   })
 
@@ -46,16 +46,17 @@ describe('listing params', () => {
 
   it('treats empty fields and defaults as no filter', () => {
     expect(
-      hasActiveFilters('plugins', listingLoaders.plugins('?q=&topic=&sort=stars&page=4')),
+      hasActiveFilters('projects', listingLoaders.projects('?q=&topic=&sort=stars&page=4')),
     ).toBe(false)
-    expect(hasActiveFilters('plugins', listingLoaders.plugins('?sort=updated'))).toBe(true)
+    expect(hasActiveFilters('projects', listingLoaders.projects('?sort=updated'))).toBe(true)
+    expect(hasActiveFilters('projects', listingLoaders.projects('?type=demo'))).toBe(true)
     expect(hasActiveFilters('news', listingLoaders.news('?q=release'))).toBe(true)
   })
 
   it('builds page links that keep filters and drop empty values', () => {
-    const params = listingLoaders.builds('?q=&tag=auth&version=3.90.2&page=2')
-    expect(listingHref('builds', params, 3)).toBe('/builds?page=3&tag=auth&version=3.90.2')
-    expect(listingHref('builds', params, 1)).toBe('/builds?tag=auth&version=3.90.2')
+    const params = listingLoaders.projects('?q=&topic=seo&type=plugin&page=2')
+    expect(listingHref('projects', params, 3)).toBe('/projects?page=3&topic=seo&type=plugin')
+    expect(listingHref('projects', params, 1)).toBe('/projects?topic=seo&type=plugin')
     expect(listingHref('news', listingLoaders.news(''), 1)).toBe('/news')
   })
 })
@@ -85,17 +86,11 @@ describe('listing queries', () => {
     expect(resourcesQuery(listingLoaders.resources('')).sort).toEqual(['-updatedAt', '-createdAt'])
   })
 
-  it('sorts plugins by stars by default and by last push on request', () => {
-    expect(pluginsQuery(listingLoaders.plugins('')).sort).toEqual(['-stars', 'name'])
-    expect(pluginsQuery(listingLoaders.plugins('?sort=updated&topic=seo'))).toEqual({
+  it('sorts projects by stars by default and filters by type and topic', () => {
+    expect(projectsQuery(listingLoaders.projects('')).sort).toEqual(['-stars', 'name'])
+    expect(projectsQuery(listingLoaders.projects('?sort=updated&topic=seo&type=build'))).toEqual({
       sort: ['-lastPushedAt', '-updatedAt'],
-      where: { and: [{ topics: { equals: 'seo' } }] },
-    })
-  })
-
-  it('filters builds by base Payload version', () => {
-    expect(buildsQuery(listingLoaders.builds('?version=3.90.2')).where).toEqual({
-      and: [{ basePayloadVersion: { equals: '3.90.2' } }],
+      where: { and: [{ topics: { equals: 'seo' } }, { type: { equals: 'build' } }] },
     })
   })
 

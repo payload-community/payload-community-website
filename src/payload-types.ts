@@ -69,8 +69,7 @@ export interface Config {
   collections: {
     posts: Post;
     resources: Resource;
-    plugins: Plugin;
-    builds: Build;
+    projects: Project;
     'post-media': PostMedia;
     media: Media;
     pages: Page;
@@ -101,8 +100,7 @@ export interface Config {
   collectionsSelect: {
     posts: PostsSelect<false> | PostsSelect<true>;
     resources: ResourcesSelect<false> | ResourcesSelect<true>;
-    plugins: PluginsSelect<false> | PluginsSelect<true>;
-    builds: BuildsSelect<false> | BuildsSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
     'post-media': PostMediaSelect<false> | PostMediaSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
@@ -146,7 +144,7 @@ export interface Config {
       sendEmail: TaskSendEmail;
       sendInvitation: TaskSendInvitation;
       syncPosts: TaskSyncPosts;
-      syncPlugins: TaskSyncPlugins;
+      syncProjects: TaskSyncProjects;
       syncContributors: TaskSyncContributors;
       schedulePublish: TaskSchedulePublish;
       inline: {
@@ -398,11 +396,12 @@ export interface Resource {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "plugins".
+ * via the `definition` "projects".
  */
-export interface Plugin {
+export interface Project {
   id: string;
   name: string;
+  type: 'plugin' | 'build' | 'demo';
   slug?: string | null;
   description: string;
   repositoryUrl?: string | null;
@@ -443,53 +442,6 @@ export interface Plugin {
   };
   createdBy?: (string | null) | User;
   origin?: ('imported' | 'manual') | null;
-  populatedAuthor?: {
-    id?: string | null;
-    name?: string | null;
-    avatarUrl?: string | null;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "builds".
- */
-export interface Build {
-  id: string;
-  name: string;
-  description: string;
-  repositoryUrl: string;
-  homepage?: string | null;
-  npmPackage?: string | null;
-  /**
-   * The Payload version this build is based on, e.g. 3.90.2
-   */
-  basePayloadVersion: string;
-  includedChanges?:
-    | {
-        title: string;
-        url: string;
-        notes?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  tags?: string[] | null;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  moderation: {
-    status: 'pending' | 'published' | 'rejected' | 'unpublished';
-    rejectionReason?: string | null;
-    moderatedBy?: (string | null) | User;
-    moderatedAt?: string | null;
-    submittedAt?: string | null;
-  };
-  createdBy?: (string | null) | User;
-  origin?: 'community' | null;
   populatedAuthor?: {
     id?: string | null;
     name?: string | null;
@@ -808,7 +760,7 @@ export interface SectionsOverviewBlock {
         title: string;
         description: string;
         /**
-         * Relative path such as /plugins
+         * Relative path such as /projects
          */
         href: string;
         id?: string | null;
@@ -824,7 +776,11 @@ export interface SectionsOverviewBlock {
  */
 export interface CollectionListBlock {
   heading?: string | null;
-  relationTo: 'posts' | 'plugins' | 'builds';
+  relationTo: 'posts' | 'projects';
+  /**
+   * Limit the list to one project type. Leave empty for every type.
+   */
+  projectType?: ('plugin' | 'build' | 'demo') | null;
   sort: 'latest' | 'stars';
   limit: number;
   link?: {
@@ -844,7 +800,7 @@ export interface CollectionListBlock {
  */
 export interface SyncRun {
   id: string;
-  task: 'syncPosts' | 'syncPlugins' | 'syncContributors';
+  task: 'syncPosts' | 'syncProjects' | 'syncContributors';
   trigger: 'manual' | 'schedule';
   status: 'running' | 'success' | 'partial' | 'failed';
   jobId?: string | null;
@@ -985,7 +941,7 @@ export interface Organization {
   githubOwnerType?: ('Organization' | 'User') | null;
   origin?: ('imported' | 'manual') | null;
   /**
-   * Imported organization whose GitHub owner no longer has a published plugin.
+   * Imported organization whose GitHub owner no longer has a published project.
    */
   hidden?: boolean | null;
   /**
@@ -1041,7 +997,7 @@ export interface ContributionRepository {
   id: string;
   fullName: string;
   scope: 'ecosystem' | 'core';
-  plugin?: (string | null) | Plugin;
+  project?: (string | null) | Project;
   /**
    * Portal organization for a GitHub Organization owner.
    */
@@ -1068,7 +1024,7 @@ export interface Contribution {
   contributor: string | Contributor;
   repository: string | ContributionRepository;
   scope: 'ecosystem' | 'core';
-  plugin?: (string | null) | Plugin;
+  project?: (string | null) | Project;
   /**
    * Sparse weekly buckets [{w,c,p,r}].
    */
@@ -1216,7 +1172,7 @@ export interface PayloadJob {
           | 'sendEmail'
           | 'sendInvitation'
           | 'syncPosts'
-          | 'syncPlugins'
+          | 'syncProjects'
           | 'syncContributors'
           | 'schedulePublish';
         taskID: string;
@@ -1252,7 +1208,15 @@ export interface PayloadJob {
       }[]
     | null;
   taskSlug?:
-    | ('inline' | 'sendEmail' | 'sendInvitation' | 'syncPosts' | 'syncPlugins' | 'syncContributors' | 'schedulePublish')
+    | (
+        | 'inline'
+        | 'sendEmail'
+        | 'sendInvitation'
+        | 'syncPosts'
+        | 'syncProjects'
+        | 'syncContributors'
+        | 'schedulePublish'
+      )
     | null;
   queue?: string | null;
   waitUntil?: string | null;
@@ -1285,12 +1249,8 @@ export interface PayloadLockedDocument {
         value: string | Resource;
       } | null)
     | ({
-        relationTo: 'plugins';
-        value: string | Plugin;
-      } | null)
-    | ({
-        relationTo: 'builds';
-        value: string | Build;
+        relationTo: 'projects';
+        value: string | Project;
       } | null)
     | ({
         relationTo: 'post-media';
@@ -1468,10 +1428,11 @@ export interface ResourcesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "plugins_select".
+ * via the `definition` "projects_select".
  */
-export interface PluginsSelect<T extends boolean = true> {
+export interface ProjectsSelect<T extends boolean = true> {
   name?: T;
+  type?: T;
   slug?: T;
   description?: T;
   repositoryUrl?: T;
@@ -1494,50 +1455,6 @@ export interface PluginsSelect<T extends boolean = true> {
   npmLastPublishedAt?: T;
   lastSyncedAt?: T;
   hidden?: T;
-  moderation?:
-    | T
-    | {
-        status?: T;
-        rejectionReason?: T;
-        moderatedBy?: T;
-        moderatedAt?: T;
-        submittedAt?: T;
-      };
-  createdBy?: T;
-  origin?: T;
-  populatedAuthor?:
-    | T
-    | {
-        id?: T;
-        name?: T;
-        avatarUrl?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "builds_select".
- */
-export interface BuildsSelect<T extends boolean = true> {
-  name?: T;
-  description?: T;
-  repositoryUrl?: T;
-  homepage?: T;
-  npmPackage?: T;
-  basePayloadVersion?: T;
-  includedChanges?:
-    | T
-    | {
-        title?: T;
-        url?: T;
-        notes?: T;
-        id?: T;
-      };
-  tags?: T;
-  generateSlug?: T;
-  slug?: T;
   moderation?:
     | T
     | {
@@ -1846,6 +1763,7 @@ export interface SectionsOverviewBlockSelect<T extends boolean = true> {
 export interface CollectionListBlockSelect<T extends boolean = true> {
   heading?: T;
   relationTo?: T;
+  projectType?: T;
   sort?: T;
   limit?: T;
   link?:
@@ -2012,7 +1930,7 @@ export interface ContributorsSelect<T extends boolean = true> {
 export interface ContributionRepositoriesSelect<T extends boolean = true> {
   fullName?: T;
   scope?: T;
-  plugin?: T;
+  project?: T;
   organization?: T;
   excluded?: T;
   headOid?: T;
@@ -2032,7 +1950,7 @@ export interface ContributionsSelect<T extends boolean = true> {
   contributor?: T;
   repository?: T;
   scope?: T;
-  plugin?: T;
+  project?: T;
   weeks?: T;
   totals?:
     | T
@@ -2507,9 +2425,9 @@ export interface TaskSyncPosts {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TaskSyncPlugins".
+ * via the `definition` "TaskSyncProjects".
  */
-export interface TaskSyncPlugins {
+export interface TaskSyncProjects {
   input?: unknown;
   output: {
     result?:

@@ -16,14 +16,14 @@ const selfTest = async () => {
     import('@/migrations'),
     import('@/seed'),
     import('@/jobs/syncPosts'),
-    import('@/jobs/syncPlugins'),
+    import('@/jobs/syncProjects'),
     import('@/jobs/syncContributors'),
     import('@/jobs/sendEmail'),
     import('@/jobs/sendInvitation'),
   ])
   const loaded = await Promise.resolve(config)
   const slugs = (jobs.tasks ?? []).map((task) => task.slug).sort()
-  const required = ['sendEmail', 'sendInvitation', 'syncContributors', 'syncPlugins', 'syncPosts']
+  const required = ['sendEmail', 'sendInvitation', 'syncContributors', 'syncPosts', 'syncProjects']
   const missing = required.filter((slug) => !slugs.includes(slug))
   if (!loaded.collections?.length) throw new Error('self-test: payload config did not load')
   if (missing.length > 0) throw new Error(`self-test: missing tasks ${missing.join(', ')}`)

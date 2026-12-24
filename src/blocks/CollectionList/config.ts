@@ -1,12 +1,13 @@
 import type { Block } from 'payload'
 
+import { PROJECT_TYPES } from '@/collections/Projects'
+
 export const COLLECTION_LIST_SORTS = {
-  builds: ['latest'],
-  plugins: ['stars', 'latest'],
   posts: ['latest'],
+  projects: ['stars', 'latest'],
 } as const
 
-/** Lists entries of a portal collection (latest news, top plugins, featured builds). */
+/** Lists entries of a portal collection (latest news, top projects, featured builds). */
 export const CollectionList: Block = {
   slug: 'collectionList',
   interfaceName: 'CollectionListBlock',
@@ -18,10 +19,22 @@ export const CollectionList: Block = {
       type: 'select',
       options: [
         { label: 'News (posts)', value: 'posts' },
-        { label: 'Plugins', value: 'plugins' },
-        { label: 'Builds', value: 'builds' },
+        { label: 'Projects', value: 'projects' },
       ],
       required: true,
+    },
+    {
+      name: 'projectType',
+      type: 'select',
+      admin: {
+        condition: (_, siblingData) => siblingData?.relationTo === 'projects',
+        description: 'Limit the list to one project type. Leave empty for every type.',
+      },
+      options: [
+        { label: 'Plugin', value: 'plugin' },
+        { label: 'Build', value: 'build' },
+        { label: 'Demo', value: 'demo' },
+      ],
     },
     {
       name: 'sort',
@@ -29,7 +42,7 @@ export const CollectionList: Block = {
       defaultValue: 'latest',
       options: [
         { label: 'Latest first', value: 'latest' },
-        { label: 'Most stars (plugins)', value: 'stars' },
+        { label: 'Most stars (projects)', value: 'stars' },
       ],
       required: true,
       validate: (value: unknown, { siblingData }: { siblingData: { relationTo?: string } }) => {
@@ -48,3 +61,6 @@ export const CollectionList: Block = {
     },
   ],
 }
+
+export const isProjectType = (value: unknown): value is (typeof PROJECT_TYPES)[number] =>
+  typeof value === 'string' && (PROJECT_TYPES as readonly string[]).includes(value)

@@ -6,7 +6,7 @@ export const UNIQUE_OPTIONAL_FIELDS = [
   ['users', 'googleId'],
   ['posts', 'url'],
   ['post-media', 'originalUrl'],
-  ['plugins', 'fullName'],
+  ['projects', 'fullName'],
 ] as const
 
 const nativeCollection = (payload: MigrateUpArgs['payload'], slug: string) =>

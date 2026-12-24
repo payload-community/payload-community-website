@@ -1,10 +1,10 @@
 import type { TaskConfig } from 'payload'
 
-import { syncPlugins } from '@/sync/plugins'
+import { syncProjects } from '@/sync/projects'
 import { finishSyncRun, startSyncRun } from '@/sync/runs'
 
-export const syncPluginsTask: TaskConfig<'syncPlugins'> = {
-  slug: 'syncPlugins',
+export const syncProjectsTask: TaskConfig<'syncProjects'> = {
+  slug: 'syncProjects',
   outputSchema: [{ name: 'result', type: 'json' }],
   retries: 2,
   schedule: [{ cron: '0 3 * * *', queue: 'sync' }],
@@ -15,12 +15,12 @@ export const syncPluginsTask: TaskConfig<'syncPlugins'> = {
       meta: job.meta,
       payload: req.payload,
       req,
-      task: 'syncPlugins',
+      task: 'syncProjects',
     })
     let finished = false
     try {
-      const result = await syncPlugins(req.payload)
-      req.payload.logger.info({ job: 'syncPlugins', result }, 'job syncPlugins: finished')
+      const result = await syncProjects(req.payload)
+      req.payload.logger.info({ job: 'syncProjects', result }, 'job syncProjects: finished')
       await finishSyncRun({
         error: result.error,
         payload: req.payload,
@@ -31,7 +31,7 @@ export const syncPluginsTask: TaskConfig<'syncPlugins'> = {
       })
       finished = true
       if (result.status === 'failed')
-        throw new Error(`syncPlugins: ${result.error ?? 'GitHub search failed'}`)
+        throw new Error(`syncProjects: ${result.error ?? 'GitHub search failed'}`)
       return { output: { result } }
     } catch (err) {
       if (!finished) {

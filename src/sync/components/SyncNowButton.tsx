@@ -7,7 +7,7 @@ import type { PlcTranslationKeys, PlcTranslations } from '@/i18n'
 
 import './index.scss'
 
-type Props = { task: 'contributors' | 'plugins' | 'posts' }
+type Props = { task: 'contributors' | 'posts' | 'projects' }
 
 /** Makes a sync runnable now through `POST /api/sync/:task`; a runner starts it within seconds. */
 export function SyncNowButton({ task }: Props) {
@@ -50,8 +50,8 @@ export function SyncNowButton({ task }: Props) {
         {t(
           task === 'posts'
             ? 'plc:syncPostsHint'
-            : task === 'plugins'
-              ? 'plc:syncPluginsHint'
+            : task === 'projects'
+              ? 'plc:syncProjectsHint'
               : 'plc:syncContributorsHint',
         )}
       </span>

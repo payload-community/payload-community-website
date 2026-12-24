@@ -12,7 +12,7 @@ import {
   weekStartIso,
   type WeekCounts,
 } from '@/contributors/score'
-import type { Contribution, ContributionRepository, Contributor, Plugin } from '@/payload-types'
+import type { Contribution, ContributionRepository, Contributor, Project } from '@/payload-types'
 
 import { SYNC_CONTEXT, changedFields } from '../write'
 import {
@@ -26,8 +26,8 @@ import {
   type ContributorGitHubClient,
   type RepoFingerprint,
 } from './github'
-import { organizationIdForPlugin, syncGitHubOrganizations } from './organizations'
-import type { GitHubClient } from '../plugins/github'
+import { organizationIdForProject, syncGitHubOrganizations } from './organizations'
+import type { GitHubClient } from '../projects/github'
 
 const CONCURRENCY = 4
 const STATS_PENDING_PASSES = 3
@@ -60,7 +60,7 @@ export type SyncContributorsOptions = {
   now?: Date
   /** Injected wait between stats 202 passes (tests set to 0). */
   pendingWaitMs?: number
-  pluginGithub?: GitHubClient
+  projectGithub?: GitHubClient
 }
 
 const errorMessage = (err: unknown): string => (err instanceof Error ? err.message : String(err))
@@ -70,7 +70,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 type RepoTarget = {
   fullName: string
   organizationId: string | null
-  pluginId: string | null
+  projectId: string | null
   scope: 'core' | 'ecosystem'
 }
 
@@ -79,7 +79,7 @@ async function buildRepoSet(
   orgIds: Map<string, string>,
 ): Promise<RepoTarget[]> {
   const { docs } = await payload.find({
-    collection: 'plugins',
+    collection: 'projects',
     depth: 0,
     draft: false,
     overrideAccess: true,
@@ -94,21 +94,21 @@ async function buildRepoSet(
     },
   })
   const byName = new Map<string, RepoTarget>()
-  for (const plugin of docs as Plugin[]) {
-    if (!plugin.fullName) continue
-    const fullName = plugin.fullName.toLowerCase()
+  for (const project of docs as Project[]) {
+    if (!project.fullName) continue
+    const fullName = project.fullName.toLowerCase()
     if (fullName === CORE_REPOSITORY) continue
     byName.set(fullName, {
       fullName,
-      organizationId: organizationIdForPlugin(plugin, orgIds),
-      pluginId: String(plugin.id),
+      organizationId: organizationIdForProject(project, orgIds),
+      projectId: String(project.id),
       scope: 'ecosystem',
     })
   }
   byName.set(CORE_REPOSITORY, {
     fullName: CORE_REPOSITORY,
     organizationId: null,
-    pluginId: null,
+    projectId: null,
     scope: 'core',
   })
   return [...byName.values()].sort((a, b) => a.fullName.localeCompare(b.fullName))
@@ -123,7 +123,7 @@ async function upsertRepoDoc(
     excluded: false,
     fullName: target.fullName,
     organization: target.organizationId,
-    plugin: target.pluginId,
+    project: target.projectId,
     scope: target.scope,
   }
   if (!existing) {
@@ -298,7 +298,7 @@ async function writeBuckets(
     const lastWeek = person.weeks[person.weeks.length - 1]?.w
     const data = {
       contributor: contributor.id,
-      plugin: repo.plugin,
+      project: repo.project,
       repository: repo.id,
       scope: repo.scope,
       totals,
@@ -481,7 +481,7 @@ export async function syncContributors(
   }
 
   let error: string | undefined
-  const orgIds = await syncGitHubOrganizations(payload, options.pluginGithub)
+  const orgIds = await syncGitHubOrganizations(payload, options.projectGithub)
   const targets = await buildRepoSet(payload, orgIds)
   stats.repos = targets.length
 

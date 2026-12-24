@@ -2,10 +2,11 @@
 
 - Status: Proposed
 - Proposed: 2026-12-23
+- Revised: 2026-12-24 — Plugins became Projects; Builds left the Community submenu ([ADR-046](0046-projects-collection.md)).
 
 ## Context
 
-The seeded header grew to nine top-level items after Contributors and Organizations landed (F1). The brief still lists a flat seven-item menu, and the Header global only stored a flat `navItems` array of links. A two-level menu keeps the bar usable: Home, News, Organizations, Plugins, Community (Contributors, Builds, Resources), About.
+The seeded header grew to nine top-level items after Contributors and Organizations landed (F1). The brief still lists a flat seven-item menu, and the Header global only stored a flat `navItems` array of links. A two-level menu keeps the bar usable: Home, News, Organizations, Projects, Community (Contributors, Resources), About.
 
 The Community page at `/community` must stay reachable. Header items remain CMS-editable. Seed never rewrites a populated header, so existing environments need a migration.
 

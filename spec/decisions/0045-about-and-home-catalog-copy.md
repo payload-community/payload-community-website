@@ -2,6 +2,7 @@
 
 - Status: Proposed
 - Proposed: 2026-12-24
+- Revised: 2026-12-25 — About and listing notes describe Projects instead of Plugins and Builds ([ADR-046](0046-projects-collection.md)).
 
 ## Context
 
@@ -13,8 +14,8 @@ This decision was first recorded as ADR-038 on `main`. On `develop`, ADR-038 is 
 
 ## Decision
 
-1. The seeded About article explains why the portal exists and how plugins, contributions and organizations are collected. The Home hero gets a short version of the same introduction and a link to `/about`.
-2. The Plugins, Contributors, core Contributors and Organizations listings add a brief note on how their stats are gathered, with a link to the matching About section.
+1. The seeded About article explains why the portal exists and how projects, contributions and organizations are collected. The Home hero gets a short version of the same introduction and a link to `/about`.
+2. The Projects, Contributors, core Contributors and Organizations listings add a brief note on how their stats are gathered, with a link to the matching About section.
 3. Migration `20261224_210000_about_and_home_copy` rewrites the Home intro and About article only when the published page still contains the previous seed phrases. Customized pages are left alone. Fresh installs receive the new copy from seed after migrate.
 4. Rich-text headings on CMS pages get slug `id`s so those listing links can open the matching About section.
 

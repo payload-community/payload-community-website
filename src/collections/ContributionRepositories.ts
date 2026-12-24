@@ -47,11 +47,11 @@ export const ContributionRepositories: CollectionConfig<'contribution-repositori
       required: true,
     },
     {
-      name: 'plugin',
+      name: 'project',
       type: 'relationship',
       access: systemOnly,
       admin: { readOnly: true },
-      relationTo: 'plugins',
+      relationTo: 'projects',
     },
     {
       name: 'organization',

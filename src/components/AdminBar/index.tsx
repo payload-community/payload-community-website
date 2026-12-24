@@ -17,27 +17,22 @@ const baseClass = 'admin-bar'
 
 /** First URL segment → collection; anything else is a page. */
 const SEGMENT_COLLECTIONS: Record<string, string> = {
-  builds: 'builds',
   news: 'posts',
-  plugins: 'plugins',
+  projects: 'projects',
   resources: 'resources',
 }
 
 const COLLECTION_LABELS: Record<string, { plural: MessageDescriptor; singular: MessageDescriptor }> =
   {
-    builds: {
-      plural: msg({ comment: 'Admin bar: collection name', message: 'Builds' }),
-      singular: msg({ comment: 'Admin bar: used in "New build" / "Edit build"', message: 'build' }),
-    },
     pages: {
       plural: msg({ comment: 'Admin bar: collection name', message: 'Pages' }),
       singular: msg({ comment: 'Admin bar: used in "New page" / "Edit page"', message: 'page' }),
     },
-    plugins: {
-      plural: msg({ comment: 'Admin bar: collection name', message: 'Plugins' }),
+    projects: {
+      plural: msg({ comment: 'Admin bar: collection name', message: 'Projects' }),
       singular: msg({
-        comment: 'Admin bar: used in "New plugin" / "Edit plugin"',
-        message: 'plugin',
+        comment: 'Admin bar: used in "New project" / "Edit project"',
+        message: 'project',
       }),
     },
     posts: {

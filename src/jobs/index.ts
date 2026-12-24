@@ -6,7 +6,7 @@ import { isCronRequest } from './access'
 import { sendEmailTask } from './sendEmail'
 import { sendInvitationTask } from './sendInvitation'
 import { syncContributorsTask } from './syncContributors'
-import { syncPluginsTask } from './syncPlugins'
+import { syncProjectsTask } from './syncProjects'
 import { syncPostsTask } from './syncPosts'
 
 /** Read at call time so a later env change is not frozen by the first config import. */
@@ -36,5 +36,5 @@ export const jobs: JobsConfig = {
     },
   }),
   shouldAutoRun: () => jobsAutorunEnabled(),
-  tasks: [sendEmailTask, sendInvitationTask, syncPostsTask, syncPluginsTask, syncContributorsTask],
+  tasks: [sendEmailTask, sendInvitationTask, syncPostsTask, syncProjectsTask, syncContributorsTask],
 }

@@ -14,14 +14,14 @@ test.describe('Sync triggers', () => {
       (await (await request.post('/api/users/login', { data: user })).json()).token as string
     const anonymous = await playwright.request.newContext({ baseURL })
 
-    expect((await anonymous.post('/api/sync/plugins')).status()).toBe(401)
+    expect((await anonymous.post('/api/sync/projects')).status()).toBe(401)
     for (const user of [testUsers.user, testUsers.moderator]) {
-      const refused = await anonymous.post('/api/sync/plugins', {
+      const refused = await anonymous.post('/api/sync/projects', {
         headers: { Authorization: `JWT ${await tokenOf(user)}` },
       })
       expect(refused.status(), user.email).toBe(403)
     }
-    const wrongSecret = await anonymous.post('/api/sync/plugins', {
+    const wrongSecret = await anonymous.post('/api/sync/projects', {
       headers: { Authorization: 'Bearer not-the-secret' },
     })
     expect(wrongSecret.status()).toBe(401)
@@ -29,13 +29,13 @@ test.describe('Sync triggers', () => {
     const admin = { Authorization: `JWT ${await tokenOf(testUsers.admin)}` }
     expect((await anonymous.post('/api/sync/unknown', { headers: admin })).status()).toBe(404)
 
-    const first = await anonymous.post('/api/sync/plugins', { headers: admin })
+    const first = await anonymous.post('/api/sync/projects', { headers: admin })
     expect(first.status()).toBe(202)
     const queued = await first.json()
     expect(queued).toMatchObject({ alreadyQueued: false, jobId: expect.anything() })
 
     test.skip(!process.env.CRON_SECRET, 'CRON_SECRET is not set')
-    const again = await anonymous.post('/api/sync/plugins', {
+    const again = await anonymous.post('/api/sync/projects', {
       headers: { Authorization: `Bearer ${process.env.CRON_SECRET}` },
     })
     expect(again.status()).toBe(202)
@@ -58,8 +58,8 @@ test.describe('Sync triggers', () => {
 
     await page.context().clearCookies()
     await login({ page, user: testUsers.user })
-    await page.goto('/admin/collections/plugins')
-    await expect(page.getByRole('heading', { name: 'Plugins' })).toBeVisible()
+    await page.goto('/admin/collections/projects')
+    await expect(page.getByRole('heading', { name: 'Projects' })).toBeVisible()
     await expect(page.locator('.plc-sync-now')).toHaveCount(0)
   })
 

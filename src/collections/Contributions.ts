@@ -58,12 +58,12 @@ export const Contributions: CollectionConfig<'contributions'> = {
       required: true,
     },
     {
-      name: 'plugin',
+      name: 'project',
       type: 'relationship',
       access: systemOnly,
       admin: { readOnly: true },
       index: true,
-      relationTo: 'plugins',
+      relationTo: 'projects',
     },
     {
       name: 'weeks',

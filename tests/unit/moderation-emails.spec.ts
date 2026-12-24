@@ -22,12 +22,12 @@ describe('moderation emails', () => {
 
   it('links approved entries to their portal page', async () => {
     const email = await renderEmail('entryApproved', {
-      title: 'My plugin',
-      type: 'Plugin',
-      url: 'https://plc.test/plugins/my-plugin',
+      title: 'My project',
+      type: 'Project',
+      url: 'https://plc.test/projects/my-project',
     })
-    expect(email.subject).toBe('Your entry is published: My plugin')
-    expect(email.html).toContain('https://plc.test/plugins/my-plugin')
+    expect(email.subject).toBe('Your entry is published: My project')
+    expect(email.html).toContain('https://plc.test/projects/my-project')
   })
 
   it('includes the rejection reason, or says none was given', async () => {

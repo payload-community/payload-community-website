@@ -59,7 +59,7 @@ describe('website auth helpers', () => {
     ['//evil.example', '/'],
     ['https://evil.example', '/'],
     ['/api/users/logout', '/'],
-    [['/plugins', '/x'], '/plugins'],
+    [['/projects', '/x'], '/projects'],
   ])('websiteReturnPath(%s) = %s', (next, expected) => {
     expect(websiteReturnPath(next as string | string[] | undefined)).toBe(expected)
   })

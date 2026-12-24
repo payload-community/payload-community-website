@@ -7,9 +7,8 @@ import { getServerSideURL } from '@/utilities/getURL'
 import { PORTAL_PATHS, type ModeratedCollection } from './config'
 
 export const COLLECTION_LABELS: Record<ModeratedCollection, string> = {
-  builds: 'Build',
-  plugins: 'Plugin',
   posts: 'Post',
+  projects: 'Project',
   resources: 'Resource',
 }
 

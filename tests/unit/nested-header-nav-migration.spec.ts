@@ -53,20 +53,19 @@ describe('isPreviousDefaultFlatNav', () => {
 })
 
 describe('nestedHeaderNavItems', () => {
-  it('nests Contributors, Builds and Resources under Community', () => {
+  it('nests Contributors and Resources under Community', () => {
     const items = nestedHeaderNavItems()
     expect(items.map((item) => item.link.url)).toEqual([
       '/',
       '/news',
       '/organizations',
-      '/plugins',
+      '/projects',
       '/community',
       '/about',
     ])
     const community = items.find((item) => item.link.url === '/community')
     expect(community?.children.map((child) => child.link.url)).toEqual([
       '/contributors',
-      '/builds',
       '/resources',
     ])
   })
