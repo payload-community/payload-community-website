@@ -1,5 +1,5 @@
-# pnpm test needs MongoDB, Garage and Mailpit, which this workflow does not
-# provide. Run the release checklist locally before dispatching. See docs/releases.md.
+# Pull request CI already ran tests and the image build (docs/ci.md).
+# This workflow repeats lint, catalog extract and typecheck before release-it.
 
 name: Release
 

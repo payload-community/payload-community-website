@@ -10,6 +10,7 @@ Open items first, then resolved ones (kept for traceability). Product questions 
 | – | Repositories that leave the scan set keep their contributions (marked excluded) for long-term charts. | Keep as proposed. |
 | – | Existing privacy pages are not rewritten by a migration; only the seed and a hand edit cover them. | Accept for v1 ([ADR-037](decisions/0037-contributor-privacy.md)). |
 | T9 | Tags for images built from `develop` | Each commit is pushed as `sha-<full hash>` and `sha-<short hash>`. `dev` moves to the latest successful build that is still the branch tip. `APP_VERSION` is the full hash ([ADR-039](decisions/0039-develop-branch-container-images.md)). |
+| T12 | Pull requests had no CI, and merge did not wait for checks | Every pull request runs lint, typecheck, tests and an image build. Require the `ci` check on `develop` and `main` ([ADR-042](decisions/0042-pull-request-ci.md)). |
 | T10 | Sync now vs the next scheduled job | Pull a future, queued, or retrying job forward (`waitUntil` cleared) and start it. `alreadyQueued` only when a job is already processing ([ADR-040](decisions/0040-immediate-sync-and-status.md)). |
 | – | `/test/login` UI language | English-only HTML, no Lingui: it is a developer/agent testing tool, not a public website page ([ADR-041](decisions/0041-test-login.md)). | Keep as proposed. |
 
