@@ -160,8 +160,30 @@ describe('plugin mapping', () => {
     expect(githubFields(repo({ license: { spdx_id: 'NOASSERTION' } }))).toMatchObject({
       fullName: 'owner/plugin',
       license: null,
+      ownerLogin: 'owner',
+      ownerType: null,
       stars: 5,
       topics: ['payload-plugin'],
+    })
+  })
+
+  it('stores GitHub owner login and type', () => {
+    expect(
+      githubFields(
+        repo({
+          full_name: 'ExtantApe/payload-plugin-playlists',
+          owner: { avatar_url: null, login: 'ExtantApe', type: 'Organization' },
+        }),
+      ),
+    ).toMatchObject({
+      ownerLogin: 'extantape',
+      ownerType: 'Organization',
+    })
+    expect(
+      githubFields(repo({ owner: { avatar_url: null, login: 'klnap', type: 'User' } })),
+    ).toMatchObject({
+      ownerLogin: 'klnap',
+      ownerType: 'User',
     })
   })
 

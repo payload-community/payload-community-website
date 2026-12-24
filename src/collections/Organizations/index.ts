@@ -19,6 +19,13 @@ import { validateURL } from '@/fields/validateURL'
 import { SYNC_CONTEXT } from '@/sync/write'
 import { revalidateOrganization } from '@/website/revalidate'
 
+const systemOnly = { create: noOne, update: noOne }
+
+const readPublicOrModerator: Access = ({ req: { user } }) => {
+  if (isModerator(user)) return true
+  return { hidden: { not_equals: true } }
+}
+
 const canUpdateOrg: Access = ({ req: { user } }) => {
   if (!user) return false
   if (isModerator(user)) return true
@@ -43,6 +50,16 @@ const setOwnerOnCreate: CollectionBeforeChangeHook = async ({ data, operation, o
   // Non-admins cannot change the owner.
   if (operation === 'update' && !isAdmin(req.user) && data.owner !== undefined) {
     data.owner = originalDoc?.owner
+  }
+  if (operation === 'create' && !data.origin) data.origin = 'manual'
+  // Imported GitHub login stays system-set; moderators may still edit name and description.
+  if (
+    operation === 'update' &&
+    originalDoc?.origin === 'imported' &&
+    !isSystem(req) &&
+    data.githubLogin !== undefined
+  ) {
+    data.githubLogin = originalDoc.githubLogin
   }
   return data
 }
@@ -118,11 +135,11 @@ export const Organizations: CollectionConfig<'organizations'> = {
   access: {
     create: ({ req: { user } }) => Boolean(user && (isAdmin(user) || (isSignedIn(user) && user._verified))),
     delete: canUpdateOrg,
-    read: () => true,
+    read: readPublicOrModerator,
     update: canUpdateOrg,
   },
   admin: {
-    defaultColumns: ['name', 'slug', 'memberCount', 'updatedAt'],
+    defaultColumns: ['name', 'slug', 'origin', 'memberCount', 'contributorCount', 'updatedAt'],
     group: 'Community',
     useAsTitle: 'name',
   },
@@ -141,6 +158,40 @@ export const Organizations: CollectionConfig<'organizations'> = {
       type: 'text',
       admin: { description: 'Optional GitHub org/user login used for the avatar.' },
       hooks: { beforeValidate: [emptyToNull] },
+      index: true,
+    },
+    {
+      name: 'githubOwnerType',
+      type: 'select',
+      access: systemOnly,
+      admin: { position: 'sidebar', readOnly: true },
+      options: [
+        { label: 'Organization', value: 'Organization' },
+        { label: 'User', value: 'User' },
+      ],
+    },
+    {
+      name: 'origin',
+      type: 'select',
+      access: { create: noOne, update: noOne },
+      admin: { position: 'sidebar', readOnly: true },
+      defaultValue: 'manual',
+      options: [
+        { label: 'Imported', value: 'imported' },
+        { label: 'Manual', value: 'manual' },
+      ],
+    },
+    {
+      name: 'hidden',
+      type: 'checkbox',
+      access: systemOnly,
+      admin: {
+        description: 'Imported organization whose GitHub owner no longer has a published plugin.',
+        position: 'sidebar',
+        readOnly: true,
+      },
+      defaultValue: false,
+      index: true,
     },
     {
       name: 'owner',
@@ -162,6 +213,13 @@ export const Organizations: CollectionConfig<'organizations'> = {
     },
     {
       name: 'memberCount',
+      type: 'number',
+      access: { create: noOne, update: noOne },
+      admin: { position: 'sidebar', readOnly: true },
+      defaultValue: 0,
+    },
+    {
+      name: 'contributorCount',
       type: 'number',
       access: { create: noOne, update: noOne },
       admin: { position: 'sidebar', readOnly: true },

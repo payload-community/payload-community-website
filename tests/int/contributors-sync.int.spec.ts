@@ -5,6 +5,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { CORE_REPOSITORY } from '@/contributors/score'
 import type { ContributorGitHubClient, RepoFingerprint } from '@/sync/contributors/github'
 import { syncContributors } from '@/sync/contributors'
+import type { GitHubClient } from '@/sync/plugins/github'
 import { SYNC_CONTEXT } from '@/sync/write'
 
 import statsFixture from '../fixtures/github-contributor-stats.json'
@@ -14,6 +15,12 @@ import { resetTestDatabase } from '../helpers/testDatabase'
 let payload: Payload
 
 const NOW = new Date('2026-11-25T12:00:00Z')
+
+const pluginGithub: GitHubClient = {
+  getPackageJson: async () => null,
+  getRepo: async () => null,
+  searchPluginRepos: async () => ({ incomplete: false, invalid: 0, repos: [], totalCount: 0 }),
+}
 
 const fakeGithub = (overrides: Partial<ContributorGitHubClient> = {}): ContributorGitHubClient => {
   let requests = 0
@@ -61,6 +68,8 @@ beforeAll(async () => {
       moderation: { status: 'published' },
       name: 'Demo plugin',
       origin: 'imported',
+      ownerLogin: 'acme',
+      ownerType: 'User',
       repositoryUrl: 'https://github.com/acme/payload-plugin-demo',
       slug: 'acme-payload-plugin-demo',
     },
@@ -79,6 +88,7 @@ describe('contributor sync', () => {
       github,
       now: NOW,
       pendingWaitMs: 0,
+      pluginGithub,
     })
     expect(first.status).toBe('success')
     expect(first.contributorsCreated).toBeGreaterThanOrEqual(2)
@@ -108,6 +118,7 @@ describe('contributor sync', () => {
       github,
       now: NOW,
       pendingWaitMs: 0,
+      pluginGithub,
     })
     expect(second.unchanged).toBeGreaterThanOrEqual(1)
     expect(second.changed).toBe(0)
@@ -141,7 +152,12 @@ describe('contributor sync', () => {
         overrideAccess: true,
       })
     }
-    const result = await syncContributors(payload, { github, now: NOW, pendingWaitMs: 0 })
+    const result = await syncContributors(payload, {
+      github,
+      now: NOW,
+      pendingWaitMs: 0,
+      pluginGithub,
+    })
     expect(result.reposMissing).toBeGreaterThanOrEqual(1)
     expect(result.status).toBe('partial')
   })
@@ -158,7 +174,12 @@ describe('contributor sync', () => {
         })),
       ),
     })
-    const result = await syncContributors(payload, { github, now: NOW, pendingWaitMs: 0 })
+    const result = await syncContributors(payload, {
+      github,
+      now: NOW,
+      pendingWaitMs: 0,
+      pluginGithub,
+    })
     expect(result.statsPending).toBeGreaterThanOrEqual(1)
     expect(result.status).toBe('partial')
     const { docs } = await payload.find({

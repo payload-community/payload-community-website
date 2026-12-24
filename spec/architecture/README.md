@@ -109,7 +109,7 @@ src/
   sync/              github.ts (shared Octokit), write.ts, queue.ts, runs.ts, endpoint.ts (POST /api/sync/:task), components/ (Sync now buttons, /admin/sync)
   sync/posts/        types.ts, adapters/ (index.ts registry, payloadRest.ts), images.ts, index.ts (syncPosts)
   sync/plugins/      github.ts, npm.ts, mapper.ts, index.ts (syncPlugins)
-  sync/contributors/ github.ts, aggregate.ts, index.ts (syncContributors)
+  sync/contributors/ github.ts, aggregate.ts, organizations.ts, index.ts (syncContributors)
   email/             templates/*.tsx, messages.ts, render.ts
   otel/              sdk.ts, metrics.ts, withSpan.ts (M6)
   seed/              index.ts (prod), dev.ts, data/

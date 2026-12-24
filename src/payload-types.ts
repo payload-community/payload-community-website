@@ -413,6 +413,11 @@ export interface Plugin {
    */
   fullName?: string | null;
   ownerAvatarUrl?: string | null;
+  /**
+   * GitHub owner login
+   */
+  ownerLogin?: string | null;
+  ownerType?: ('Organization' | 'User') | null;
   topics?: string[] | null;
   stars?: number | null;
   forks?: number | null;
@@ -977,6 +982,12 @@ export interface Organization {
    * Optional GitHub org/user login used for the avatar.
    */
   githubLogin?: string | null;
+  githubOwnerType?: ('Organization' | 'User') | null;
+  origin?: ('imported' | 'manual') | null;
+  /**
+   * Imported organization whose GitHub owner no longer has a published plugin.
+   */
+  hidden?: boolean | null;
   /**
    * Empty when the owner deleted their account.
    */
@@ -987,6 +998,7 @@ export interface Organization {
     totalDocs?: number;
   };
   memberCount?: number | null;
+  contributorCount?: number | null;
   rating?: {
     w1?: number | null;
     m1?: number | null;
@@ -1030,6 +1042,10 @@ export interface ContributionRepository {
   fullName: string;
   scope: 'ecosystem' | 'core';
   plugin?: (string | null) | Plugin;
+  /**
+   * Portal organization for a GitHub Organization owner.
+   */
+  organization?: (string | null) | Organization;
   /**
    * Left the scan set (hidden, unpublished or fork). Contributions are kept.
    */
@@ -1463,6 +1479,8 @@ export interface PluginsSelect<T extends boolean = true> {
   npmPackage?: T;
   fullName?: T;
   ownerAvatarUrl?: T;
+  ownerLogin?: T;
+  ownerType?: T;
   topics?: T;
   stars?: T;
   forks?: T;
@@ -1995,6 +2013,7 @@ export interface ContributionRepositoriesSelect<T extends boolean = true> {
   fullName?: T;
   scope?: T;
   plugin?: T;
+  organization?: T;
   excluded?: T;
   headOid?: T;
   mergedPrCount?: T;
@@ -2073,9 +2092,13 @@ export interface OrganizationsSelect<T extends boolean = true> {
   description?: T;
   website?: T;
   githubLogin?: T;
+  githubOwnerType?: T;
+  origin?: T;
+  hidden?: T;
   owner?: T;
   members?: T;
   memberCount?: T;
+  contributorCount?: T;
   rating?:
     | T
     | {

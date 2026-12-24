@@ -6,6 +6,18 @@ import type { GitHubRepo } from './github'
 export const keepRepo = (repo: Pick<GitHubRepo, 'fork' | 'stargazers_count'>): boolean =>
   !repo.fork || repo.stargazers_count > 2
 
+const ownerLoginFromRepo = (repo: GitHubRepo): string | null => {
+  const fromOwner = repo.owner?.login?.trim().toLowerCase()
+  if (fromOwner) return fromOwner
+  const [owner] = repo.full_name.split('/')
+  return owner ? owner.toLowerCase() : null
+}
+
+const ownerTypeFromRepo = (repo: GitHubRepo): 'Organization' | 'User' | null => {
+  if (repo.owner?.type === 'Organization' || repo.owner?.type === 'User') return repo.owner.type
+  return null
+}
+
 /** GitHub fields every plugin gets from the sync, manual ones included (spec §11.2 mapping table). */
 export const githubFields = (repo: GitHubRepo) => ({
   archived: repo.archived,
@@ -17,6 +29,8 @@ export const githubFields = (repo: GitHubRepo) => ({
   license:
     repo.license?.spdx_id && repo.license.spdx_id !== 'NOASSERTION' ? repo.license.spdx_id : null,
   ownerAvatarUrl: repo.owner?.avatar_url ?? null,
+  ownerLogin: ownerLoginFromRepo(repo),
+  ownerType: ownerTypeFromRepo(repo),
   stars: repo.stargazers_count,
   topics: repo.topics ?? [],
 })

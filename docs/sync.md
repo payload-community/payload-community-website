@@ -4,7 +4,7 @@ The portal imports community content from three places:
 
 - **Posts** from the sources listed under *Synchronization → Post Sources* (today the Payload blog), every 6 hours.
 - **Plugins** from GitHub repositories with the `payload-plugin` topic, enriched with npm data, daily at 03:00 UTC.
-- **Contributors** from those plugin repositories plus `payloadcms/payload`, daily at 04:00 UTC ([ADR-035](../spec/decisions/0035-contribution-rating.md)).
+- **Contributors** from those plugin repositories plus `payloadcms/payload`, daily at 04:00 UTC ([ADR-035](../spec/decisions/0035-contribution-rating.md)). The same run creates portal organizations for GitHub Organization owners of published plugins and ranks those organizations by contributions to their plugin repositories ([ADR-044](../spec/decisions/0044-github-organization-sync.md)).
 
 All three run as background jobs on the `sync` queue. The design is in [spec §11](../spec/architecture/sync.md).
 
@@ -40,6 +40,7 @@ All three run as background jobs on the `sync` queue. The design is in [spec §1
 - Imported posts and plugins are published directly and marked *Imported*; only admins can edit them. Entries a moderator unpublished stay unpublished.
 - Plugins that disappear from the GitHub search are hidden, never deleted. They reappear when the repository comes back. Hiding is skipped when GitHub reports an incomplete search (more than 1,000 results).
 - Plugins added by users keep their name, description and links; the sync only refreshes stars, license, npm version and downloads. A pending edit stays pending.
+- Contributor sync creates an organization for each GitHub Organization that owns a published plugin. Personal GitHub accounts are not turned into organizations. An existing organization with the same GitHub login is kept; its name and description are not overwritten.
 - Post images are downloaded once into *Post media*; a failed download does not block the post.
 
 ## Troubleshooting

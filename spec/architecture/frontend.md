@@ -19,8 +19,8 @@ Part of the [architecture](README.md). Section numbers are global across the arc
 | `/builds/[slug]` | Build detail | Name, description, base Payload version, tags, npm install box, list of included changes (title → link, notes), homepage/docs; **prominent "View repository" button**. |
 | `/contributors` | Contributors (ecosystem) | `period` (`1w`\|`1m`\|`3m`\|`1y` default\|`all`), `project`, `org`, `q`, `page`. Ranked by score. |
 | `/contributors/core` | Contributions to Payload core | Same filters without `project`. |
-| `/organizations` | Organizations | `period`, `q`, `page`; sorted by rating. |
-| `/organizations/[slug]` | Organization detail | Ratings, members, join/leave. |
+| `/organizations` | Organizations | `period`, `q`, `page`; sorted by rating. Hidden imported organizations are omitted. |
+| `/organizations/[slug]` | Organization detail | Ratings, GitHub contributors (for GitHub Organization owners), members, join/leave. |
 | `/community`, `/about`, `/privacy` | pages | `[slug]` route from template. |
 | `/sign-in` | auth | GitHub/Google buttons (enabled only), email/password form, "Forgot password?" → `/admin/forgot`, link to `/sign-up`, resend activation. `?next=` (relative path, default `/`; the header's "Sign in" passes the current page); signed-in visitors are redirected. `noindex`. |
 | `/sign-up` | auth | GitHub/Google buttons, registration form (name, email, password, confirmation), "check your inbox" state ([§12.2](auth.md#122-email-registration-and-password-sign-in)). |

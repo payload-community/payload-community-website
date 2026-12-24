@@ -14,6 +14,11 @@ export const fixtures = {
   },
   importedPost: { title: 'E2E imported post', url: 'https://example.com/posts/e2e-imported' },
   organization: { name: 'E2E Org', slug: 'e2e-org' },
+  organizationGithub: {
+    githubLogin: 'e2e-github-org',
+    name: 'e2e-github-org',
+    slug: 'e2e-github-org',
+  },
   organizationLow: { name: 'E2E Low Org', slug: 'e2e-low-org' },
   pendingResource: { slug: 'e2e-pending-resource', title: 'E2E pending resource' },
   plugin: {
@@ -215,6 +220,73 @@ export async function createWebsiteFixtures(
     collection: 'contributors',
     context,
     data: { organizations: [org.id] },
+    id: contributor.id,
+    overrideAccess: true,
+  })
+
+  const githubOrg = await payload.create({
+    collection: 'organizations',
+    context,
+    data: {
+      contributorCount: 1,
+      description: 'An imported GitHub organization for the E2E tests.',
+      githubLogin: fixtures.organizationGithub.githubLogin,
+      githubOwnerType: 'Organization',
+      name: fixtures.organizationGithub.name,
+      origin: 'imported',
+      rating: { all: 7, m1: 7, m3: 7, w1: 0, y1: 7 },
+      slug: fixtures.organizationGithub.slug,
+    } as never,
+    overrideAccess: true,
+  })
+  const githubPlugin = await payload.create({
+    collection: 'plugins',
+    context,
+    data: {
+      ...state('published'),
+      description: 'Plugin owned by the E2E GitHub organization.',
+      fullName: `${fixtures.organizationGithub.githubLogin}/payload-plugin-e2e-org`,
+      name: 'payload-plugin-e2e-org',
+      origin: 'imported',
+      ownerLogin: fixtures.organizationGithub.githubLogin,
+      ownerType: 'Organization',
+      repositoryUrl: `https://github.com/${fixtures.organizationGithub.githubLogin}/payload-plugin-e2e-org`,
+      slug: 'e2e-github-org-plugin',
+    },
+  })
+  const githubRepo = await payload.create({
+    collection: 'contribution-repositories',
+    context,
+    data: {
+      fullName: `${fixtures.organizationGithub.githubLogin}/payload-plugin-e2e-org`,
+      organization: githubOrg.id,
+      plugin: githubPlugin.id,
+      scope: 'ecosystem',
+    },
+    overrideAccess: true,
+  })
+  await payload.create({
+    collection: 'contributions',
+    context,
+    data: {
+      contributor: contributor.id,
+      plugin: githubPlugin.id,
+      repository: githubRepo.id,
+      scope: 'ecosystem',
+      totals: {
+        all: { commits: 2, pullRequests: 1, reviews: 0, score: 7 },
+        m1: { commits: 2, pullRequests: 1, reviews: 0, score: 7 },
+        m3: { commits: 2, pullRequests: 1, reviews: 0, score: 7 },
+        w1: { commits: 0, pullRequests: 0, reviews: 0, score: 0 },
+        y1: { commits: 2, pullRequests: 1, reviews: 0, score: 7 },
+      },
+    },
+    overrideAccess: true,
+  })
+  await payload.update({
+    collection: 'contributors',
+    context,
+    data: { organizations: [org.id, githubOrg.id] },
     id: contributor.id,
     overrideAccess: true,
   })

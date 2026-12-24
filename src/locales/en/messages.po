@@ -214,8 +214,8 @@ msgid "Community"
 msgstr "Community"
 
 #: src/website/contributors/labels.ts
-msgid "Companies and groups in the Payload community, ranked by the combined ecosystem contributions of their members."
-msgstr "Companies and groups in the Payload community, ranked by the combined ecosystem contributions of their members."
+msgid "Companies and groups in the Payload community. GitHub organizations are ranked by contributions to their plugin repositories; community groups are ranked by their members."
+msgstr "Companies and groups in the Payload community. GitHub organizations are ranked by contributions to their plugin repositories; community groups are ranked by their members."
 
 #. Button: link a GitHub/Google account, e.g. 'Connect GitHub'
 #: src/app/(frontend)/account/page.tsx
@@ -255,6 +255,7 @@ msgstr "Contributions to Payload core"
 msgid "Contributions to the official Payload repository. These do not count toward the ecosystem ranking."
 msgstr "Contributions to the official Payload repository. These do not count toward the ecosystem ranking."
 
+#. Heading for GitHub contributors on an organization page
 #. Page title: contributor ranking
 #: src/website/contributors/labels.ts
 msgid "Contributors"
@@ -598,6 +599,10 @@ msgstr "News, plugins, resources and builds for Payload CMS, collected by the co
 #: src/website/listing/components.tsx
 msgid "Next"
 msgstr "Next"
+
+#: src/website/contributors/labels.ts
+msgid "No contributions to this organization's plugin repositories yet."
+msgstr "No contributions to this organization's plugin repositories yet."
 
 #. Status of a GitHub/Google account that is not linked
 #: src/app/(frontend)/account/page.tsx

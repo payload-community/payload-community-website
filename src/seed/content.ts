@@ -74,7 +74,8 @@ export const SECTIONS = [
   },
   {
     title: 'Organizations',
-    description: 'Companies and groups ranked by their members\' ecosystem contributions.',
+    description:
+      'GitHub organizations ranked by plugin contributions, plus community groups ranked by members.',
     href: '/organizations',
   },
 ] as const

@@ -37,6 +37,12 @@ test.describe('Contributors and organizations', () => {
     await page.getByRole('button', { name: 'Apply' }).click()
     await page.waitForURL(new RegExp(`org=${fixtures.organization.slug}`))
     await expect(page.getByTestId('contributors-list').getByText(fixtures.contributor.login)).toBeVisible()
+
+    await page.goto('/contributors')
+    await page.getByLabel('Organization').selectOption(fixtures.organizationGithub.slug)
+    await page.getByRole('button', { name: 'Apply' }).click()
+    await page.waitForURL(new RegExp(`org=${fixtures.organizationGithub.slug}`))
+    await expect(page.getByTestId('contributors-list').getByText(fixtures.contributor.login)).toBeVisible()
   })
 
   test('core contributors page and tabs', async ({ page }) => {
@@ -51,7 +57,16 @@ test.describe('Contributors and organizations', () => {
     const list = page.getByTestId('organizations-list')
     const names = list.locator('h2')
     await expect(names.nth(0)).toHaveText(fixtures.organization.name)
-    await expect(names.nth(1)).toHaveText(fixtures.organizationLow.name)
+    await expect(names.nth(1)).toHaveText(fixtures.organizationGithub.name)
+    await expect(names.nth(2)).toHaveText(fixtures.organizationLow.name)
+  })
+
+  test('github organization detail lists contributors from plugin repositories', async ({
+    page,
+  }) => {
+    await page.goto(`/organizations/${fixtures.organizationGithub.slug}`)
+    await expect(page.getByRole('heading', { name: fixtures.organizationGithub.name })).toBeVisible()
+    await expect(page.getByTestId('org-contributors').getByText(fixtures.contributor.login)).toBeVisible()
   })
 
   test('organizations detail and join/leave', async ({ page }) => {

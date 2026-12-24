@@ -8,7 +8,7 @@ Part of the [architecture](README.md). Section numbers are global across the arc
 
 All collections have `createdAt` / `updatedAt`. Admin groups: **Content** (Posts, Resources, Plugins, Builds), **Media** (Media, Post Media), **Website** (Pages, Header, Footer, Redirects), **Synchronization** (Post Sources, Sync runs, Contributors, Contribution repositories, Contributions, Organizations), **Administration** (Users, Jobs).
 
-**Unique-when-set fields** (`users.githubId`, `users.googleId`, `posts.url`, `post-media.originalUrl`, `plugins.fullName`) — [ADR-024](../decisions/0024-unique-optional-fields-partial-indexes.md):
+**Unique-when-set fields** (`users.githubId`, `users.googleId`, `posts.url`, `post-media.originalUrl`, `plugins.fullName`, `organizations.githubLogin`) — [ADR-024](../decisions/0024-unique-optional-fields-partial-indexes.md):
 - The field config has `index: true` but **not** `unique: true`. Payload's `unique` on an optional field creates a *sparse* unique index (checked in `@payloadcms/db-mongodb` 3.90.2 `buildSchema`), and MongoDB sparse indexes still index explicit `null`, so two documents with a cleared value would collide.
 - A Payload migration (`src/migrations/*_unique_optional_fields.ts`) creates partial unique indexes: `createIndex({ <field>: 1 }, { name: 'uniq_<field>', unique: true, partialFilterExpression: { <field>: { $type: 'string' } } })`. Missing and `null` values are excluded.
 - A shared field hook `emptyToNull` (in `beforeValidate`) turns `''` and whitespace into `null`, so an empty string never reaches the index.
@@ -151,6 +151,8 @@ Template collection kept for pages (alt, caption). S3 prefix `media/`. Read anyo
 | `repositoryUrl` | text (URL) | user (manual) / sync (imported) | |
 | `homepage` | text (URL) | user (manual) / sync (imported) | |
 | `ownerAvatarUrl` | text | sync | |
+| `ownerLogin` | text, index | sync | GitHub owner login, lower-case. |
+| `ownerType` | select `Organization` \| `User` | sync | From GitHub `owner.type`. |
 | `topics` | text `hasMany`, index | sync | Filter values. |
 | `stars` | number, index | sync | Sort. |
 | `forks` | number | sync | |
@@ -205,15 +207,15 @@ Admin group Synchronization. Public read when `hidden != true`. Profile: `github
 
 ### 4.13 `contribution-repositories`
 
-Per-repository sync state (fingerprint `headOid` + `mergedPrCount`, `lastSyncedAt`, `lastFullSyncAt`, `excluded`). Scope `ecosystem` | `core`.
+Per-repository sync state (fingerprint `headOid` + `mergedPrCount`, `lastSyncedAt`, `lastFullSyncAt`, `excluded`). Scope `ecosystem` | `core`. Optional `organization` when the plugin owner is a GitHub Organization ([ADR-044](../decisions/0044-github-organization-sync.md)).
 
 ### 4.14 `contributions`
 
 Contributor × repository weekly buckets (`weeks` json) and period totals. Compound unique on `contributor` + `repository`.
 
-### 4.15 `organizations` / `organization-members` ([ADR-036](../decisions/0036-organizations.md))
+### 4.15 `organizations` / `organization-members` ([ADR-036](../decisions/0036-organizations.md), [ADR-044](../decisions/0044-github-organization-sync.md))
 
-Self-service; no moderation. Max 3 memberships per user. Rating = sum of members' ecosystem scores. Owner cannot leave.
+Self-service; no moderation. Max 3 memberships per user. Owner cannot leave. `origin` `imported` \| `manual`. Imported rows are GitHub Organizations that own published plugin repos; they have no portal owner and `hidden` when that owner has no remaining published plugin. `githubLogin` unique when set; `githubOwnerType` `Organization` \| `User`. GitHub-backed rating = sum of ecosystem contribution scores on that org's plugin repos; community orgs without a GitHub Organization login keep the member-score rating. `contributorCount` counts GitHub contributors with an all-time score on those repos. `coreRating` sums members' core scores. Public read hides `hidden` organizations.
 
 ---
 

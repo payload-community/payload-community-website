@@ -1,7 +1,7 @@
 import pLimit from 'p-limit'
 import type { Payload } from 'payload'
 
-import { relinkUser } from '@/contributors/links'
+import { refreshAllContributorOrganizations, relinkUser } from '@/contributors/links'
 import { recomputeOrganizationRatings } from '@/contributors/ratings'
 import {
   allPeriodTotals,
@@ -26,6 +26,8 @@ import {
   type ContributorGitHubClient,
   type RepoFingerprint,
 } from './github'
+import { organizationIdForPlugin, syncGitHubOrganizations } from './organizations'
+import type { GitHubClient } from '../plugins/github'
 
 const CONCURRENCY = 4
 const STATS_PENDING_PASSES = 3
@@ -58,6 +60,7 @@ export type SyncContributorsOptions = {
   now?: Date
   /** Injected wait between stats 202 passes (tests set to 0). */
   pendingWaitMs?: number
+  pluginGithub?: GitHubClient
 }
 
 const errorMessage = (err: unknown): string => (err instanceof Error ? err.message : String(err))
@@ -66,11 +69,15 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 type RepoTarget = {
   fullName: string
+  organizationId: string | null
   pluginId: string | null
   scope: 'core' | 'ecosystem'
 }
 
-async function buildRepoSet(payload: Payload): Promise<RepoTarget[]> {
+async function buildRepoSet(
+  payload: Payload,
+  orgIds: Map<string, string>,
+): Promise<RepoTarget[]> {
   const { docs } = await payload.find({
     collection: 'plugins',
     depth: 0,
@@ -91,9 +98,19 @@ async function buildRepoSet(payload: Payload): Promise<RepoTarget[]> {
     if (!plugin.fullName) continue
     const fullName = plugin.fullName.toLowerCase()
     if (fullName === CORE_REPOSITORY) continue
-    byName.set(fullName, { fullName, pluginId: String(plugin.id), scope: 'ecosystem' })
+    byName.set(fullName, {
+      fullName,
+      organizationId: organizationIdForPlugin(plugin, orgIds),
+      pluginId: String(plugin.id),
+      scope: 'ecosystem',
+    })
   }
-  byName.set(CORE_REPOSITORY, { fullName: CORE_REPOSITORY, pluginId: null, scope: 'core' })
+  byName.set(CORE_REPOSITORY, {
+    fullName: CORE_REPOSITORY,
+    organizationId: null,
+    pluginId: null,
+    scope: 'core',
+  })
   return [...byName.values()].sort((a, b) => a.fullName.localeCompare(b.fullName))
 }
 
@@ -105,6 +122,7 @@ async function upsertRepoDoc(
   const data = {
     excluded: false,
     fullName: target.fullName,
+    organization: target.organizationId,
     plugin: target.pluginId,
     scope: target.scope,
   }
@@ -463,7 +481,8 @@ export async function syncContributors(
   }
 
   let error: string | undefined
-  const targets = await buildRepoSet(payload)
+  const orgIds = await syncGitHubOrganizations(payload, options.pluginGithub)
+  const targets = await buildRepoSet(payload, orgIds)
   stats.repos = targets.length
 
   const { docs: existingRepos } = await payload.find({
@@ -656,7 +675,7 @@ export async function syncContributors(
 
   await recomputeAllWindows(payload, now)
 
-  // Refresh member badges and organization totals from the latest scores.
+  // Refresh member badges, contribution-based organization links, and ratings.
   const { docs: linkedUsers } = await payload.find({
     collection: 'users',
     depth: 0,
@@ -665,6 +684,7 @@ export async function syncContributors(
     where: { githubId: { exists: true } },
   })
   for (const user of linkedUsers) await relinkUser(payload, user.id)
+  await refreshAllContributorOrganizations(payload)
   await recomputeOrganizationRatings(payload)
 
   stats.githubRequests = github.requestCount()

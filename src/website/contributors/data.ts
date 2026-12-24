@@ -1,6 +1,10 @@
 import type { PaginatedDocs, Where } from 'payload'
 
-import { periodFromParam, type PeriodParam } from '@/contributors/score'
+import {
+  DEFAULT_PERIOD_PARAM,
+  periodFromParam,
+  type PeriodParam,
+} from '@/contributors/score'
 import type { Contribution, Contributor, Organization } from '@/payload-types'
 
 import { getPayloadClient, PUBLIC_READ } from '../queries'
@@ -126,6 +130,75 @@ export async function findOrganizationMembers(orgId: string | number) {
     pagination: false,
     where: { organization: { equals: orgId } },
   })
+}
+
+export async function findOrganizationContributors(
+  orgId: string | number,
+  period: PeriodParam = DEFAULT_PERIOD_PARAM,
+): Promise<Contribution[]> {
+  const payload = await getPayloadClient()
+  const periodKey = periodFromParam(period)
+  const { docs: repos } = await payload.find({
+    ...PUBLIC_READ,
+    collection: 'contribution-repositories',
+    depth: 0,
+    pagination: false,
+    where: {
+      and: [
+        { organization: { equals: orgId } },
+        { excluded: { not_equals: true } },
+        { scope: { equals: 'ecosystem' } },
+      ],
+    },
+  })
+  const repoIds = repos.map((repo) => repo.id)
+  if (!repoIds.length) return []
+
+  const byContributor = new Map<string, Contribution>()
+  const { docs } = await payload.find({
+    ...PUBLIC_READ,
+    collection: 'contributions',
+    depth: 1,
+    pagination: false,
+    where: {
+      and: [
+        { repository: { in: repoIds } },
+        { [`totals.${periodKey}.score`]: { greater_than: 0 } },
+      ],
+    },
+  })
+
+  for (const row of docs as Contribution[]) {
+    const contributor = typeof row.contributor === 'object' ? row.contributor : null
+    if (!contributor || contributor.hidden) continue
+    const key = String(contributor.id)
+    const existing = byContributor.get(key)
+    if (!existing) {
+      byContributor.set(key, {
+        ...row,
+        totals: {
+          ...row.totals,
+          [periodKey]: { ...(row.totals?.[periodKey] ?? { commits: 0, pullRequests: 0, reviews: 0, score: 0 }) },
+        },
+      })
+      continue
+    }
+    const current = existing.totals?.[periodKey]
+    const next = row.totals?.[periodKey]
+    existing.totals = {
+      ...existing.totals,
+      [periodKey]: {
+        commits: (current?.commits ?? 0) + (next?.commits ?? 0),
+        pullRequests: (current?.pullRequests ?? 0) + (next?.pullRequests ?? 0),
+        reviews: (current?.reviews ?? 0) + (next?.reviews ?? 0),
+        score: (current?.score ?? 0) + (next?.score ?? 0),
+      },
+    }
+  }
+
+  return [...byContributor.values()].sort(
+    (a, b) => (b.totals?.[periodKey]?.score ?? 0) - (a.totals?.[periodKey]?.score ?? 0),
+  )
 }
 
 export async function findContributorProjects(): Promise<{ label: string; value: string }[]> {

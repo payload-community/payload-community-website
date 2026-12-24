@@ -77,3 +77,4 @@ ADR-001 to ADR-022 were written as a single log during M0 and keep their origina
 | [041](0041-test-login.md) | Test login helper for manual and agent testing | Proposed | 2026-12-24 |
 | [042](0042-pull-request-ci.md) | Pull request CI, required before merge | Proposed | 2026-12-24 |
 | [043](0043-ci-garage-instead-of-minio.md) | CI runs Garage instead of MinIO | Proposed | 2026-12-24 |
+| [044](0044-github-organization-sync.md) | Auto-create GitHub organizations from plugin owners | Proposed | 2026-12-24 |
