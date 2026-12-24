@@ -91,7 +91,7 @@ export const plcTranslations = {
       syncDurationSeconds: '{{count}} s',
       syncDurationMinutes: '{{minutes}} min {{seconds}} s',
       syncDurationHours: '{{hours}} h {{minutes}} min',
-      syncSources: 'Sources',
+      syncSources: 'Post Sources',
 
       organizationLimitReached:
         'You already belong to {{count}} organizations. Leave one before joining or creating another.',

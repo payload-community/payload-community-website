@@ -5,7 +5,7 @@ import { isAdmin } from '@/access'
 
 import { SyncNowButton } from './SyncNowButton'
 
-/** Sources list: "Sync now" for all enabled post sources (admins only). */
+/** Post Sources list: "Sync now" for all enabled post sources (admins only). */
 export function SyncPostsNow({ user }: ServerProps) {
   return isAdmin(user) ? <SyncNowButton task="posts" /> : null
 }

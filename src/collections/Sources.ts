@@ -6,6 +6,7 @@ const readOnlyForEveryone = { create: noOne, update: noOne }
 
 export const Sources: CollectionConfig<'sources'> = {
   slug: 'sources',
+  labels: { plural: 'Post Sources', singular: 'Post Source' },
   access: {
     create: adminOnly,
     delete: adminOnly,

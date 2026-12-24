@@ -2,7 +2,7 @@
 
 The portal imports community content from three places:
 
-- **Posts** from the sources listed under *Synchronization → Sources* (today the Payload blog), every 6 hours.
+- **Posts** from the sources listed under *Synchronization → Post Sources* (today the Payload blog), every 6 hours.
 - **Plugins** from GitHub repositories with the `payload-plugin` topic, enriched with npm data, daily at 03:00 UTC.
 - **Contributors** from those plugin repositories plus `payloadcms/payload`, daily at 04:00 UTC ([ADR-035](../spec/decisions/0035-contribution-rating.md)).
 
@@ -10,7 +10,7 @@ All three run as background jobs on the `sync` queue. The design is in [spec §1
 
 ## Running a sync now
 
-- **Admin panel**: *Sync now* on the Sources list (posts), the Plugins list (plugins), the Contributors list, or *Synchronization → Sync*. Only admins see the button. The job runs within a few seconds, including when the next cron slot is already queued for later. Reload the list or open `/admin/sync` to see the results.
+- **Admin panel**: *Sync now* on the Post Sources list (posts), the Plugins list (plugins), the Contributors list, or *Synchronization → Sync*. Only admins see the button. The job runs within a few seconds, including when the next cron slot is already queued for later. Reload the list or open `/admin/sync` to see the results.
 - **HTTP**, e.g. from a script or a CronJob:
 
   ```bash

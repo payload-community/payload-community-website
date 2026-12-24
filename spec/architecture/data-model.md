@@ -6,7 +6,7 @@ Part of the [architecture](README.md). Section numbers are global across the arc
 
 ## 4. Collections
 
-All collections have `createdAt` / `updatedAt`. Admin groups: **Content** (Posts, Resources, Plugins, Builds), **Media** (Media, Post Media), **Website** (Pages, Header, Footer, Redirects), **Synchronization** (Sources, Sync runs, Contributors, Contribution repositories, Contributions, Organizations), **Administration** (Users, Jobs).
+All collections have `createdAt` / `updatedAt`. Admin groups: **Content** (Posts, Resources, Plugins, Builds), **Media** (Media, Post Media), **Website** (Pages, Header, Footer, Redirects), **Synchronization** (Post Sources, Sync runs, Contributors, Contribution repositories, Contributions, Organizations), **Administration** (Users, Jobs).
 
 **Unique-when-set fields** (`users.githubId`, `users.googleId`, `posts.url`, `post-media.originalUrl`, `plugins.fullName`) — [ADR-024](../decisions/0024-unique-optional-fields-partial-indexes.md):
 - The field config has `index: true` but **not** `unique: true`. Payload's `unique` on an optional field creates a *sparse* unique index (checked in `@payloadcms/db-mongodb` 3.90.2 `buildSchema`), and MongoDB sparse indexes still index explicit `null`, so two documents with a cleared value would collide.
@@ -68,7 +68,7 @@ Collection access:
 - **Populating**: relationships to users return only `name`, `avatarUrl` and `githubLogin` (`defaultPopulate`).
 - **Deletion** (self or admin): `beforeDelete` anonymizes **all** the user's content ([ADR-011](../decisions/0011-account-deletion-anonymizes-content.md)): `createdBy` → `null` on Posts/Resources/Plugins/Builds/Post Media, in every status; entries are shown as "Former member". Pending entries stay in the moderation queue; no author notifications are sent for anonymized entries. The latest version of each entry is cleared too (so the moderation queue shows no author); older versions keep the ID of the deleted user (no personal data beyond the ID).
 
-### 4.3 `sources`
+### 4.3 `sources` (admin labels: Post Source / Post Sources)
 
 | Field | Type | Notes |
 |---|---|---|

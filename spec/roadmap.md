@@ -102,7 +102,7 @@ To add:
 - Regular user creates a Resource **and a manual Plugin** in the admin; every moderator/admin with notifications on gets exactly one email (Mailpit).
 - Author edits a published Resource: the old version stays visible until approval (E2E on the website).
 - Moderation dashboard: all four types listed oldest first; approve and reject from the dashboard; regular users get no access (403/redirect).
-- A moderator cannot write Sources or change roles (admin UI + REST).
+- A moderator cannot write Post Sources or change roles (admin UI + REST).
 - "Forgot password" for a password user, end to end through Mailpit.
 - Stabilize the E2E web server: on 2026-10-12 one full run lost the dev server on its first page load (cold compile); add a warm-up request in `global-setup.ts` or run E2E against `next build && next start`.
 
