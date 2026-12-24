@@ -123,5 +123,5 @@ src/
   locales/en/        Lingui catalog
 tests/e2e/, tests/int/, tests/unit/, tests/helpers/ (test env, database reset, website fixtures, Mailpit), tests/fixtures/
 deploy/helm/payload-cms-community-portal/, deploy/grafana/ (M6)
-docs/, spec/
+docs/, spec/, .apm/ (APM instructions), packages/lint-typecheck-hooks/ (Stop hook for generate:types, i18n:extract, lint and typecheck; `apm install` deploys them)
 ```

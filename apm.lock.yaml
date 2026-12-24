@@ -1,5 +1,5 @@
 lockfile_version: '4'
-apm_version: 1.0.0
+apm_version: 1.0.1
 manifest_targets:
 - claude
 - codex
@@ -8,6 +8,35 @@ manifest_targets:
 - grok-build
 - opencode
 dependencies:
+- repo_url: _local/lint-typecheck-hooks
+  name: lint-typecheck-hooks
+  version: 1.0.0
+  package_type: apm_package
+  deployed_files:
+  - .claude/hooks/lint-typecheck-hooks/lint-typecheck.mjs
+  - .claude/hooks/lint-typecheck-hooks/package.json
+  - .codex/hooks/lint-typecheck-hooks/lint-typecheck.mjs
+  - .codex/hooks/lint-typecheck-hooks/package.json
+  - .github/hooks/lint-typecheck-hooks-lint-typecheck.json
+  - .github/hooks/scripts/lint-typecheck-hooks/lint-typecheck.mjs
+  deployed_file_hashes:
+    .claude/hooks/lint-typecheck-hooks/lint-typecheck.mjs: sha256:3ce40b9be7968748187ecf65025c09b5375d3af4115c2e9cc0c73aed4b21f590
+    .claude/hooks/lint-typecheck-hooks/package.json: sha256:8005a3491db7d92f36ac66369861589f9c47123d3a7c71e643fc2c06168cd45a
+    .codex/hooks/lint-typecheck-hooks/lint-typecheck.mjs: sha256:3ce40b9be7968748187ecf65025c09b5375d3af4115c2e9cc0c73aed4b21f590
+    .codex/hooks/lint-typecheck-hooks/package.json: sha256:8005a3491db7d92f36ac66369861589f9c47123d3a7c71e643fc2c06168cd45a
+    .github/hooks/lint-typecheck-hooks-lint-typecheck.json: sha256:bc1287b6dfa48ed8fce46b2be8bde37b390f4c5ce945af058d07ad209ab10a8f
+    .github/hooks/scripts/lint-typecheck-hooks/lint-typecheck.mjs: sha256:3ce40b9be7968748187ecf65025c09b5375d3af4115c2e9cc0c73aed4b21f590
+  source: local
+  local_path: ./packages/lint-typecheck-hooks
+  content_hash: sha256:f3b3a8a87fc26d45f596fc760e5f434d9580e34d2646ae96b431108413fe7518
+  target_subset:
+  - claude
+  - codex
+  - copilot
+  package_targets:
+  - claude
+  - codex
+  - copilot
 - repo_url: lingui/skills
   name: lingui
   host: github.com
@@ -275,6 +304,33 @@ dependencies:
     .grok/skills/payload/reference/QUERIES.md: sha256:468ca0bb663f3a818ad50072906feafb6b4ee665b4565d93494a89bfe0906ed0
   content_hash: sha256:90a4dccd2e21066d83e69a4cf5a53375880e0329ae1402bd028e68ade47ea492
 deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/hooks/lint-typecheck-hooks/lint-typecheck.mjs
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/lint-typecheck-hooks
+  active_owner: ./packages/lint-typecheck-hooks
+  content_hash: sha256:3ce40b9be7968748187ecf65025c09b5375d3af4115c2e9cc0c73aed4b21f590
+- kind: project-relative
+  target: claude
+  value: .claude/hooks/lint-typecheck-hooks/package.json
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/lint-typecheck-hooks
+  active_owner: ./packages/lint-typecheck-hooks
+  content_hash: sha256:8005a3491db7d92f36ac66369861589f9c47123d3a7c71e643fc2c06168cd45a
+- kind: project-relative
+  target: claude
+  value: .claude/rules/automatic-lint-typecheck.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:cba7138ac5f85952afea8be543f51f5ecc3338b923b9124a16ed9c3e2e399b74
 - kind: project-relative
   target: claude
   value: .claude/skills/cms-migration
@@ -843,6 +899,69 @@ deployments:
   active_owner: lingui/skills
   content_hash: sha256:0fb8e40f8e9126afac478258e4b722101cb6e906ed5e48fe4a46da920de6607a
 - kind: project-relative
+  target: codex
+  value: .codex/hooks/lint-typecheck-hooks/lint-typecheck.mjs
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/lint-typecheck-hooks
+  active_owner: ./packages/lint-typecheck-hooks
+  content_hash: sha256:3ce40b9be7968748187ecf65025c09b5375d3af4115c2e9cc0c73aed4b21f590
+- kind: project-relative
+  target: codex
+  value: .codex/hooks/lint-typecheck-hooks/package.json
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/lint-typecheck-hooks
+  active_owner: ./packages/lint-typecheck-hooks
+  content_hash: sha256:8005a3491db7d92f36ac66369861589f9c47123d3a7c71e643fc2c06168cd45a
+- kind: project-relative
+  target: copilot
+  value: .github/hooks/lint-typecheck-hooks-lint-typecheck.json
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/lint-typecheck-hooks
+  active_owner: ./packages/lint-typecheck-hooks
+  content_hash: sha256:bc1287b6dfa48ed8fce46b2be8bde37b390f4c5ce945af058d07ad209ab10a8f
+- kind: project-relative
+  target: copilot
+  value: .github/hooks/scripts/lint-typecheck-hooks/lint-typecheck.mjs
+  runtime: null
+  scope: project
+  owners:
+  - ./packages/lint-typecheck-hooks
+  active_owner: ./packages/lint-typecheck-hooks
+  content_hash: sha256:3ce40b9be7968748187ecf65025c09b5375d3af4115c2e9cc0c73aed4b21f590
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/automatic-lint-typecheck.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9d47d4c608fc601b977f43b995abd1cd3a7c553a3008b10a36f117868381ffa6
+- kind: project-relative
+  target: cursor
+  value: .cursor/rules/automatic-lint-typecheck.mdc
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9ca73f6bb8c46506f1e1e1e27a6eec2fd2c13bdf05e034e414446aa06c3ff85c
+- kind: project-relative
+  target: grok-build
+  value: .grok/rules/automatic-lint-typecheck.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9d47d4c608fc601b977f43b995abd1cd3a7c553a3008b10a36f117868381ffa6
+- kind: project-relative
   target: grok-build
   value: .grok/skills/cms-migration
   runtime: null
@@ -1256,3 +1375,13 @@ deployments:
   - lingui/skills
   active_owner: lingui/skills
   content_hash: sha256:0fb8e40f8e9126afac478258e4b722101cb6e906ed5e48fe4a46da920de6607a
+local_deployed_files:
+- .claude/rules/automatic-lint-typecheck.md
+- .cursor/rules/automatic-lint-typecheck.mdc
+- .github/instructions/automatic-lint-typecheck.instructions.md
+- .grok/rules/automatic-lint-typecheck.instructions.md
+local_deployed_file_hashes:
+  .claude/rules/automatic-lint-typecheck.md: sha256:cba7138ac5f85952afea8be543f51f5ecc3338b923b9124a16ed9c3e2e399b74
+  .cursor/rules/automatic-lint-typecheck.mdc: sha256:9ca73f6bb8c46506f1e1e1e27a6eec2fd2c13bdf05e034e414446aa06c3ff85c
+  .github/instructions/automatic-lint-typecheck.instructions.md: sha256:9d47d4c608fc601b977f43b995abd1cd3a7c553a3008b10a36f117868381ffa6
+  .grok/rules/automatic-lint-typecheck.instructions.md: sha256:9d47d4c608fc601b977f43b995abd1cd3a7c553a3008b10a36f117868381ffa6

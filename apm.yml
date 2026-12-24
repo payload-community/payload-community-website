@@ -17,6 +17,10 @@ dependencies:
   apm:
     - payloadcms/skills
     - lingui/skills
+    # Claude/Codex/Copilot native hooks. Cursor and Grok Build import the Claude
+    # hooks; deploying Cursor-native hooks as well would run the checks twice.
+    - path: ./packages/lint-typecheck-hooks
+      targets: [claude, codex, copilot]
   mcp: []
 includes: auto
 scripts: {}

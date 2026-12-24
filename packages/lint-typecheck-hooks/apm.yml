@@ -1,0 +1,10 @@
+name: lint-typecheck-hooks
+version: 1.0.0
+description: Stop hook that regenerates Payload types and Lingui catalogs, then runs ESLint and TypeScript, after the harness finishes
+# Cursor and Grok Build import Claude hooks. Native Cursor hooks plus Claude
+# hooks would run twice, so this package skips the cursor target.
+targets:
+  - claude
+  - codex
+  - copilot
+includes: auto

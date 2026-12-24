@@ -37,6 +37,9 @@
 /.agents/skills/payload/reference/QUERIES.md linguist-generated
 /.agents/skills/swc-plugin-compatibility/LICENSE linguist-generated
 /.agents/skills/swc-plugin-compatibility/SKILL.md linguist-generated
+/.claude/hooks/lint-typecheck-hooks/lint-typecheck.mjs linguist-generated
+/.claude/hooks/lint-typecheck-hooks/package.json linguist-generated
+/.claude/rules/automatic-lint-typecheck.md linguist-generated
 /.claude/skills/cms-migration/SKILL.md linguist-generated
 /.claude/skills/cms-migration/reference/PAYLOAD-FIELD-REFERENCE.md linguist-generated
 /.claude/skills/payload/README.md linguist-generated
@@ -52,6 +55,13 @@
 /.claude/skills/payload/reference/HOOKS.md linguist-generated
 /.claude/skills/payload/reference/PLUGIN-DEVELOPMENT.md linguist-generated
 /.claude/skills/payload/reference/QUERIES.md linguist-generated
+/.codex/hooks/lint-typecheck-hooks/lint-typecheck.mjs linguist-generated
+/.codex/hooks/lint-typecheck-hooks/package.json linguist-generated
+/.cursor/rules/automatic-lint-typecheck.mdc linguist-generated
+/.github/hooks/lint-typecheck-hooks-lint-typecheck.json linguist-generated
+/.github/hooks/scripts/lint-typecheck-hooks/lint-typecheck.mjs linguist-generated
+/.github/instructions/automatic-lint-typecheck.instructions.md linguist-generated
+/.grok/rules/automatic-lint-typecheck.instructions.md linguist-generated
 /.grok/skills/cms-migration/SKILL.md linguist-generated
 /.grok/skills/cms-migration/reference/PAYLOAD-FIELD-REFERENCE.md linguist-generated
 /.grok/skills/enhanced-message-context/LICENSE linguist-generated

@@ -43,8 +43,12 @@ apm_modules/
 # Use `apm install` to install.
 /.agents/
 /.claude/
+/.codex/
+/.cursor/rules/
 /.grok/
 /.github/copilot/
+/.github/hooks/
+/.github/instructions/
 
 # Deploy
 deploy/helm/*/charts/*.tgz

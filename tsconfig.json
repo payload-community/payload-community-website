@@ -49,6 +49,11 @@
   ],
   "exclude": [
     "node_modules",
-    "apm_modules"
+    "apm_modules",
+    ".agents",
+    ".claude",
+    ".codex",
+    ".grok",
+    ".opencode"
   ]
 }

@@ -97,9 +97,16 @@ const eslintConfig = [
   },
   {
     ignores: [
+      '.agents/**',
+      '.claude/**',
+      '.codex/**',
+      '.cursor/**',
       '.ddev/**',
+      '.github/hooks/**',
+      '.grok/**',
       '.next/**',
       '.next-e2e/**',
+      '.opencode/**',
       'apm_modules/**',
       'playwright-report/**',
       'test-results/**',
