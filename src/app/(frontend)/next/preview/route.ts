@@ -14,7 +14,7 @@ export type PreviewSearchParams = {
 }
 
 export async function GET(req: NextRequest): Promise<Response> {
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayload({ config: configPromise, cron: true })
 
   const { searchParams } = new URL(req.url)
 

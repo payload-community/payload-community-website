@@ -107,7 +107,7 @@ Other accounts:
 
 ## Jobs
 
-Background jobs send emails (invitations, moderation notifications) and run the post and plugin sync. In development they run automatically inside `pnpm dev` once a minute (`JOBS_AUTORUN`, default `true`). `pnpm worker` runs a standalone worker, and `pnpm payload jobs:run --queue sync` runs queued sync jobs once. The sync needs `GITHUB_TOKEN` for plugins; see the [synchronization guide](sync.md) for schedules and manual runs.
+Background jobs send emails (invitations, moderation notifications) and run the post, plugin and contributor sync. In development they run automatically inside `pnpm dev` every 2 seconds (`JOBS_AUTORUN`, default `true`). `pnpm worker` runs a standalone worker, and `pnpm payload jobs:run --queue sync` runs queued sync jobs once. The sync needs `GITHUB_TOKEN` for plugins; see the [synchronization guide](sync.md) for schedules and manual runs.
 
 ## Tests, lint and types
 

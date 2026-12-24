@@ -87,7 +87,7 @@ All calls use `@octokit/rest` with `GITHUB_TOKEN`, `@octokit/plugin-throttling` 
 
 ### 11.5 Contributor sync (`syncContributors`) ([ADR-035](../decisions/0035-contribution-rating.md))
 
-Daily at 04:00 UTC on the `sync` queue. Builds the repository set from published non-fork plugins plus `payloadcms/payload` (core). Batched GraphQL fingerprints (50 aliases/query); only changed repositories fetch REST `stats/contributors` and GraphQL merged PRs (incremental via `search merged:>=`, full every 30 days or `{ full: true }`). Stores weekly buckets; recomputes period windows and organization ratings every run.
+Daily at 04:00 UTC on the `sync` queue. Builds the repository set from published non-fork plugins plus `payloadcms/payload` (core). Batched GraphQL fingerprints (50 aliases/query); only changed repositories fetch REST `stats/contributors` and GraphQL merged PRs (incremental via `search merged:>=`, full every 30 days or `{ full: true }`). PR and review authors are GitHub `Actor`s: the queries select `login` and `avatarUrl` on the interface and `databaseId` through inline fragments on `User`, `Bot`, `Organization` and `Mannequin`. Stores weekly buckets; recomputes period windows and organization ratings every run.
 
 ### 11.3 Sync writes and drafts
 
@@ -100,8 +100,8 @@ Daily at 04:00 UTC on the `sync` queue. Builds the repository set from published
 
 - Schedules and queues: [§9](operations.md#9-jobs-payload-jobs-queue). Code: `src/jobs/syncPosts.ts`, `src/jobs/syncPlugins.ts`.
 - Job failure (so Payload retries, up to 2 times): `syncPosts` throws only when **every** processed source failed; `syncPlugins` throws when the GitHub search failed. Partial results are recorded and do not retry. Both steps are idempotent, so a retry repeats only the missing work.
-- `POST /api/sync/:task` (`src/sync/endpoint.ts`, `task ∈ posts | plugins | contributors`): when a job of the same task is already queued, running or waiting for a retry, it returns `202 { alreadyQueued: true, jobId }` instead of queueing another one (the schedule uses the same rule). Body for `posts`: optional `{ sourceId }`; for `contributors`: optional `{ full: true }`.
-- Admin "Sync now" buttons (`src/sync/components/`): Sources list (posts), Plugins list (plugins) and Contributors list, rendered only for admins; they call the endpoint and show a toast. Results appear on the source (`lastSync*`) and in the job log.
+- `POST /api/sync/:task` (`src/sync/endpoint.ts`, `task ∈ posts | plugins | contributors`): an unfinished job that is **processing** returns `202 { alreadyQueued: true, jobId }`. Any other unfinished job (queued, waiting for a retry, or scheduled for later) is made runnable now (`waitUntil` cleared, `meta.trigger = manual`) and returns `202 { alreadyQueued: false, jobId }` ([ADR-040](../decisions/0040-immediate-sync-and-status.md)). Otherwise a new job is queued with `meta: { trigger: 'manual' }`. Body for `posts`: optional `{ sourceId }`; for `contributors`: optional `{ full: true }`. When `JOBS_AUTORUN` is on, the handler starts that job with `runByID` after the response, starts the job runner if a website request initialized Payload without its cron, and releases a job left `processing` when it has not heartbeated for five minutes. Runner startup releases every `processing` job this process is not heartbeating; while the runner stays up, a 30-second check releases jobs whose heartbeat is older than five minutes ([§9](operations.md#9-jobs-payload-jobs-queue)).
+- Admin "Sync now" buttons (`src/sync/components/`): Sources list (posts), Plugins list (plugins), Contributors list, and `/admin/sync`, rendered only for admins; they call the endpoint and show a toast. Each run is stored in `sync-runs`.
 
 ---
 

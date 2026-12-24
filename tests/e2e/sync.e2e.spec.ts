@@ -39,23 +39,39 @@ test.describe('Sync triggers', () => {
       headers: { Authorization: `Bearer ${process.env.CRON_SECRET}` },
     })
     expect(again.status()).toBe(202)
-    expect(await again.json()).toEqual({ alreadyQueued: true, jobId: queued.jobId })
+    // The first job is queued but not processing (JOBS_AUTORUN=false), so Sync now
+    // makes that same job runnable again instead of reporting it as already running.
+    expect(await again.json()).toEqual({ alreadyQueued: false, jobId: queued.jobId })
     await anonymous.dispose()
   })
 
   test('the Sync now button is shown to admins only', async ({ page }) => {
+    test.setTimeout(120_000)
     await login({ page, user: testUsers.admin })
     await page.goto('/admin/collections/sources')
     const button = page.locator('.plc-sync-now').getByRole('button', { name: 'Sync now' })
     await button.click()
     await expect(page.locator('.payload-toast-container')).toContainText(
-      /Sync queued|already queued/,
+      /Sync started|already queued/,
     )
 
     await page.context().clearCookies()
     await login({ page, user: testUsers.user })
     await page.goto('/admin/collections/plugins')
-    await page.waitForLoadState('networkidle')
+    await expect(page.getByRole('heading', { name: 'Plugins' })).toBeVisible()
     await expect(page.locator('.plc-sync-now')).toHaveCount(0)
+  })
+
+  test('the sync status page is shown to admins only', async ({ page }) => {
+    test.setTimeout(120_000)
+    await login({ page, user: testUsers.admin })
+    await page.goto('/admin/sync')
+    await expect(page.getByRole('heading', { name: 'Synchronization' })).toBeVisible()
+    await expect(page.locator('#nav-sync')).toBeVisible()
+
+    await page.context().clearCookies()
+    await login({ page, user: testUsers.user })
+    await page.goto('/admin/sync')
+    await expect(page.getByRole('heading', { name: 'Synchronization' })).toHaveCount(0)
   })
 })

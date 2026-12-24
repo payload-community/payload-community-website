@@ -18,6 +18,9 @@ next-env.d.ts
 /cli.mjs
 *.tsbuildinfo
 
+# Payload
+src/app/(payload)/admin/importMap.js
+
 # Payload default media upload directory (uploads go to S3)
 public/media/
 

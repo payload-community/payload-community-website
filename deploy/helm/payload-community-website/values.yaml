@@ -21,6 +21,8 @@ controllers:
                 key: mongodb-root-password
           DATABASE_URI:
             value: mongodb://root:$(DATABASE_PASSWORD)@{{ .Release.Name }}-mongodb:27017/db?authSource=admin
+          JOBS_AUTORUN:
+            value: "false"
           S3_SECRET_ACCESS_KEY:
             valueFrom:
               secretKeyRef:
@@ -46,6 +48,8 @@ controllers:
                 key: mongodb-root-password
           DATABASE_URI:
             value: mongodb://root:$(DATABASE_PASSWORD)@{{ .Release.Name }}-mongodb:27017/db?authSource=admin
+          JOBS_AUTORUN:
+            value: "true"
           S3_SECRET_ACCESS_KEY:
             valueFrom:
               secretKeyRef:

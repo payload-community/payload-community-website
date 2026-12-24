@@ -1,6 +1,7 @@
 # ADR-031: Sync implementation details
 
 - Status: Accepted
+- Amended by [ADR-040](0040-immediate-sync-and-status.md): Sync now pulls a future scheduled job forward instead of treating it as already queued.
 - Proposed: 2026-10-11
 - Accepted: 2026-11-24
 

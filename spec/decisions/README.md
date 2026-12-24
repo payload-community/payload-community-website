@@ -73,4 +73,5 @@ ADR-001 to ADR-022 were written as a single log during M0 and keep their origina
 | [037](0037-contributor-privacy.md) | Public contributor data and opt-out | Proposed | 2026-11-25 |
 | [038](0038-nested-header-nav.md) | Two-level website header navigation | Proposed | 2026-12-23 |
 | [039](0039-develop-branch-container-images.md) | Container images for every `develop` commit | Proposed | 2026-12-23 |
+| [040](0040-immediate-sync-and-status.md) | Immediate Sync now, runner poll, and sync-run history | Proposed | 2026-12-24 |
 | [041](0041-test-login.md) | Test login helper for manual and agent testing | Proposed | 2026-12-24 |

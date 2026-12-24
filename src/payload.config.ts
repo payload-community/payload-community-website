@@ -17,6 +17,7 @@ import { PostMedia } from './collections/PostMedia'
 import { Posts } from './collections/Posts'
 import { Resources } from './collections/Resources'
 import { Sources } from './collections/Sources'
+import { SyncRuns } from './collections/SyncRuns'
 import { Users } from './collections/Users'
 import { emailAdapter } from './email/adapter'
 import { defaultLexical } from './fields/defaultLexical'
@@ -24,6 +25,7 @@ import { Footer } from './Footer/config'
 import { Header } from './Header/config'
 import { i18n } from './i18n'
 import { jobs } from './jobs'
+import { recoverJobsOnInit } from './jobs/recover'
 import { moderationEndpoint } from './moderation/endpoint'
 import { syncEndpoint } from './sync/endpoint'
 import { plugins } from './plugins'
@@ -36,13 +38,20 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     components: {
-      afterNavLinks: ['@/moderation/components/ModerationNavLink#ModerationNavLink'],
+      afterNavLinks: [
+        '@/moderation/components/ModerationNavLink#ModerationNavLink',
+        '@/sync/components/SyncNavLink#SyncNavLink',
+      ],
       beforeDashboard: ['@/moderation/components/ModerationWidget#ModerationWidget'],
       beforeLogin: ['@/components/BeforeLogin'],
       views: {
         moderation: {
           Component: '@/moderation/components/ModerationView#ModerationView',
           path: '/moderation',
+        },
+        sync: {
+          Component: '@/sync/components/SyncStatusView#SyncStatusView',
+          path: '/sync',
         },
       },
     },
@@ -74,6 +83,7 @@ export default buildConfig({
     Media,
     Pages,
     Sources,
+    SyncRuns,
     Contributors,
     ContributionRepositories,
     Contributions,
@@ -87,6 +97,9 @@ export default buildConfig({
   globals: [Header, Footer],
   i18n,
   jobs,
+  onInit: async (payload) => {
+    await recoverJobsOnInit(payload)
+  },
   logger: {
     // Payload's defaultLoggerOptions is a pino-pretty stream (colorize, translateTime, ignore pid/hostname).
     ...(process.env.LOG_PRETTY === 'true' ? { destination: defaultLoggerOptions } : {}),

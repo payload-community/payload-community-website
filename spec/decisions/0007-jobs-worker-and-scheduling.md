@@ -1,6 +1,7 @@
 # ADR-007: Jobs and scheduling in Kubernetes
 
 - Status: Accepted
+- Amended by [ADR-040](0040-immediate-sync-and-status.md): Sync now makes the job runnable immediately; the runner polls every 2 seconds.
 - Proposed: 2026-10-09
 - Accepted: 2026-10-10
 - Amended by [ADR-023](0023-small-image-with-bundled-cli-scripts.md): the worker runs `node cli.mjs worker` (Payload autoRun inside a bundled script) instead of the Payload CLI; behaviour is the same.

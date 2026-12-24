@@ -10,7 +10,7 @@ All three run as background jobs on the `sync` queue. The design is in [spec §1
 
 ## Running a sync now
 
-- **Admin panel**: *Sync now* on the Sources list (posts), the Plugins list (plugins) or the Contributors list. Only admins see the button. The job runs within a minute; reload the list to see the results.
+- **Admin panel**: *Sync now* on the Sources list (posts), the Plugins list (plugins), the Contributors list, or *Synchronization → Sync*. Only admins see the button. The job runs within a few seconds, including when the next cron slot is already queued for later. Reload the list or open `/admin/sync` to see the results.
 - **HTTP**, e.g. from a script or a CronJob:
 
   ```bash
@@ -25,13 +25,14 @@ All three run as background jobs on the `sync` queue. The design is in [spec §1
     -H 'Content-Type: application/json' -d '{"sourceId":"<source id>"}'
   ```
 
-  The response is `202` with the `jobId`. If a sync of the same kind is already queued or running, nothing new is queued and the response has `"alreadyQueued": true`.
-- **Locally**: queued jobs run inside `pnpm dev` once a minute. Without the dev server, `pnpm payload jobs:run --queue sync` runs them once.
+  The response is `202` with the `jobId`. If that kind of sync is already **processing** and still heartbeating, nothing new is started and the response has `"alreadyQueued": true`. A job that is only queued, waiting for a retry, or waiting for the next cron time is pulled forward and the response has `"alreadyQueued": false`. A job left processing after the runner stopped is released on runner startup, or within about five minutes if the runner stays up, and can then be started again.
+- **Locally**: queued jobs run inside `pnpm dev` every 2 seconds. Without the dev server, `pnpm payload jobs:run --queue sync` runs them once.
+- **History**: `/admin/sync` lists current state, last runs and `sync-runs` history.
 
 ## Reading the results
 
 - Each source shows *Last synchronization*: time, status (`success`, `partial`, `failed`), the last error and counters (created, updated, unchanged, skipped, image failures).
-- Every run logs one line, `job syncPosts: finished` or `job syncPlugins: finished`, with the counters. Jobs and their output are also stored in the `payload-jobs` collection.
+- Every run logs one line, `job syncPosts: finished`, `job syncPlugins: finished` or `job syncContributors: finished`, with the counters. Each run is also stored in **Sync runs** (`/admin/collections/sync-runs` and `/admin/sync`). Successful jobs are deleted from `payload-jobs`.
 - A job is retried twice when the whole run failed: every source failed, or the GitHub search failed. Partial failures are not retried; the next scheduled run repeats the missing work.
 
 ## What the sync changes
@@ -52,6 +53,8 @@ All three run as background jobs on the `sync` queue. The design is in [spec §1
 | A manual rerun did not update npm downloads | Expected within 12 hours of the last full refresh unless the repository was pushed. |
 | Plugin sync is `partial` with `npmFailures` > 0 | npm rate-limited some download lookups even after retries; those plugins keep their previous count until the next run. A handful per run is normal. |
 | Contributor sync is `partial` with `statsPending` | GitHub is still computing `stats/contributors` (HTTP 202). The old fingerprint is kept so the next run retries. |
+| Contributor sync failed with `Every changed repository failed` | Open a failed row under *Synchronization → Contribution repositories* and read *Last sync error*. |
+| A sync stays `running` with no finished time | The handler heartbeats every 15 seconds. After a crash, runner startup releases the lock; if the process stays up, recovery releases it after five minutes without a heartbeat. **Sync now** also releases a stale lock. |
 | Contributor sync uses many GitHub requests | Pass `{ "full": true }` only when needed. Normal runs batch fingerprints (~7 queries) and fetch only changed repositories. |
 
 ## Contributor sync

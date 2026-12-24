@@ -32,9 +32,11 @@ import { FolderTypeField as FolderTypeField_2b8867833a34864a02ddf429b0728a40 } f
 import { RowLabel as RowLabel_ec255a65fa6fa8d1faeb09cf35284224 } from '@/Header/RowLabel'
 import { RowLabel as RowLabel_1f6ff6ff633e3695d348f4f3c58f1466 } from '@/Footer/RowLabel'
 import { ModerationNavLink as ModerationNavLink_8911ff447ae6c2bfa42eb23a72d27959 } from '@/moderation/components/ModerationNavLink'
+import { SyncNavLink as SyncNavLink_d92c5def2d4f356fa3d2dc11a752c5fe } from '@/sync/components/SyncNavLink'
 import { ModerationWidget as ModerationWidget_4e312d8fb9cc4c5c22b94e54076669fd } from '@/moderation/components/ModerationWidget'
 import { default as default_8a7ab0eb7ab5c511aba12e68480bfe5e } from '@/components/BeforeLogin'
 import { ModerationView as ModerationView_6fdf91642704519834297ebb2ab605ef } from '@/moderation/components/ModerationView'
+import { SyncStatusView as SyncStatusView_d05270472d3968aabdb360ec8728ae59 } from '@/sync/components/SyncStatusView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
@@ -74,9 +76,11 @@ export const importMap = {
   "@/Header/RowLabel#RowLabel": RowLabel_ec255a65fa6fa8d1faeb09cf35284224,
   "@/Footer/RowLabel#RowLabel": RowLabel_1f6ff6ff633e3695d348f4f3c58f1466,
   "@/moderation/components/ModerationNavLink#ModerationNavLink": ModerationNavLink_8911ff447ae6c2bfa42eb23a72d27959,
+  "@/sync/components/SyncNavLink#SyncNavLink": SyncNavLink_d92c5def2d4f356fa3d2dc11a752c5fe,
   "@/moderation/components/ModerationWidget#ModerationWidget": ModerationWidget_4e312d8fb9cc4c5c22b94e54076669fd,
   "@/components/BeforeLogin#default": default_8a7ab0eb7ab5c511aba12e68480bfe5e,
   "@/moderation/components/ModerationView#ModerationView": ModerationView_6fdf91642704519834297ebb2ab605ef,
+  "@/sync/components/SyncStatusView#SyncStatusView": SyncStatusView_d05270472d3968aabdb360ec8728ae59,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

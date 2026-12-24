@@ -1,6 +1,8 @@
 import configPromise from '@payload-config'
 import { getPayload, type CollectionSlug, type Payload } from 'payload'
 
+import { recoverJobsOnInit } from '@/jobs/recover'
+
 import { postponeBuildPrerender } from './staticParams'
 
 /**
@@ -9,7 +11,10 @@ import { postponeBuildPrerender } from './staticParams'
  */
 export const getPayloadClient = async (): Promise<Payload> => {
   await postponeBuildPrerender()
-  return getPayload({ config: configPromise })
+  const payload = await getPayload({ config: configPromise, cron: true })
+  // Payload caches the instance, so `onInit` may not run again after HMR.
+  await recoverJobsOnInit(payload)
+  return payload
 }
 
 /** Public website reads: published versions only, through access control as an anonymous visitor. */

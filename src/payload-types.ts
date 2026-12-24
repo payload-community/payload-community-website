@@ -75,6 +75,7 @@ export interface Config {
     media: Media;
     pages: Page;
     sources: Source;
+    'sync-runs': SyncRun;
     contributors: Contributor;
     'contribution-repositories': ContributionRepository;
     contributions: Contribution;
@@ -106,6 +107,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     sources: SourcesSelect<false> | SourcesSelect<true>;
+    'sync-runs': SyncRunsSelect<false> | SyncRunsSelect<true>;
     contributors: ContributorsSelect<false> | ContributorsSelect<true>;
     'contribution-repositories': ContributionRepositoriesSelect<false> | ContributionRepositoriesSelect<true>;
     contributions: ContributionsSelect<false> | ContributionsSelect<true>;
@@ -833,6 +835,41 @@ export interface CollectionListBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sync-runs".
+ */
+export interface SyncRun {
+  id: string;
+  task: 'syncPosts' | 'syncPlugins' | 'syncContributors';
+  trigger: 'manual' | 'schedule';
+  status: 'running' | 'success' | 'partial' | 'failed';
+  jobId?: string | null;
+  input?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  startedAt: string;
+  finishedAt?: string | null;
+  durationMs?: number | null;
+  stats?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  error?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contributors".
  */
 export interface Contributor {
@@ -1254,6 +1291,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'sources';
         value: string | Source;
+      } | null)
+    | ({
+        relationTo: 'sync-runs';
+        value: string | SyncRun;
       } | null)
     | ({
         relationTo: 'contributors';
@@ -1812,6 +1853,24 @@ export interface SourcesSelect<T extends boolean = true> {
   lastSyncStatus?: T;
   lastSyncError?: T;
   lastSyncStats?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sync-runs_select".
+ */
+export interface SyncRunsSelect<T extends boolean = true> {
+  task?: T;
+  trigger?: T;
+  status?: T;
+  jobId?: T;
+  input?: T;
+  startedAt?: T;
+  finishedAt?: T;
+  durationMs?: T;
+  stats?: T;
+  error?: T;
   updatedAt?: T;
   createdAt?: T;
 }

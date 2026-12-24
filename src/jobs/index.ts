@@ -9,7 +9,8 @@ import { syncContributorsTask } from './syncContributors'
 import { syncPluginsTask } from './syncPlugins'
 import { syncPostsTask } from './syncPosts'
 
-const autoRun = process.env.JOBS_AUTORUN !== 'false'
+/** Read at call time so a later env change is not frozen by the first config import. */
+export const jobsAutorunEnabled = () => process.env.JOBS_AUTORUN !== 'false'
 
 export const jobs: JobsConfig = {
   access: {
@@ -17,7 +18,8 @@ export const jobs: JobsConfig = {
     queue: ({ req }) => isAdmin(req.user) || isCronRequest(req.headers),
     run: ({ req }) => isAdmin(req.user) || isCronRequest(req.headers),
   },
-  autoRun: autoRun ? [{ allQueues: true, cron: '* * * * *', limit: 20 }] : [],
+  autoRun: () =>
+    jobsAutorunEnabled() ? [{ allQueues: true, cron: '*/2 * * * * *', limit: 20 }] : [],
   jobsCollectionOverrides: ({ defaultJobsCollection }) => ({
     ...defaultJobsCollection,
     access: {
@@ -33,6 +35,6 @@ export const jobs: JobsConfig = {
       hidden: ({ user }) => !isAdmin(user),
     },
   }),
-  shouldAutoRun: () => autoRun,
+  shouldAutoRun: () => jobsAutorunEnabled(),
   tasks: [sendEmailTask, sendInvitationTask, syncPostsTask, syncPluginsTask, syncContributorsTask],
 }

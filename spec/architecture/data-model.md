@@ -6,7 +6,7 @@ Part of the [architecture](README.md). Section numbers are global across the arc
 
 ## 4. Collections
 
-All collections have `createdAt` / `updatedAt`. Admin groups: **Content** (Posts, Resources, Plugins, Builds), **Media** (Media, Post Media), **Website** (Pages, Header, Footer, Redirects), **Synchronization** (Sources), **Administration** (Users, Jobs).
+All collections have `createdAt` / `updatedAt`. Admin groups: **Content** (Posts, Resources, Plugins, Builds), **Media** (Media, Post Media), **Website** (Pages, Header, Footer, Redirects), **Synchronization** (Sources, Sync runs, Contributors, Contribution repositories, Contributions, Organizations), **Administration** (Users, Jobs).
 
 **Unique-when-set fields** (`users.githubId`, `users.googleId`, `posts.url`, `post-media.originalUrl`, `plugins.fullName`) — [ADR-024](../decisions/0024-unique-optional-fields-partial-indexes.md):
 - The field config has `index: true` but **not** `unique: true`. Payload's `unique` on an optional field creates a *sparse* unique index (checked in `@payloadcms/db-mongodb` 3.90.2 `buildSchema`), and MongoDB sparse indexes still index explicit `null`, so two documents with a cleared value would collide.
@@ -194,6 +194,10 @@ Access: read published or authenticated-editor; create/delete admin; update admi
 ### 4.11 Jobs collection (`payload-jobs`)
 
 Built-in; `jobsCollectionOverrides` sets admin group "Administration", hidden for non-admins; access admin only.
+
+### 4.11a `sync-runs` ([ADR-040](../decisions/0040-immediate-sync-and-status.md))
+
+Admin-only history of post, plugin and contributor syncs. Written by the task handlers (`context.system`): `task`, `trigger` (`manual` \| `schedule`), `status` (`running` \| `success` \| `partial` \| `failed`), `jobId`, `input`, `startedAt`, `finishedAt`, `durationMs`, `stats`, `error`. While a run is `running`, the handler heartbeats the Payload job every 15 seconds. Runner startup, the 30-second recovery check, and **Sync now** mark a `running` row `failed` when its job is released as orphaned. Access admin only.
 
 ### 4.12 `contributors` ([ADR-035](../decisions/0035-contribution-rating.md), [ADR-037](../decisions/0037-contributor-privacy.md))
 

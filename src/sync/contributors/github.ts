@@ -78,6 +78,45 @@ export type ContributorGitHubClient = {
   requestCount: () => number
 }
 
+/**
+ * `PullRequest.author` and `PullRequestReview.author` are `Actor`. That interface
+ * has `login` and `avatarUrl`, but `databaseId` exists only on the concrete types.
+ */
+export const GQL_ACTOR_SELECTION = `__typename login avatarUrl
+  ... on User { databaseId }
+  ... on Bot { databaseId }
+  ... on Organization { databaseId }
+  ... on Mannequin { databaseId }`
+
+export const LIST_MERGED_PULL_REQUESTS_QUERY = `query ($owner: String!, $repo: String!, $cursor: String) {
+        repository(owner: $owner, name: $repo) {
+          pullRequests(states: MERGED, first: 50, after: $cursor, orderBy: { field: UPDATED_AT, direction: DESC }) {
+            pageInfo { hasNextPage endCursor }
+            nodes {
+              number
+              mergedAt
+              author { ${GQL_ACTOR_SELECTION} }
+              reviews(first: 50) { nodes { state author { ${GQL_ACTOR_SELECTION} } } }
+            }
+          }
+        }
+      }`
+
+export const SEARCH_MERGED_PULL_REQUESTS_QUERY = `query ($query: String!, $cursor: String) {
+        search(type: ISSUE, query: $query, first: 50, after: $cursor) {
+          issueCount
+          pageInfo { hasNextPage endCursor }
+          nodes {
+            ... on PullRequest {
+              number
+              mergedAt
+              author { ${GQL_ACTOR_SELECTION} }
+              reviews(first: 50) { nodes { state author { ${GQL_ACTOR_SELECTION} } } }
+            }
+          }
+        }
+      }`
+
 const oidFromTarget = z
   .object({
     oid: z.string().optional(),
@@ -211,22 +250,11 @@ async function listMergedPullRequests(
   let hasNext = true
   while (hasNext) {
     count()
-    const data = (await octokit.graphql(
-      `query ($owner: String!, $repo: String!, $cursor: String) {
-        repository(owner: $owner, name: $repo) {
-          pullRequests(states: MERGED, first: 50, after: $cursor, orderBy: { field: UPDATED_AT, direction: DESC }) {
-            pageInfo { hasNextPage endCursor }
-            nodes {
-              number
-              mergedAt
-              author { __typename login databaseId avatarUrl }
-              reviews(first: 50) { nodes { state author { __typename login databaseId avatarUrl } } }
-            }
-          }
-        }
-      }`,
-      { cursor, owner, repo },
-    )) as { repository: { pullRequests: PrConnection } | null }
+    const data = (await octokit.graphql(LIST_MERGED_PULL_REQUESTS_QUERY, {
+      cursor,
+      owner,
+      repo,
+    })) as { repository: { pullRequests: PrConnection } | null }
     const connection = data.repository?.pullRequests
     if (!connection) return { incomplete: false, pullRequests }
     for (const node of connection.nodes) {
@@ -261,23 +289,10 @@ async function searchMergedPullRequests(
   let hasNext = true
   while (hasNext) {
     count()
-    const data = (await octokit.graphql(
-      `query ($query: String!, $cursor: String) {
-        search(type: ISSUE, query: $query, first: 50, after: $cursor) {
-          issueCount
-          pageInfo { hasNextPage endCursor }
-          nodes {
-            ... on PullRequest {
-              number
-              mergedAt
-              author { __typename login databaseId avatarUrl }
-              reviews(first: 50) { nodes { state author { __typename login databaseId avatarUrl } } }
-            }
-          }
-        }
-      }`,
-      { cursor, query },
-    )) as SearchResult
+    const data = (await octokit.graphql(SEARCH_MERGED_PULL_REQUESTS_QUERY, {
+      cursor,
+      query,
+    })) as SearchResult
     if (data.search.issueCount > SEARCH_RESULT_CAP) {
       logger.warn(
         { fullName, issueCount: data.search.issueCount },

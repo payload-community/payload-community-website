@@ -9,7 +9,7 @@ import './index.scss'
 
 type Props = { task: 'contributors' | 'plugins' | 'posts' }
 
-/** Queues a sync job through `POST /api/sync/:task`; the worker runs it within a minute. */
+/** Makes a sync runnable now through `POST /api/sync/:task`; a runner starts it within seconds. */
 export function SyncNowButton({ task }: Props) {
   const {
     config: {

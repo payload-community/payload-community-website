@@ -20,7 +20,7 @@ import { getServerSideURL } from '@/utilities/getURL'
 
 export async function generateStaticParams() {
   if (isProductionBuild()) return []
-  const payload = await getPayload({ config: configPromise })
+  const payload = await getPayload({ config: configPromise, cron: true })
   const pages = await payload.find({
     collection: 'pages',
     draft: false,

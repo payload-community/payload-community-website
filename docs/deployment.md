@@ -54,4 +54,4 @@ docker run --rm --env-file .env \
   node cli.mjs worker
 ```
 
-Set `JOBS_AUTORUN=false` on the website when a separate worker runs the jobs.
+Set `JOBS_AUTORUN=false` on the website when a separate worker runs the jobs. The worker polls every 2 seconds.

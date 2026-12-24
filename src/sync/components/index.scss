@@ -11,3 +11,54 @@
     font-size: 0.85rem;
   }
 }
+
+.plc-sync-status {
+  padding-bottom: calc(var(--base) * 2);
+
+  &__cards {
+    display: grid;
+    gap: var(--base);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    margin-bottom: calc(var(--base) * 2);
+  }
+
+  &__card {
+    border: 1px solid var(--theme-elevation-100);
+    border-radius: var(--style-radius-m);
+    padding: var(--base);
+
+    h2 {
+      margin: 0 0 calc(var(--base) / 2);
+      font-size: 1.1rem;
+    }
+
+    .plc-sync-now {
+      justify-content: flex-start;
+      margin: var(--base) 0 0;
+    }
+  }
+
+  &__last,
+  &__empty,
+  &__stats {
+    color: var(--theme-elevation-500);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+
+  &__filters,
+  &__pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--base);
+    margin: var(--base) 0;
+  }
+
+  h2 {
+    margin: calc(var(--base) * 1.5) 0 var(--base);
+  }
+
+  .table {
+    margin-bottom: var(--base);
+  }
+}

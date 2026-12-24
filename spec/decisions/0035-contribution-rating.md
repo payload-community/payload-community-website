@@ -2,6 +2,7 @@
 
 - Status: Proposed
 - Proposed: 2026-11-25
+- Revised: 2026-12-24 — GraphQL merged-PR queries select `databaseId` on concrete `Actor` types (`User`, `Bot`, `Organization`, `Mannequin`).
 
 ## Context
 
@@ -17,7 +18,7 @@ GitHub's `GET /repos/{o}/{r}/stats/contributors` returns weekly commit counts (t
 4. **Periods** (`w1`, `m1`, `m3`, `y1`, `all`): each period sums the weekly buckets of every GitHub week (Sunday 00:00 UTC) that overlaps the last N days (N = 7, 30, 91, 365). So a period always covers at least N days and includes the current, unfinished week. Default listing period: last year. Rule lives in `windowStart(period, now)`.
 5. **Storage**: `contributors` (profile + denormalized per-scope totals), `contribution-repositories` (fingerprint and sync state per repo), `contributions` (contributor × repository, sparse weekly `{w,c,p,r}` array, window totals). History is kept forever for later charts; repositories that leave the scan set are marked excluded rather than deleting their contributions.
 6. **Change detection**: each run batches up to 50 aliased GraphQL `repository(owner, name)` lookups (~7 queries for the set). Fingerprint = default-branch head `oid` + `pullRequests(states: MERGED).totalCount`. Only changed repositories are fetched in detail; unchanged ones keep weekly buckets and only have their windows recomputed from the database.
-7. **Detail fetch for a changed repository**: REST `stats/contributors` (replace all commit weeks); GraphQL merged PRs — full history on first sync, when the last full fetch is older than 30 days, or when `{ full: true }` is passed; otherwise incremental via `search` with `merged:>={cutoff}` (cutoff = start of the week before the last successful sync), replacing PR/review counts for weeks from the cutoff onwards. A pending `202` from stats keeps the old fingerprint so the next run retries.
+7. **Detail fetch for a changed repository**: REST `stats/contributors` (replace all commit weeks); GraphQL merged PRs — full history on first sync, when the last full fetch is older than 30 days, or when `{ full: true }` is passed; otherwise incremental via `search` with `merged:>={cutoff}` (cutoff = start of the week before the last successful sync), replacing PR/review counts for weeks from the cutoff onwards. Author `databaseId` is selected on `User`/`Bot`/`Organization`/`Mannequin` because GitHub’s `Actor` interface does not expose it. A pending `202` from stats keeps the old fingerprint so the next run retries.
 8. **Schedule**: `syncContributors` on the `sync` queue at `0 4 * * *` (after plugin sync), 2 retries. Manual `POST /api/sync/contributors` with optional `{ full: true }`.
 
 ## Consequences
