@@ -6,7 +6,7 @@ Every pull request, and every push to `develop` or `main`, runs [`.github/workfl
 |---|---|
 | `checks` | `pnpm lint`, `pnpm i18n:extract` (no catalog diff), `pnpm typecheck`, `pnpm build` |
 | `test` | `pnpm test:unit` with MongoDB |
-| `e2e` | `pnpm test:e2e` with MongoDB, MinIO and Mailpit |
+| `e2e` | `pnpm test:e2e` with MongoDB, MinIO and Mailpit. MinIO runs from `cgr.dev/chainguard/minio` because Docker Hub no longer publishes `minio/minio`. |
 | `image` | Production `Dockerfile` build, no registry push |
 | `ci` | Passes only when the jobs above pass |
 

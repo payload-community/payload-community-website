@@ -36,5 +36,5 @@ The Release workflow stays as it is: lint, catalog extract and typecheck, then r
 - A pull request that fails lint, types, tests or the image build cannot merge once `ci` is a required check.
 - Branch protection is a repository setting. The workflow alone does not block merge.
 - CI uses throwaway credentials for MongoDB, MinIO and Payload. It does not read repository secrets.
-- MinIO stands in for Garage. Both speak the S3 API with path-style URLs.
+- MinIO stands in for Garage. Both speak the S3 API with path-style URLs. The e2e job starts `cgr.dev/chainguard/minio`, because Docker Hub and Quay no longer allow an anonymous pull of `minio/minio`.
 - Docs-only pull requests still run the full suite.
