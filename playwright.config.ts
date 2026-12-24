@@ -33,6 +33,10 @@ export default defineConfig({
     env: { ...testEnv, JOBS_AUTORUN: 'false' },
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
-    url: TEST_SERVER_URL,
+    // `/` is 404 until global setup seeds the home page, and that setup runs
+    // only after this URL responds. `/sign-in` returns 200 on an empty database.
+    url: `${TEST_SERVER_URL}/sign-in`,
+    stdout: 'pipe',
+    stderr: 'pipe',
   },
 })
