@@ -21,13 +21,14 @@ Guidance for AI agents and developers working in this repository. Read `spec/REA
 2. **Prefer popular, maintained npm libraries** over custom implementations. Before adding one, check weekly downloads, last publish date and compatibility with our Payload, Next.js and React versions; record the choice in a new ADR in `spec/decisions/`.
 3. **Specs in `spec/`, developer docs in `docs/`.** Do not edit `spec/BRIEF.md` or `spec/bootstrap-prompt.md`; propose changes in `spec/open-questions.md`. Keep `spec/architecture/` in sync with the code in the same commit. Follow the conventions in `spec/README.md` and `spec/decisions/README.md` (kebab-case names, `NNNN-title.md` ADRs, accepted ADRs are superseded, not rewritten).
 4. **TypeScript strict mode.** After every schema change, `src/payload-types.ts` must be regenerated (and `pnpm generate:importmap` when admin components change); commit the generated results. Lint and typecheck must pass. A Stop hook runs once when the agent turn finishes: `pnpm generate:types`, `pnpm i18n:extract`, `pnpm lint` and `pnpm typecheck`, each only when related files changed. It sends a follow-up only if a command fails. Do not spend time running those commands yourself; fix whatever the hook reports.
-5. **Small, focused commits** with conventional messages (`feat:`, `fix:`, `chore:`, `docs:`, `test:`), at least one per milestone step. Commit only files you changed.
+5. **Small, focused commits** with conventional messages (`feat:`, `fix:`, `chore:`, `docs:`, `test:`), at least one per milestone step. Commit only files you changed. **GitHub pull request and merge request titles** use the same Conventional Commit format (for example `feat: add a project type filter`).
 6. **Do not invent requirements silently.** When the brief is ambiguous, choose the least-effort reversible option, record it in `spec/decisions/`, and list it in `spec/open-questions.md`.
 7. **Ideas are welcome** in `spec/ideas.md` (value, effort, risks) but are **not implemented** until approved.
 
 ## Project-specific conventions
 
 - Versions: `payload` and all `@payloadcms/*` pinned to the same exact version (currently 3.90.2). No v4 canary packages.
+- Name every GitHub pull request and merge request with a Conventional Commit title (`type: summary`, optional scope). Use the same types as commits: `feat`, `fix`, `docs`, `chore`, `test`, `ci`, `perf`, `refactor`, `build`, `style`, `revert`. Squash merges copy that title onto `develop` or `main`, and release-it builds the changelog from those commits.
 - Every user-facing website string goes through Lingui macros. The Stop hook runs `pnpm i18n:extract` after website UI changes. Admin panel labels use Payload's `i18n` config.
 - Website data access: Local API with `draft: false` and `overrideAccess: false` (no user) for public pages.
 - Moderated collections (Posts, Resources, Plugins, Builds) share `src/moderation/` hooks; never set `moderation.*` or `_status` directly outside moderation actions, sync jobs or seeds.

@@ -20,7 +20,7 @@ On `main`, with a clean tree that is up to date with origin:
 2. The manual OAuth check in the [release checklist](../spec/roadmap.md#release-checklist-for-every-tag).
 3. The tag for the current `package.json` version must exist. `v0.1.0-alpha.1` was never pushed; the Release workflow creates that one tag on `4df4469` if it is missing, and does not build an image for it. Later versions are tagged by release-it. Keep the workflow on the default `GITHUB_TOKEN`: a personal access token would also start the image workflow for that bootstrap tag, and that commit has no `Dockerfile`.
 
-Commit messages on `main` should stay Conventional Commits. A `feat` commit recommends a minor bump, a `fix` or `perf` commit a patch bump, and a breaking change (`feat!:` or `BREAKING CHANGE:`) a major bump.
+Commit messages on `main` should stay Conventional Commits. A `feat` commit recommends a minor bump, a `fix` or `perf` commit a patch bump, and a breaking change (`feat!:` or `BREAKING CHANGE:`) a major bump. GitHub pull request and merge request titles use the same format, because a squash merge writes the title onto the target branch.
 
 ## Cut a release
 
