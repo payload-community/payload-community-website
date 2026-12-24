@@ -16,6 +16,7 @@ import {
   SelectField,
 } from '@/website/listing/components'
 import { FILTER_LABELS, LISTING_COPY } from '@/website/listing/copy'
+import { MethodNote } from '@/website/listing/MethodNote'
 import { findFilterValues, findListing } from '@/website/listing/data'
 import { listingMetadata } from '@/website/listing/metadata'
 import { hasActiveFilters, listingHref, listingLoaders } from '@/website/listing/params'
@@ -44,6 +45,15 @@ export default async function PluginsPage({ searchParams }: Args) {
       <ListingHeader
         action={{ href: '/submit/plugins', label: i18n._(copy.submit) }}
         description={i18n._(copy.description)}
+        note={
+          copy.method && copy.methodLink ? (
+            <MethodNote
+              href="/about#how-plugins-are-collected"
+              linkLabel={i18n._(copy.methodLink)}
+              text={i18n._(copy.method)}
+            />
+          ) : undefined
+        }
         title={i18n._(copy.title)}
       />
       <FilterForm

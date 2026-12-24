@@ -22,6 +22,10 @@ test.describe('Contributors and organizations', () => {
   test('contributors listing shows ranking and period filter', async ({ page }) => {
     await page.goto('/contributors')
     await expect(page.getByRole('heading', { name: 'Contributors' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'How contributions are rated' })).toHaveAttribute(
+      'href',
+      '/about#how-contributions-are-rated',
+    )
     const list = page.getByTestId('contributors-list')
     await expect(list.getByText(fixtures.contributor.login)).toBeVisible()
 
@@ -54,6 +58,10 @@ test.describe('Contributors and organizations', () => {
 
   test('organizations listing is ordered by rating', async ({ page }) => {
     await page.goto('/organizations')
+    await expect(page.getByRole('link', { name: 'How organizations are ranked' })).toHaveAttribute(
+      'href',
+      '/about#how-organizations-are-ranked',
+    )
     const list = page.getByTestId('organizations-list')
     const names = list.locator('h2')
     await expect(names.nth(0)).toHaveText(fixtures.organization.name)

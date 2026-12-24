@@ -4,6 +4,7 @@ import * as migration_20261125_180000_community_navigation from './20261125_1800
 import * as migration_20261223_nested_header_nav from './20261223_nested_header_nav';
 import * as migration_20261224_120000_rename_sources_to_post_sources from './20261224_120000_rename_sources_to_post_sources';
 import * as migration_20261224_organization_github_login from './20261224_organization_github_login';
+import * as migration_20261224_210000_about_and_home_copy from './20261224_210000_about_and_home_copy';
 
 export const migrations = [
   {
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_20261224_organization_github_login.up,
     down: migration_20261224_organization_github_login.down,
     name: '20261224_organization_github_login'
+  },
+  {
+    up: migration_20261224_210000_about_and_home_copy.up,
+    down: migration_20261224_210000_about_and_home_copy.down,
+    name: '20261224_210000_about_and_home_copy'
   },
 ];

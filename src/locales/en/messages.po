@@ -422,6 +422,10 @@ msgstr "Fork"
 msgid "Forks"
 msgstr "Forks"
 
+#: src/website/contributors/labels.ts
+msgid "GitHub Organizations that publish plugins are added automatically and ranked by contributions to those repositories. Community organizations are ranked by the combined ecosystem scores of their members."
+msgstr "GitHub Organizations that publish plugins are added automatically and ranked by contributions to those repositories. Community organizations are ranked by the combined ecosystem scores of their members."
+
 #. Plugin page fact: GitHub stars
 #: src/website/detail-labels.ts
 msgid "GitHub stars"
@@ -440,6 +444,21 @@ msgstr "Google Analytics measures visits and page views. Your IP address is proc
 #: src/website/detail-labels.ts
 msgid "Homepage"
 msgstr "Homepage"
+
+#. Link from contributor listings to the About page section
+#: src/website/contributors/labels.ts
+msgid "How contributions are rated"
+msgstr "How contributions are rated"
+
+#. Link from the organizations listing to the About page section
+#: src/website/contributors/labels.ts
+msgid "How organizations are ranked"
+msgstr "How organizations are ranked"
+
+#. Link from the plugins listing to the About page section
+#: src/website/listing/copy.ts
+msgid "How plugins are collected"
+msgstr "How plugins are collected"
 
 #: src/website/auth/SignUpForm.tsx
 msgid "I have read the <0>privacy policy</0>."
@@ -592,8 +611,8 @@ msgid "News"
 msgstr "News"
 
 #: src/website/metadata.ts
-msgid "News, plugins, resources and builds for Payload CMS, collected by the community."
-msgstr "News, plugins, resources and builds for Payload CMS, collected by the community."
+msgid "News, plugins, resources, builds and contributor rankings for Payload CMS, collected by the community."
+msgstr "News, plugins, resources, builds and contributor rankings for Payload CMS, collected by the community."
 
 #. Pagination link to the next page
 #: src/website/listing/components.tsx
@@ -1006,9 +1025,21 @@ msgstr "The account was disconnected."
 msgid "The email or password is incorrect. After 5 failed attempts the account is locked for 10 minutes."
 msgstr "The email or password is incorrect. After 5 failed attempts the account is locked for 10 minutes."
 
+#: src/website/listing/copy.ts
+msgid "The list is collected from GitHub repositories tagged payload-plugin and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a plugin by hand."
+msgstr "The list is collected from GitHub repositories tagged payload-plugin and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a plugin by hand."
+
 #: src/website/auth/SignUpForm.tsx
 msgid "The passwords do not match."
 msgstr "The passwords do not match."
+
+#: src/website/contributors/labels.ts
+msgid "The ranking is built from public GitHub activity on the plugin repositories in this catalog. The score is 1 point per commit, 5 per merged pull request, and 2 per review on someone else's merged pull request."
+msgstr "The ranking is built from public GitHub activity on the plugin repositories in this catalog. The score is 1 point per commit, 5 per merged pull request, and 2 per review on someone else's merged pull request."
+
+#: src/website/contributors/labels.ts
+msgid "The score uses the same weights as the ecosystem ranking: 1 point per commit, 5 per merged pull request, and 2 per review on someone else's merged pull request. Only public activity on payloadcms/payload is counted."
+msgstr "The score uses the same weights as the ecosystem ranking: 1 point per commit, 5 per merged pull request, and 2 per review on someone else's merged pull request. Only public activity on payloadcms/payload is counted."
 
 #. Placeholder of the color theme selector
 #: src/providers/Theme/ThemeSelector/index.tsx
