@@ -16,6 +16,7 @@ test.describe('Admin panel', () => {
     ]) {
       await expect(page.getByRole('heading', { level: 2, name: group })).toBeVisible()
     }
+    await expect(page.getByRole('link', { name: 'Post Sources', exact: true })).toBeVisible()
   })
 
   test('regular user sees only content, media and community they can submit', async ({ page }) => {

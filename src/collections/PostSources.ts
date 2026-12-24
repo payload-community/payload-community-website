@@ -4,8 +4,9 @@ import { adminOnly, anyone, isAdmin, noOne } from '@/access'
 
 const readOnlyForEveryone = { create: noOne, update: noOne }
 
-export const Sources: CollectionConfig<'sources'> = {
-  slug: 'sources',
+export const PostSources: CollectionConfig<'post-sources'> = {
+  slug: 'post-sources',
+  labels: { plural: 'Post Sources', singular: 'Post Source' },
   access: {
     create: adminOnly,
     delete: adminOnly,

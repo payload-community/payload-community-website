@@ -48,7 +48,8 @@ test.describe('Sync triggers', () => {
   test('the Sync now button is shown to admins only', async ({ page }) => {
     test.setTimeout(120_000)
     await login({ page, user: testUsers.admin })
-    await page.goto('/admin/collections/sources')
+    await page.goto('/admin/collections/post-sources')
+    await expect(page.getByRole('heading', { name: 'Post Sources' })).toBeVisible()
     const button = page.locator('.plc-sync-now').getByRole('button', { name: 'Sync now' })
     await button.click()
     await expect(page.locator('.payload-toast-container')).toContainText(
@@ -67,6 +68,7 @@ test.describe('Sync triggers', () => {
     await login({ page, user: testUsers.admin })
     await page.goto('/admin/sync')
     await expect(page.getByRole('heading', { name: 'Synchronization' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Post Sources' })).toBeVisible()
     await expect(page.locator('#nav-sync')).toBeVisible()
 
     await page.context().clearCookies()

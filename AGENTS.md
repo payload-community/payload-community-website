@@ -66,7 +66,7 @@ Available from M1 on (scripts defined in `package.json`):
 | `pnpm generate:types` | Regenerate `src/payload-types.ts` (the Stop hook runs this after schema changes) |
 | `pnpm generate:importmap` | Regenerate the admin import map |
 | `pnpm migrate` / `pnpm payload migrate:create <name>` | Apply migrations (via `src/cli`) / create one |
-| `pnpm seed` | Idempotent production seed (sources, pages, navigation) |
+| `pnpm seed` | Idempotent production seed (post sources, pages, navigation) |
 | `pnpm seed:dev` | Local sample data and users (never in production) |
 | `pnpm worker` | Run the jobs worker (`src/cli` via `tsx`; from M6 the image runs `node cli.mjs worker`) |
 | `pnpm i18n:extract` / `pnpm i18n:compile` | Lingui catalogs (`i18n:extract` runs in the Stop hook after website UI changes) |
@@ -84,7 +84,7 @@ docs/            README.md (index), getting-started.md, development.md, moderati
 src/
   access/        role and access helpers
   auth/          test login helper (`testLogin.ts`) and OAuth (`oauth/`)
-  collections/   Users, Sources, Posts, PostMedia, Media, Resources, Plugins, Builds, Pages
+  collections/   Users, PostSources, Posts, PostMedia, Media, Resources, Plugins, Builds, Pages
   moderation/    MAX_PENDING_SUBMISSIONS, shared hooks, moderation endpoint, admin view/components
   jobs/          Payload job tasks
   sync/          post adapters (payload-rest), plugin sync (GitHub, npm), sync endpoint and admin buttons

@@ -1,6 +1,6 @@
 import type { Payload } from 'payload'
 
-import type { Post, Source } from '@/payload-types'
+import type { Post, PostSource } from '@/payload-types'
 
 import { changedFields, SYNC_CONTEXT, updateSyncedEntry } from '../write'
 import { postSourceAdapters } from './adapters'
@@ -19,7 +19,7 @@ export type SourceSyncStats = {
 export type SourceSyncResult = SourceSyncStats & {
   error?: string
   source: string
-  status: NonNullable<Source['lastSyncStatus']>
+  status: NonNullable<PostSource['lastSyncStatus']>
 }
 
 export type SyncPostsOptions = {
@@ -40,7 +40,7 @@ const errorMessage = (err: unknown): string => (err instanceof Error ? err.messa
 
 async function upsertPost(
   payload: Payload,
-  source: Source,
+  source: PostSource,
   item: NormalizedPost,
   stats: SourceSyncStats,
   fetchImpl: typeof fetch,
@@ -112,7 +112,7 @@ const idOf = (value: unknown): string | null => {
 /** Imports one source through its adapter and records the result on the source (spec §11.1). */
 export async function syncSource(
   payload: Payload,
-  source: Source,
+  source: PostSource,
   fetchImpl: typeof fetch = fetch,
 ): Promise<SourceSyncResult> {
   const stats = emptyStats()
@@ -160,7 +160,7 @@ export async function syncSource(
   }
 
   await payload.update({
-    collection: 'sources',
+    collection: 'post-sources',
     context: SYNC_CONTEXT,
     data: {
       lastSyncedAt: new Date().toISOString(),
@@ -180,7 +180,7 @@ export async function syncPosts(
   options: SyncPostsOptions = {},
 ): Promise<SourceSyncResult[]> {
   const { docs: sources } = await payload.find({
-    collection: 'sources',
+    collection: 'post-sources',
     depth: 0,
     pagination: false,
     where: options.sourceId ? { id: { equals: options.sourceId } } : { enabled: { equals: true } },

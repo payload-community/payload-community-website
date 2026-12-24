@@ -33,11 +33,11 @@ Legend: ✔ allowed, ✘ denied, **own** = `createdBy == user.id`, **pub** = `_s
 | Pages | pub | pub | pub; update `community` | all | ✔ |
 | Header/Footer globals | read | read | read | update | ✔ |
 | Redirects | read (plugin default) | ✘ write | ✘ write | all | ✔ |
-| Sources | read | read | read | all | ✔ |
+| Post Sources | read | read | read | all | ✔ |
 | Users | create = registration only | self | read (no emails), self update | all | ✔ |
 | Jobs / manual sync trigger | ✘ | ✘ | ✘ | ✔ | `CRON_SECRET` |
 | Sync runs | ✘ | ✘ | ✘ | ✔ | ✔ |
 
-Admin-panel visibility (`admin.hidden`): Users, Sources, Sync runs, Jobs, Redirects, Header, Footer, Pages hidden for regular users; Users/Sources/Sync runs/Jobs/Redirects/Header/Footer hidden for moderators. Regular users see Posts, Resources, Plugins, Builds, Post Media, and their account.
+Admin-panel visibility (`admin.hidden`): Users, Post Sources, Sync runs, Jobs, Redirects, Header, Footer, Pages hidden for regular users; Users/Post Sources/Sync runs/Jobs/Redirects/Header/Footer hidden for moderators. Regular users see Posts, Resources, Plugins, Builds, Post Media, and their account.
 
 Website server code: public pages use the Local API with `draft: false`, `overrideAccess: false` and **no user** (anonymous access rules) — the website never shows drafts outside live preview.

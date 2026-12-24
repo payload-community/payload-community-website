@@ -3,7 +3,7 @@ import type { Payload } from 'payload'
 import sharp from 'sharp'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
-import type { Source, User } from '@/payload-types'
+import type { PostSource, User } from '@/payload-types'
 import type { GitHubClient, GitHubRepo } from '@/sync/plugins/github'
 import { syncPlugins } from '@/sync/plugins'
 import { syncSource } from '@/sync/posts'
@@ -12,7 +12,7 @@ import blogPage from '../fixtures/payload-blog-posts.json'
 import { resetTestDatabase, testUsers } from '../helpers/testDatabase'
 
 let payload: Payload
-let source: Source
+let source: PostSource
 let png: Buffer
 const users = {} as Record<keyof typeof testUsers, User>
 
@@ -35,7 +35,7 @@ beforeAll(async () => {
     })
     users[key] = docs[0]
   }
-  const { docs } = await payload.find({ collection: 'sources', limit: 1 })
+  const { docs } = await payload.find({ collection: 'post-sources', limit: 1 })
   source = docs[0]
   png = await sharp({
     create: { background: '#336699', channels: 3, height: 8, width: 8 },
@@ -80,7 +80,7 @@ describe('post sync', () => {
       fetchMock.mock.calls.filter(([url]) => !String(url).startsWith(source.endpoint)),
     ).toHaveLength(0)
 
-    const updated = await payload.findByID({ collection: 'sources', id: source.id })
+    const updated = await payload.findByID({ collection: 'post-sources', id: source.id })
     expect(updated.lastSyncStatus).toBe('success')
     expect(updated.lastSyncedAt).toBeTruthy()
   })
@@ -108,7 +108,7 @@ describe('post sync', () => {
       vi.fn(async () => json({}, 500)) as unknown as typeof fetch,
     )
     expect(result.status).toBe('failed')
-    const updated = await payload.findByID({ collection: 'sources', id: source.id })
+    const updated = await payload.findByID({ collection: 'post-sources', id: source.id })
     expect(updated.lastSyncStatus).toBe('failed')
     expect(updated.lastSyncError).toContain('HTTP 500')
   })

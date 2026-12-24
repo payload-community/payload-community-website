@@ -1,6 +1,6 @@
 import type { Payload } from 'payload'
 
-import type { PayloadJob, Source, SyncRun } from '@/payload-types'
+import type { PayloadJob, PostSource, SyncRun } from '@/payload-types'
 
 import { findOpenJobs, isRunnableOrActive, type SyncTaskSlug } from './queue'
 
@@ -59,9 +59,9 @@ export const loadSyncHistory = async (
   return { docs: result.docs, total: result.totalDocs }
 }
 
-export const loadSourcesForSync = async (payload: Payload): Promise<Source[]> => {
+export const loadPostSourcesForSync = async (payload: Payload): Promise<PostSource[]> => {
   const { docs } = await payload.find({
-    collection: 'sources',
+    collection: 'post-sources',
     depth: 0,
     overrideAccess: true,
     pagination: false,

@@ -6,7 +6,7 @@ Part of the [architecture](README.md). Section numbers are global across the arc
 
 ## 4. Collections
 
-All collections have `createdAt` / `updatedAt`. Admin groups: **Content** (Posts, Resources, Plugins, Builds), **Media** (Media, Post Media), **Website** (Pages, Header, Footer, Redirects), **Synchronization** (Sources, Sync runs, Contributors, Contribution repositories, Contributions, Organizations), **Administration** (Users, Jobs).
+All collections have `createdAt` / `updatedAt`. Admin groups: **Content** (Posts, Resources, Plugins, Builds), **Media** (Media, Post Media), **Website** (Pages, Header, Footer, Redirects), **Synchronization** (Post Sources, Sync runs, Contributors, Contribution repositories, Contributions, Organizations), **Administration** (Users, Jobs).
 
 **Unique-when-set fields** (`users.githubId`, `users.googleId`, `posts.url`, `post-media.originalUrl`, `plugins.fullName`) — [ADR-024](../decisions/0024-unique-optional-fields-partial-indexes.md):
 - The field config has `index: true` but **not** `unique: true`. Payload's `unique` on an optional field creates a *sparse* unique index (checked in `@payloadcms/db-mongodb` 3.90.2 `buildSchema`), and MongoDB sparse indexes still index explicit `null`, so two documents with a cleared value would collide.
@@ -68,7 +68,7 @@ Collection access:
 - **Populating**: relationships to users return only `name`, `avatarUrl` and `githubLogin` (`defaultPopulate`).
 - **Deletion** (self or admin): `beforeDelete` anonymizes **all** the user's content ([ADR-011](../decisions/0011-account-deletion-anonymizes-content.md)): `createdBy` → `null` on Posts/Resources/Plugins/Builds/Post Media, in every status; entries are shown as "Former member". Pending entries stay in the moderation queue; no author notifications are sent for anonymized entries. The latest version of each entry is cleared too (so the moderation queue shows no author); older versions keep the ID of the deleted user (no personal data beyond the ID).
 
-### 4.3 `sources`
+### 4.3 `post-sources`
 
 | Field | Type | Notes |
 |---|---|---|
@@ -94,7 +94,7 @@ Access: read anyone (no secrets; needed for source names on cards), create/updat
 | `slug` | `slugField()` (unique, index) | both | Imported: `{source slug}-{external slug}`; community: from title, editable. |
 | `origin` | select | both | Hook: `imported` when `req.context.system`, otherwise `community`. |
 | `date` | date, index | both | Imported: source `publishedOn`. Community: set to publish time on first approval (template `populatePublishedAt` adapted). |
-| `source` | relationship → sources | imported | Sync-owned. |
+| `source` | relationship → post-sources | imported | Sync-owned. |
 | `author` | text | imported | Sync-owned; "Firstname Lastname, …". |
 | `createdBy` | relationship → users | community | Hook. |
 | `populatedAuthor` | group (`id`, `name`, `avatarUrl`), virtual via `afterRead` | community | Template pattern: lets anonymous readers see the author name without reading `users`. Added to all moderated collections by `moderatedCollection` (`src/moderation/author.ts`, memoized per request). |
@@ -219,6 +219,6 @@ Self-service; no moderation. Max 3 memberships per user. Rating = sum of members
 
 ## 20. Seeding
 
-- `pnpm seed` (production, idempotent, run by the migrate Job): creates if missing — source "Payload blog"; pages `home`, `community`, `about`, `privacy` (published); `header` nav items and `footer` links **only when the global is empty**. Never updates an existing document. Uses `context: { system: true }`. The `site_name` migration is an exception for existing content: it replaces the previous public name "Payload CMS Community Portal" with "Payload Community" in `pages` and `posts` documents and their versions ([ADR-032](../decisions/0032-site-name.md)). The `nested_header_nav` migration is the header exception: it rewrites a previous default **flat** header (the original seven URLs, or those plus Contributors and Organizations) into the two-level menu; customized headers are left alone ([ADR-038](../decisions/0038-nested-header-nav.md)).
+- `pnpm seed` (production, idempotent, run by the migrate Job): creates if missing — post source "Payload blog"; pages `home`, `community`, `about`, `privacy` (published); `header` nav items and `footer` links **only when the global is empty**. Never updates an existing document. Uses `context: { system: true }`. The `site_name` migration is an exception for existing content: it replaces the previous public name "Payload CMS Community Portal" with "Payload Community" in `pages` and `posts` documents and their versions ([ADR-032](../decisions/0032-site-name.md)). The `nested_header_nav` migration is the header exception: it rewrites a previous default **flat** header (the original seven URLs, or those plus Contributors and Organizations) into the two-level menu; customized headers are left alone ([ADR-038](../decisions/0038-nested-header-nav.md)). The `rename_sources_to_post_sources` migration renames the MongoDB `sources` collection to `post-sources` and updates matching admin preference keys.
 - `pnpm seed:dev` (local only, refuses to run when `NODE_ENV=production`): runs `seed`, then creates sample users (`admin@example.com`, `moderator@example.com`, `user@example.com`, password `plc-dev-password`), sample posts/resources/plugins/builds in each moderation status (published, pending, rejected), an imported post and plugin, and a generated sample image in Post Media. Idempotent (looks entries up by email, title, URL or full name).
 - Test setup (`tests/helpers/testDatabase.ts`, used by `tests/e2e/global-setup.ts` and the Vitest integration tests): empties every collection of `plc_test` except `payload-migrations` (indexes stay), runs migrations and `seed`, creates the three test users and the website fixtures (`tests/helpers/websiteFixtures.ts`: published community and imported posts, resources, plugins and a build, plus one pending resource, authored by the admin so the regular user's pending slots stay free); S3 prefix `e2e/`. Sync tests use `tests/fixtures/payload-blog-posts.json` (trimmed live blog posts), a fake GitHub client and mocked `fetch` for npm and images.
