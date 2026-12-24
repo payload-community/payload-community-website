@@ -29,6 +29,7 @@
     "seed:dev": "pnpm cli seed-dev",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "test": "pnpm run test:unit && pnpm run test:e2e",
+    "test-login": "cross-env NODE_OPTIONS=--no-deprecation tsx src/cli/testLogin.ts",
     "test:e2e": "pnpm i18n:compile && cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
     "test:unit": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "typecheck": "pnpm i18n:compile && tsc --noEmit",

@@ -61,3 +61,13 @@ Sign-in methods (website and admin): GitHub, Google, email + password. Sign-up m
 - Rate limiting on `/api/users` (create), `/api/users/login`, `/forgot-password`, `/resend-activation`, OAuth endpoints — at the ingress, since Payload has none built in.
 - Relationships to users (`createdBy`, `moderatedBy`) populate only `name`, `avatarUrl` and `githubLogin` (`defaultPopulate`), never email or sessions.
 - Payload sessions (`useSessions`) store all sessions in an array on the user document; two logins of the same user at the same moment can drop one session (seen in parallel E2E tests). Harmless in practice (the user signs in again); E2E runs with one worker.
+
+### 12.5 Test login (manual and agent testing)
+Payload 3.90.2 has no impersonation API. `/test/login` is a developer helper that signs the browser in as any **verified, unlocked** user without a password, including OAuth and admin-created accounts ([ADR-041](../decisions/0041-test-login.md)).
+
+- Enabled only when `TEST_LOGIN=true` **and** `TEST_LOGIN_SECRET` is non-empty. Independent of `NODE_ENV`, so it works with `pnpm dev`, `pnpm start`, and the production image on a non-production cluster. Production leaves both unset; every `/test/login` request then returns 404.
+- The secret is required: query `secret`, header `X-Test-Login-Secret`, or the HttpOnly cookie `plc_test_login` set after a successful check. Compared with `timingSafeEqual`.
+- `GET /test/login?secret=…` lists users (up to 200). Listing buttons `POST` the email (same-origin `Origin` check). Bookmarkable `GET /test/login?secret=…&email=…&next=/account` signs in only when the secret is in the query or header of that request (cookie alone is not enough for GET).
+- Session mint reuses Payload’s public APIs: load the user with hidden fields, `checkLoginPermission`, refuse unverified accounts, `addSessionToUser`, `beforeLogin` / `afterLogin`, `getFieldsToSign`, `jwtSign` (sets `authVersion`), `generatePayloadCookie` → `payload-token`. `next` uses `websiteReturnPath` (relative path, default `/`; `/admin` is allowed).
+- The page is English-only, not in the site nav, `noindex`, and disallowed in `robots.txt`.
+- `pnpm test-login` prints a clickable URL with the secret. With no email it signs in as the first `ADMIN_EMAILS` address; `pnpm test-login user@example.com /account` selects another user and return path (`/` by default). Local CLI only; not part of the production `cli.mjs` bundle.

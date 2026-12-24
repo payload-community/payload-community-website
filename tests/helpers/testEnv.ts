@@ -24,6 +24,8 @@ export function applyTestEnv(): Record<string, string> {
     NEXT_PUBLIC_GA_MEASUREMENT_ID: E2E_GA_MEASUREMENT_ID,
     NEXT_PUBLIC_SERVER_URL: TEST_SERVER_URL,
     S3_KEY_PREFIX: 'e2e',
+    TEST_LOGIN: 'true',
+    TEST_LOGIN_SECRET: 'e2e-test-login-secret',
   }
 
   Object.assign(process.env, testEnv)

@@ -36,6 +36,8 @@ Replace `<tag>` with a release version, `dev`, or a `sha-<hash>` tag from [Relea
 
 `seed-dev` is for local DDEV only. The image sets `NODE_ENV=production`, and that command refuses to run.
 
+Do not set `TEST_LOGIN` or `TEST_LOGIN_SECRET` in production. A non-production cluster may set both to enable `/test/login` ([getting started](getting-started.md#database-seeding-and-accounts)).
+
 On Kubernetes the planned install/upgrade Job runs both steps in order: `node cli.mjs migrate && node cli.mjs seed`.
 
 ## Website and worker

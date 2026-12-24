@@ -63,6 +63,7 @@ All variables are documented in [`.env.example`](../.env.example). The most impo
 | `ADMIN_GITHUB_LOGINS` / `ADMIN_EMAILS` | Comma-separated; these users get the admin role when they sign in |
 | `LOG_LEVEL` | Payload logger level: `trace`, `debug`, `info` (default), `warn`, `error`, `fatal` |
 | `LOG_PRETTY` | Set to `true` locally to pretty-print Payload logs (colors and human-readable time). Leave empty in production so logs stay JSON. |
+| `TEST_LOGIN` / `TEST_LOGIN_SECRET` | Leave empty unless you need `/test/login`. Set `TEST_LOGIN=true` and a random secret to sign in as any verified user during manual testing. Never set these in production. Restart `pnpm dev` after changing them. |
 
 Never commit `.env`. When you add a variable, add it to `.env.example` with a comment as well.
 
@@ -84,6 +85,17 @@ Sample accounts from `pnpm seed:dev` (all with the password `plc-dev-password`):
 | `admin@example.com` | Admin |
 | `moderator@example.com` | Moderator |
 | `user@example.com` | Regular user |
+
+To sign in as any verified account without OAuth or a password (including users created through GitHub or Google), enable `TEST_LOGIN` and print a clickable URL:
+
+```bash
+pnpm test-login
+pnpm test-login user@example.com /account
+```
+
+With no email, `pnpm test-login` signs in as the first address in `ADMIN_EMAILS`.
+
+The route returns 404 when either variable is empty. See [§12.5](../spec/architecture/auth.md#125-test-login-manual-and-agent-testing).
 
 Payload's "create first user" screen is disabled. Outside local development, the first admins are the people listed in `ADMIN_GITHUB_LOGINS` / `ADMIN_EMAILS`: they get the admin role when they sign in.
 

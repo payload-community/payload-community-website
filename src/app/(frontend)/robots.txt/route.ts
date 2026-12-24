@@ -3,7 +3,7 @@ import { SITEMAP_PATHS } from '@/website/sitemap'
 
 export const dynamic = 'force-dynamic'
 
-const DISALLOW = ['/admin', '/api/', '/account', '/next/', '/sign-in', '/submit/']
+const DISALLOW = ['/admin', '/api/', '/account', '/next/', '/sign-in', '/submit/', '/test/']
 
 /** Rendered at request time so it uses the deployment's public URL. */
 export function GET() {

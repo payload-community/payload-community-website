@@ -94,7 +94,7 @@ Multi-stage `Dockerfile` (Node 24 alpine, `corepack` pnpm, `pnpm install --froze
     - `node cli.mjs worker` → long-running jobs worker (§9).
     - `node cli.mjs self-test` → imports the config, every task, the migrations and the production seed without connecting to the DB; run as a `RUN` step in the Dockerfile. `sharp` must resolve from the standalone `node_modules`.
   - No TypeScript sources, no Payload CLI, no full `node_modules`, no pnpm in the final stage. Target: well under 400 MB uncompressed. Measured 2026-11-25 without Docker (it is not installed in the web container): standalone directory 85 MB, `cli.mjs` 15 MB, plus `.next/static` and `public` copied on top of `node:24-alpine`. The owner records the `docker image inspect` size after `docker build` on the host.
-- Locally the same entry point runs through `tsx` (`pnpm migrate`, `pnpm seed`, `pnpm seed:dev`, `pnpm worker`; `seed-dev` is a local-only subcommand that refuses `NODE_ENV=production`); the Payload CLI (`pnpm payload migrate:create`, `generate:types`) stays a dev tool.
+- Locally the same entry point runs through `tsx` (`pnpm migrate`, `pnpm seed`, `pnpm seed:dev`, `pnpm worker`; `seed-dev` is a local-only subcommand that refuses `NODE_ENV=production`); the Payload CLI (`pnpm payload migrate:create`, `generate:types`) stays a dev tool. `pnpm test-login` is a separate local script that prints a `/test/login` URL; it is not bundled into `cli.mjs`.
 - Bundling note for M6: `payload-oauth2` 1.0.21 publishes ESM with extensionless relative imports, which plain Node cannot resolve (Next.js, `tsx` and Vitest with `server.deps.inline` can). `esbuild` must bundle it into `cli.mjs` instead of leaving it external.
 - `ARG APP_VERSION` → `ENV APP_VERSION` (OTel `service.version`).
 - Default `CMD ["node", "server.js"]`; the worker and the migrate Job override the command.
@@ -102,7 +102,7 @@ Multi-stage `Dockerfile` (Node 24 alpine, `corepack` pnpm, `pnpm install --froze
 
 ### 18.2 Runtime configuration (env)
 Existing: `DATABASE_URI`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`, `CRON_SECRET`, `GITHUB_TOKEN`, `GITHUB_CLIENT_ID/SECRET`, `GOOGLE_CLIENT_ID/SECRET`, `ADMIN_GITHUB_LOGINS`, `ADMIN_EMAILS`, `S3_*`, `SMTP_*`, `EMAIL_FROM_*`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `OTEL_*`.
-Added in M1/M2: `JOBS_AUTORUN` (default `true`), `LOG_LEVEL` (default `info`), `S3_KEY_PREFIX` (empty; `e2e` in tests). `LOG_PRETTY` (empty; set to `true` locally to pretty-print logs). `APP_VERSION` is set by the image build argument (empty in `.env` for local development). `DEPLOYMENT_ENVIRONMENT` is still planned with OpenTelemetry (mapped into `OTEL_RESOURCE_ATTRIBUTES`).
+Added in M1/M2: `JOBS_AUTORUN` (default `true`), `LOG_LEVEL` (default `info`), `S3_KEY_PREFIX` (empty; `e2e` in tests). `LOG_PRETTY` (empty; set to `true` locally to pretty-print logs). `APP_VERSION` is set by the image build argument (empty in `.env` for local development). `DEPLOYMENT_ENVIRONMENT` is still planned with OpenTelemetry (mapped into `OTEL_RESOURCE_ATTRIBUTES`). `TEST_LOGIN` / `TEST_LOGIN_SECRET` enable `/test/login` on local and **dev** deployments only; production leaves both unset ([ADR-041](../decisions/0041-test-login.md)).
 
 `NEXT_PUBLIC_*` are inlined at build time: the image is built per environment, or (preferred) GA ID and server URL are read at runtime on the server and passed to client components as props ([ADR-013](../decisions/0013-next-public-env-at-runtime.md)).
 

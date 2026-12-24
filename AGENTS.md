@@ -12,6 +12,7 @@ Guidance for AI agents and developers working in this repository. Read `spec/REA
 - Playwright browsers are installed; run headless (`DISPLAY=:0` exists for headed debugging).
 - Helm v4 is installed but there is **no cluster**: only `helm lint` / `helm template`. Never deploy.
 - `.env` holds real secrets: never overwrite it or print its values. Add new variables to `.env` with empty values and document them in `.env.example`. If a required value is empty, tell the user.
+- **Test login** (`/test/login`): signs the browser in as any verified user without OAuth or a password. Enabled only when `TEST_LOGIN=true` and `TEST_LOGIN_SECRET` are set. Run `pnpm test-login` (optional email and return path) and open the printed URL. Never print `TEST_LOGIN_SECRET` itself or dump `.env`. If either value is empty, ask the user to set them and restart `pnpm dev`. Details below.
 - Never edit files marked `#ddev-generated` in `.ddev/`. DDEV config is local only (`/.ddev` is gitignored); `.ddev/config.generic-app.yaml` (add-on) exposes Next.js port 3000 as `https://plc.ddev.site`.
 
 ## Engineering rules
@@ -36,6 +37,17 @@ Guidance for AI agents and developers working in this repository. Read `spec/REA
 - No secrets in client bundles; client components never read `process.env`.
 - After `git clone` or a pull that changes `apm.yml` / `.apm/` / `packages/lint-typecheck-hooks/`, run `apm install` so harness skills, instructions and the lint/typecheck Stop hook are deployed. Cursor and Grok Build load that hook through Claude third-party import (on by default).
 
+## Browser testing as a user
+
+Use this when a manual check or an agent browser session must be signed in as a specific account. Do not reset passwords or drive GitHub/Google OAuth unless the task is specifically about those flows.
+
+1. Confirm `TEST_LOGIN=true` and `TEST_LOGIN_SECRET` are set in `.env`. If they are empty, stop and ask the user to set them, then restart `pnpm dev`.
+2. Run `pnpm test-login` to sign in as the first `ADMIN_EMAILS` address, or `pnpm test-login user@example.com /account` for another user. Open the printed URL. Do not reconstruct the URL by reading the secret from `.env`.
+3. Seed accounts from `pnpm seed:dev`: `admin@example.com`, `moderator@example.com`, `user@example.com` (password `plc-dev-password` still works on `/sign-in`). `/test/login` also works for OAuth and invited users, who have no usable password.
+4. The helper is off in production (`/test/login` returns 404). Playwright E2E enables it on the test server automatically.
+
+See [`docs/getting-started.md`](docs/getting-started.md) and [§12.5](spec/architecture/auth.md#125-test-login-manual-and-agent-testing).
+
 ## Commands
 
 Available from M1 on (scripts defined in `package.json`):
@@ -50,6 +62,7 @@ Available from M1 on (scripts defined in `package.json`):
 | `pnpm test` | Vitest unit tests + Playwright E2E |
 | `pnpm test:unit` | Vitest only |
 | `pnpm test:e2e` | Playwright against `plc_test` |
+| `pnpm test-login` | Print a clickable `/test/login` URL (no args: first `ADMIN_EMAILS`; or `pnpm test-login user@example.com /account`) |
 | `pnpm generate:types` | Regenerate `src/payload-types.ts` (the Stop hook runs this after schema changes) |
 | `pnpm generate:importmap` | Regenerate the admin import map |
 | `pnpm migrate` / `pnpm payload migrate:create <name>` | Apply migrations (via `src/cli`) / create one |
@@ -70,7 +83,7 @@ spec/            README.md (index), BRIEF.md (read-only), bootstrap-prompt.md (r
 docs/            README.md (index), getting-started.md, development.md, moderation.md, sync.md; deployment.md, observability.md, runbooks/ (M6/M7)
 src/
   access/        role and access helpers
-  auth/oauth/    GitHub/Google user info + account linking (pure, unit-tested)
+  auth/          test login helper (`testLogin.ts`) and OAuth (`oauth/`)
   collections/   Users, Sources, Posts, PostMedia, Media, Resources, Plugins, Builds, Pages
   moderation/    MAX_PENDING_SUBMISSIONS, shared hooks, moderation endpoint, admin view/components
   jobs/          Payload job tasks

@@ -40,3 +40,4 @@ Vitest has no macro transform: keep pure helpers that unit tests import in macro
 
 - E2E tests for the website are in `tests/e2e/website.e2e.spec.ts` and read the fixtures from `tests/helpers/websiteFixtures.ts`.
 - The cookie banner hides itself from automated browsers; the consent test masks `navigator.webdriver`.
+- To open the site as a signed-in user during manual or agent browser checks, run `pnpm test-login` and open the printed URL ([getting started](getting-started.md#database-seeding-and-accounts), [ADR-041](../spec/decisions/0041-test-login.md)). Playwright sets `TEST_LOGIN` on its own server; a reused local `pnpm dev` needs the variables in `.env`.
