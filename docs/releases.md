@@ -34,7 +34,7 @@ In GitHub: Actions → Release → Run workflow, on `main`.
 | Version | Exact version, for example `0.2.0-alpha.0`. Overrides the increment. |
 | Dry run | Prints the bump and changelog. Does not commit, tag, or push an image. |
 
-The workflow repeats lint, catalog extract, and typecheck. It does not run `pnpm test`. `main` must allow the Actions token to push the release commit (a ruleset that blocks Actions pushes will fail the job).
+The workflow repeats lint, catalog extract, and typecheck. Pull request CI already ran `pnpm test` and the image build ([CI](ci.md)). `main` must allow the Actions token to push the release commit (a ruleset that blocks Actions pushes will fail the job).
 
 Preview the changelog locally with `pnpm release:dry`. That command does not publish.
 

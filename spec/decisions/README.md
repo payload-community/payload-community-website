@@ -75,3 +75,5 @@ ADR-001 to ADR-022 were written as a single log during M0 and keep their origina
 | [039](0039-develop-branch-container-images.md) | Container images for every `develop` commit | Proposed | 2026-12-23 |
 | [040](0040-immediate-sync-and-status.md) | Immediate Sync now, runner poll, and sync-run history | Proposed | 2026-12-24 |
 | [041](0041-test-login.md) | Test login helper for manual and agent testing | Proposed | 2026-12-24 |
+| [042](0042-pull-request-ci.md) | Pull request CI, required before merge | Proposed | 2026-12-24 |
+| [043](0043-ci-garage-instead-of-minio.md) | CI runs Garage instead of MinIO | Proposed | 2026-12-24 |

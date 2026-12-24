@@ -1,0 +1,165 @@
+# Pull request and branch checks. The `ci` job is the status to require before merge.
+# See docs/ci.md and ADR-042.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - develop
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CI: true
+  DATABASE_URI: mongodb://db:db@127.0.0.1:27017/plc?authSource=admin
+  PAYLOAD_SECRET: ci-payload-secret-not-for-production
+  CRON_SECRET: ci-cron-secret-not-for-production
+  PREVIEW_SECRET: ci-preview-secret-not-for-production
+  NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+  S3_ENDPOINT: http://127.0.0.1:3900
+  S3_REGION: garage
+  S3_BUCKET: garage
+  S3_ACCESS_KEY_ID: GKci0000000000000000000001
+  S3_SECRET_ACCESS_KEY: ci-garage-secret-not-for-production
+  S3_FORCE_PATH_STYLE: "true"
+  S3_PUBLIC_URL: http://garage.localhost:3902
+  SMTP_HOST: 127.0.0.1
+  SMTP_PORT: "1025"
+  SMTP_SECURE: "false"
+  EMAIL_FROM_ADDRESS: noreply@example.com
+  EMAIL_FROM_NAME: Payload Community
+  LOG_LEVEL: error
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm i18n:extract
+      - run: pnpm typecheck
+      - name: Refuse a dirty tree
+        run: git diff --exit-code
+      - run: pnpm build
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8
+        env:
+          MONGO_INITDB_ROOT_USERNAME: db
+          MONGO_INITDB_ROOT_PASSWORD: db
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet -u db -p db --authenticationDatabase admin --eval \"db.adminCommand('ping')\""
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - name: Start Garage
+        run: bash .github/scripts/start-garage.sh
+      - run: pnpm test:unit
+
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8
+        env:
+          MONGO_INITDB_ROOT_USERNAME: db
+          MONGO_INITDB_ROOT_PASSWORD: db
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet -u db -p db --authenticationDatabase admin --eval \"db.adminCommand('ping')\""
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
+      mailpit:
+        image: axllent/mailpit:latest
+        ports:
+          - 1025:1025
+          - 8025:8025
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Start Garage
+        run: bash .github/scripts/start-garage.sh
+
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: false
+          tags: payload-community:ci
+          build-args: APP_VERSION=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  ci:
+    name: ci
+    if: always()
+    needs: [checks, test, e2e, image]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every CI job
+        env:
+          CHECKS: ${{ needs.checks.result }}
+          TEST: ${{ needs.test.result }}
+          E2E: ${{ needs.e2e.result }}
+          IMAGE: ${{ needs.image.result }}
+        run: |
+          set -euo pipefail
+          echo "checks=${CHECKS} test=${TEST} e2e=${E2E} image=${IMAGE}"
+          test "${CHECKS}" = success
+          test "${TEST}" = success
+          test "${E2E}" = success
+          test "${IMAGE}" = success

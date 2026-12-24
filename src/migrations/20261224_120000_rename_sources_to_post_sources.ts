@@ -1,5 +1,8 @@
 import type { MigrateDownArgs, MigrateUpArgs, MongooseAdapter } from '@payloadcms/db-mongodb'
-import type { Db } from 'mongodb'
+
+// `mongodb` is a transitive dependency. pnpm does not hoist it, so the image build
+// cannot resolve `import type { Db } from 'mongodb'`.
+type Db = NonNullable<MongooseAdapter['connection']['db']>
 
 export const PREVIOUS_COLLECTION = 'sources'
 export const NEXT_COLLECTION = 'post-sources'
