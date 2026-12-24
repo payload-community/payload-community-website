@@ -108,6 +108,14 @@ export default async function OrganizationsPage({ searchParams }: Args) {
                         </dt>
                         <dd className="inline tabular-nums">{org.memberCount ?? 0}</dd>
                       </div>
+                      {org.githubOwnerType === 'Organization' && (
+                        <div>
+                          <dt className="inline text-muted-foreground">
+                            {i18n._(ORGANIZATIONS_COPY.contributors)}:{' '}
+                          </dt>
+                          <dd className="inline tabular-nums">{org.contributorCount ?? 0}</dd>
+                        </div>
+                      )}
                       <div>
                         <dt className="inline text-muted-foreground">
                           {i18n._(ORGANIZATIONS_COPY.rating)}:{' '}

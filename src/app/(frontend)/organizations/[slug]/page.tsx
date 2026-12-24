@@ -3,12 +3,13 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import React from 'react'
 
-import { PERIODS } from '@/contributors/score'
+import { DEFAULT_PERIOD_PARAM, PERIODS, periodFromParam } from '@/contributors/score'
 import { initLingui } from '@/lingui/server'
 import { JsonLd } from '@/website/JsonLd'
 import { pageMetadata } from '@/website/metadata'
 import {
   findOrganizationBySlug,
+  findOrganizationContributors,
   findOrganizationMembers,
 } from '@/website/contributors/data'
 import { ORGANIZATIONS_COPY, PERIOD_LABELS } from '@/website/contributors/labels'
@@ -54,7 +55,13 @@ export default async function OrganizationDetailPage({ params }: Args) {
   const org = await findOrganizationBySlug(slug)
   if (!org) notFound()
 
-  const memberships = await findOrganizationMembers(org.id)
+  const [memberships, contributions] = await Promise.all([
+    findOrganizationMembers(org.id),
+    org.githubOwnerType === 'Organization'
+      ? findOrganizationContributors(org.id, DEFAULT_PERIOD_PARAM)
+      : Promise.resolve([]),
+  ])
+  const periodKey = periodFromParam(DEFAULT_PERIOD_PARAM)
   const avatar = org.githubLogin
     ? `https://avatars.githubusercontent.com/${org.githubLogin}`
     : null
@@ -127,6 +134,58 @@ export default async function OrganizationDetailPage({ params }: Args) {
           })}
         </dl>
       </section>
+
+      {org.githubOwnerType === 'Organization' && (
+        <section className="mt-10">
+          <h2 className="text-xl font-semibold">
+            {i18n._(ORGANIZATIONS_COPY.contributors)} ({org.contributorCount ?? contributions.length})
+          </h2>
+          {contributions.length ? (
+            <ul className="mt-4 divide-y divide-border" data-testid="org-contributors">
+              {contributions.map((row) => {
+                const person = typeof row.contributor === 'object' ? row.contributor : null
+                if (!person) return null
+                return (
+                  <li className="flex items-center gap-3 py-3" key={person.id}>
+                    {person.avatarUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        alt=""
+                        className="size-8 rounded-full"
+                        height={32}
+                        src={person.avatarUrl}
+                        width={32}
+                      />
+                    ) : (
+                      <div className="size-8 rounded-full bg-muted" />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <a
+                        className="font-medium hover:underline"
+                        href={`https://github.com/${person.login}`}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        {person.login}
+                      </a>
+                    </div>
+                    <div className="text-sm tabular-nums text-muted-foreground">
+                      {i18n._(ORGANIZATIONS_COPY.rating)}:{' '}
+                      <span className="font-medium text-foreground">
+                        {row.totals?.[periodKey]?.score ?? 0}
+                      </span>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          ) : (
+            <p className="mt-4 text-sm text-muted-foreground">
+              {i18n._(ORGANIZATIONS_COPY.noContributors)}
+            </p>
+          )}
+        </section>
+      )}
 
       <section className="mt-10">
         <h2 className="text-xl font-semibold">

@@ -86,6 +86,23 @@ export const Plugins = moderatedCollection(
         label: 'GitHub and npm',
         fields: [
           { name: 'ownerAvatarUrl', type: 'text', ...syncField },
+          {
+            name: 'ownerLogin',
+            type: 'text',
+            ...syncField,
+            admin: { ...syncField.admin, description: 'GitHub owner login' },
+            hooks: { beforeValidate: [emptyToNull] },
+            index: true,
+          },
+          {
+            name: 'ownerType',
+            type: 'select',
+            ...syncField,
+            options: [
+              { label: 'Organization', value: 'Organization' },
+              { label: 'User', value: 'User' },
+            ],
+          },
           { name: 'topics', type: 'text', hasMany: true, index: true, ...syncField },
           { name: 'stars', type: 'number', index: true, ...syncField },
           { name: 'forks', type: 'number', ...syncField },

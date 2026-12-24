@@ -72,6 +72,8 @@ All calls use `@octokit/rest` with `GITHUB_TOKEN`, `@octokit/plugin-throttling` 
 | `html_url` | `repositoryUrl` (imported only) |
 | `homepage` | `homepage` (imported only) |
 | `owner.avatar_url` | `ownerAvatarUrl` |
+| `owner.login` | `ownerLogin` (lower-cased) |
+| `owner.type` | `ownerType` (`Organization` \| `User`) |
 | `topics` | `topics` |
 | `stargazers_count` | `stars` |
 | `forks_count` | `forks` |
@@ -87,7 +89,7 @@ All calls use `@octokit/rest` with `GITHUB_TOKEN`, `@octokit/plugin-throttling` 
 
 ### 11.5 Contributor sync (`syncContributors`) ([ADR-035](../decisions/0035-contribution-rating.md))
 
-Daily at 04:00 UTC on the `sync` queue. Builds the repository set from published non-fork plugins plus `payloadcms/payload` (core). Batched GraphQL fingerprints (50 aliases/query); only changed repositories fetch REST `stats/contributors` and GraphQL merged PRs (incremental via `search merged:>=`, full every 30 days or `{ full: true }`). PR and review authors are GitHub `Actor`s: the queries select `login` and `avatarUrl` on the interface and `databaseId` through inline fragments on `User`, `Bot`, `Organization` and `Mannequin`. Stores weekly buckets; recomputes period windows and organization ratings every run.
+Daily at 04:00 UTC on the `sync` queue. Builds the repository set from published non-fork plugins plus `payloadcms/payload` (core). Upserts portal organizations for GitHub Organization owners of those plugins ([ADR-044](../decisions/0044-github-organization-sync.md)); personal GitHub accounts are skipped. Missing plugin `ownerType` is filled with `GET /repos/{owner}/{repo}`. Batched GraphQL fingerprints (50 aliases/query); only changed repositories fetch REST `stats/contributors` and GraphQL merged PRs (incremental via `search merged:>=`, full every 30 days or `{ full: true }`). PR and review authors are GitHub `Actor`s: the queries select `login` and `avatarUrl` on the interface and `databaseId` through inline fragments on `User`, `Bot`, `Organization` and `Mannequin`. Stores weekly buckets; recomputes period windows, contributor organization links and organization ratings every run.
 
 ### 11.3 Sync writes and drafts
 

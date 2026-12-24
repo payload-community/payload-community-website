@@ -123,12 +123,13 @@ To add:
 
 ## F1 – Contributors and organizations
 
-Independent of M6/M7. Design: [ADR-035](decisions/0035-contribution-rating.md), [ADR-036](decisions/0036-organizations.md), [ADR-037](decisions/0037-contributor-privacy.md).
+Independent of M6/M7. Design: [ADR-035](decisions/0035-contribution-rating.md), [ADR-036](decisions/0036-organizations.md), [ADR-037](decisions/0037-contributor-privacy.md), [ADR-044](decisions/0044-github-organization-sync.md).
 
 - [x] Collections: `contributors`, `contribution-repositories`, `contributions`, `organizations`, `organization-members`
 - [x] `syncContributors` job (fingerprint change detection, incremental PR fetch, daily schedule, Sync now)
 - [x] Website: `/contributors`, `/contributors/core`, `/organizations`, `/organizations/[slug]` with period / project / org filters
 - [x] Self-service join / leave; max 3 memberships; organization ratings
+- [x] Auto-create GitHub organizations from plugin owners; repository-based ratings and contributor links ([ADR-044](decisions/0044-github-organization-sync.md))
 - [x] Navigation seed + migration, privacy paragraph, sitemaps
 - [x] Unit, integration and E2E tests; docs and changelog
 

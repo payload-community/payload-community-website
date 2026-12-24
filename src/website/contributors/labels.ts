@@ -32,13 +32,18 @@ export const CONTRIBUTORS_COPY = {
 }
 
 export const ORGANIZATIONS_COPY = {
+  contributors: msg({
+    comment: 'Heading for GitHub contributors on an organization page',
+    message: 'Contributors',
+  }),
   coreScore: msg({ comment: 'Secondary org rating from core contributions', message: 'Core' }),
   create: msg({ comment: 'Button to create an organization', message: 'Create organization' }),
-  description: msg`Companies and groups in the Payload community, ranked by the combined ecosystem contributions of their members.`,
+  description: msg`Companies and groups in the Payload community. GitHub organizations are ranked by contributions to their plugin repositories; community groups are ranked by their members.`,
   join: msg({ comment: 'Join organization button', message: 'Join' }),
   leave: msg({ comment: 'Leave organization button', message: 'Leave' }),
   limitReached: msg`You already belong to 3 organizations.`,
   members: msg({ comment: 'Member count label', message: 'Members' }),
+  noContributors: msg`No contributions to this organization's plugin repositories yet.`,
   rating: msg({ comment: 'Organization rating column', message: 'Rating' }),
   search: msg({ comment: 'Search field on organizations', message: 'Search organizations' }),
   signInToJoin: msg`Sign in to join`,

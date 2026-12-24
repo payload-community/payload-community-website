@@ -18,7 +18,13 @@ export const repoSchema = z.object({
   html_url: z.string(),
   license: z.object({ spdx_id: z.string().nullish() }).nullish(),
   name: z.string(),
-  owner: z.object({ avatar_url: z.string().nullish() }).nullish(),
+  owner: z
+    .object({
+      avatar_url: z.string().nullish(),
+      login: z.string().nullish(),
+      type: z.string().nullish(),
+    })
+    .nullish(),
   pushed_at: z.string().nullish(),
   stargazers_count: z.number(),
   topics: z.array(z.string()).nullish(),

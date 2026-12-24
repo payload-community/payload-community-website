@@ -13,6 +13,8 @@ Open items first, then resolved ones (kept for traceability). Product questions 
 | T12 | Pull requests had no CI, and merge did not wait for checks | Every pull request runs lint, typecheck, tests and an image build. Require the `ci` check on `develop` and `main` ([ADR-042](decisions/0042-pull-request-ci.md)). |
 | T10 | Sync now vs the next scheduled job | Pull a future, queued, or retrying job forward (`waitUntil` cleared) and start it. `alreadyQueued` only when a job is already processing ([ADR-040](decisions/0040-immediate-sync-and-status.md)). |
 | – | `/test/login` UI language | English-only HTML, no Lingui: it is a developer/agent testing tool, not a public website page ([ADR-041](decisions/0041-test-login.md)). | Keep as proposed. |
+| – | Auto-created GitHub organizations have no portal owner; claiming is not implemented. Moderators and admins edit name, description and website. | Keep as proposed ([ADR-044](decisions/0044-github-organization-sync.md)). |
+| – | Manual organizations without a GitHub Organization login keep the member-score rating. | Keep as proposed ([ADR-044](decisions/0044-github-organization-sync.md)). |
 
 ## Resolved (2026-12-24)
 

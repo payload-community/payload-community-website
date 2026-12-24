@@ -54,6 +54,17 @@ export const ContributionRepositories: CollectionConfig<'contribution-repositori
       relationTo: 'plugins',
     },
     {
+      name: 'organization',
+      type: 'relationship',
+      access: systemOnly,
+      admin: {
+        description: 'Portal organization for a GitHub Organization owner.',
+        readOnly: true,
+      },
+      index: true,
+      relationTo: 'organizations',
+    },
+    {
       name: 'excluded',
       type: 'checkbox',
       access: systemOnly,
