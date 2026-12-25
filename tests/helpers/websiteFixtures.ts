@@ -6,6 +6,7 @@ import { PAYLOAD_BLOG_SOURCE } from '../../src/seed/content'
 /** Website entries the E2E tests read; the admin is the author so the regular user's pending slots stay free. */
 export const fixtures = {
   build: { name: 'E2E build', slug: 'example-payload-e2e-build' },
+  example: { name: 'E2E example', slug: 'example-payload-e2e-example' },
   contributor: { githubId: '4242', login: 'e2e-contributor' },
   importedPlugin: {
     fullName: 'e2e-owner/payload-plugin-imported',
@@ -149,6 +150,20 @@ export async function createWebsiteFixtures(
       repositoryUrl: 'https://github.com/example/payload-e2e-build',
       slug: fixtures.build.slug,
       type: 'build',
+    },
+  })
+
+  await payload.create({
+    collection: 'projects',
+    context,
+    data: {
+      ...state('published'),
+      description: 'An example project for the E2E tests.',
+      name: fixtures.example.name,
+      origin: 'manual',
+      repositoryUrl: 'https://github.com/example/payload-e2e-example',
+      slug: fixtures.example.slug,
+      type: 'example',
     },
   })
 

@@ -1,8 +1,11 @@
 import type { Where } from 'payload'
 
+import type { ProjectType } from '@/collections/Projects'
+
 import {
   normalizeQuery,
   type NewsParams,
+  type ProjectTypeListingParams,
   type ProjectsParams,
   type ResourcesParams,
 } from './params'
@@ -44,12 +47,14 @@ export const resourcesQuery = (params: ResourcesParams): ListingQuery => ({
   ),
 })
 
-export const projectsQuery = (params: ProjectsParams): ListingQuery => ({
+export const projectsQuery = (
+  params: ProjectTypeListingParams & { type?: ProjectType | ProjectsParams['type'] },
+): ListingQuery => ({
   sort: params.sort === 'stars' ? ['-stars', 'name'] : ['-lastPushedAt', '-updatedAt'],
   where: and(
     search(params.q, ['name', 'description']),
     equals('topics', params.topic),
-    equals('type', params.type),
+    equals('type', params.type ?? null),
   ),
 })
 

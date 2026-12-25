@@ -6,7 +6,7 @@ import { emptyToNull } from '@/fields/hooks/emptyToNull'
 import { validateURL } from '@/fields/validateURL'
 import { moderatedCollection } from '@/moderation/collection'
 
-export const PROJECT_TYPES = ['plugin', 'build', 'demo'] as const
+export const PROJECT_TYPES = ['plugin', 'build', 'example'] as const
 export type ProjectType = (typeof PROJECT_TYPES)[number]
 
 /** `owner/repo` (lower-case) from a GitHub repository URL, or null. */
@@ -71,7 +71,7 @@ export const Projects = moderatedCollection(
         options: [
           { label: 'Plugin', value: 'plugin' },
           { label: 'Build', value: 'build' },
-          { label: 'Demo', value: 'demo' },
+          { label: 'Example', value: 'example' },
         ],
         required: true,
       },

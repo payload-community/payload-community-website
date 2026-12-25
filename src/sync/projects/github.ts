@@ -5,11 +5,11 @@ import type { ProjectType } from '@/collections/Projects'
 
 import { createOctokit, isNotFound, splitFullName } from '../github'
 
-/** Topic searches in type-priority order: plugin wins over build, build wins over demo. */
+/** Topic searches in type-priority order: plugin wins over build, build wins over example. */
 export const PROJECT_SEARCHES = [
   { query: 'topic:payload-plugin fork:true', type: 'plugin' },
   { query: 'topic:payload-build fork:true', type: 'build' },
-  { query: 'topic:payload-demo fork:true', type: 'demo' },
+  { query: 'topic:payload-example fork:true', type: 'example' },
 ] as const satisfies readonly { query: string; type: ProjectType }[]
 
 /** GitHub returns at most this many results per search (spec §11.2, T4). */

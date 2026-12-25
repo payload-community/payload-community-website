@@ -31,6 +31,7 @@ test.describe('Layout and consent', () => {
     await expect(nav.getByRole('link', { name: 'Resources' })).toHaveCount(0)
     await expect(nav.getByRole('link', { name: 'Builds' })).toHaveCount(0)
     await expect(nav.getByRole('link', { name: 'Plugins' })).toHaveCount(0)
+    await expect(nav.getByRole('link', { name: 'Examples' })).toHaveCount(0)
     await expect(nav.getByRole('link', { name: 'Contributors' })).toHaveCount(0)
     await nav.getByRole('link', { name: 'Marketplace' }).hover()
     await expect(page.getByRole('menuitem', { name: 'Organizations' })).toBeVisible()
@@ -38,6 +39,17 @@ test.describe('Layout and consent', () => {
     await expect(page.getByRole('menuitem', { name: 'Organizations' })).toHaveCount(0)
     await nav.getByRole('button', { name: 'Open Marketplace menu' }).click()
     await expect(page.getByRole('menuitem', { name: 'Organizations' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await nav.getByRole('link', { name: 'Projects' }).hover()
+    for (const label of ['Plugins', 'Builds', 'Examples']) {
+      await expect(page.getByRole('menuitem', { name: label })).toBeVisible()
+    }
+    await page.mouse.move(0, 0)
+    await expect(page.getByRole('menuitem', { name: 'Plugins' })).toHaveCount(0)
+    await nav.getByRole('button', { name: 'Open Projects menu' }).click()
+    for (const label of ['Plugins', 'Builds', 'Examples']) {
+      await expect(page.getByRole('menuitem', { name: label })).toBeVisible()
+    }
     await page.keyboard.press('Escape')
     await nav.getByRole('link', { name: 'Community' }).hover()
     for (const label of ['Contributors', 'Resources']) {
@@ -127,9 +139,23 @@ test.describe('Listings', () => {
     await expect(cards.first()).toContainText(fixtures.importedPlugin.name)
     await expect(cards.filter({ hasText: fixtures.plugin.name })).toHaveCount(1)
     await expect(cards.filter({ hasText: fixtures.build.name })).toHaveCount(1)
+    await expect(cards.filter({ hasText: fixtures.example.name })).toHaveCount(1)
     await expect(page.getByRole('link', { name: 'How projects are collected' })).toHaveAttribute(
       'href',
       '/about#how-projects-are-collected',
+    )
+    const typeCards = page.getByTestId('project-type-cards')
+    await expect(typeCards.getByRole('link', { name: 'Plugins' })).toHaveAttribute(
+      'href',
+      '/projects/plugins',
+    )
+    await expect(typeCards.getByRole('link', { name: 'Builds' })).toHaveAttribute(
+      'href',
+      '/projects/builds',
+    )
+    await expect(typeCards.getByRole('link', { name: 'Examples' })).toHaveAttribute(
+      'href',
+      '/projects/examples',
     )
 
     await page.getByLabel('Type').selectOption('build')
@@ -137,6 +163,36 @@ test.describe('Listings', () => {
     await page.waitForURL(/type=build/)
     await expect(page.getByTestId('project-card')).toHaveCount(1)
     await expect(page.getByTestId('project-card')).toContainText(fixtures.build.name)
+  })
+
+  test('project type pages list only that type and keep search in the URL', async ({ page }) => {
+    await page.goto('/projects/plugins')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Plugins')
+    await expect(page.getByText('Payload plugins found on GitHub and npm')).toBeVisible()
+    await expect(page.getByLabel('Type')).toHaveCount(0)
+    const plugins = page.getByTestId('project-card')
+    await expect(plugins.filter({ hasText: fixtures.plugin.name })).toHaveCount(1)
+    await expect(plugins.filter({ hasText: fixtures.build.name })).toHaveCount(0)
+    await expect(plugins.filter({ hasText: fixtures.example.name })).toHaveCount(0)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/projects\/plugins$/)
+
+    await page.goto('/projects/builds')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Builds')
+    await expect(page.getByTestId('project-card')).toHaveCount(1)
+    await expect(page.getByTestId('project-card')).toContainText(fixtures.build.name)
+
+    await page.goto('/projects/examples')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Examples')
+    await expect(page.getByText('Example Payload projects and starter apps')).toBeVisible()
+    await expect(page.getByTestId('project-card')).toHaveCount(1)
+    await expect(page.getByTestId('project-card')).toContainText(fixtures.example.name)
+
+    await page.getByLabel('Search examples').fill('does-not-exist')
+    await page.getByRole('button', { name: 'Apply' }).click()
+    await page.waitForURL(/\/projects\/examples\?q=does-not-exist/)
+    await expect(page.getByTestId('empty-state')).toBeVisible()
+    await page.getByRole('link', { name: 'Clear' }).click()
+    await page.waitForURL(/\/projects\/examples$/)
   })
 
   test('pages past the last one are not found', async ({ page }) => {

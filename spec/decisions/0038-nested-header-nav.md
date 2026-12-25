@@ -4,6 +4,7 @@
 - Proposed: 2026-12-23
 - Revised: 2026-12-24 — Plugins became Projects; Builds left the Community submenu ([ADR-046](0046-projects-collection.md)).
 - Revised: 2026-12-25 — Marketplace sits between News and Projects; Organizations moved to the Marketplace submenu ([ADR-048](0048-marketplace-section.md)).
+- Revised: 2026-12-25 — Projects submenu: Plugins, Builds, Examples ([ADR-049](0049-project-example-type-and-type-pages.md)).
 
 ## Context
 

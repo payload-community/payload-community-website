@@ -401,7 +401,7 @@ export interface Resource {
 export interface Project {
   id: string;
   name: string;
-  type: 'plugin' | 'build' | 'demo';
+  type: 'plugin' | 'build' | 'example';
   slug?: string | null;
   description: string;
   repositoryUrl?: string | null;
@@ -780,7 +780,7 @@ export interface CollectionListBlock {
   /**
    * Limit the list to one project type. Leave empty for every type.
    */
-  projectType?: ('plugin' | 'build' | 'demo') | null;
+  projectType?: ('plugin' | 'build' | 'example') | null;
   sort: 'latest' | 'stars';
   limit: number;
   link?: {
