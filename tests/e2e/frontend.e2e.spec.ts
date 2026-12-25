@@ -15,8 +15,8 @@ test.describe('Frontend', () => {
   test('about page explains the catalog and how lists are collected', async ({ page }) => {
     await page.goto('/about')
     await expect(page.getByRole('heading', { name: 'Why this portal exists' })).toBeVisible()
-    await expect(page.getByText('does not keep a catalog of community plugins')).toBeVisible()
-    await expect(page.locator('#how-plugins-are-collected')).toBeVisible()
+    await expect(page.getByText('does not keep a catalog of community projects')).toBeVisible()
+    await expect(page.locator('#how-projects-are-collected')).toBeVisible()
     await expect(page.locator('#how-contributions-are-rated')).toBeVisible()
     await expect(page.locator('#how-organizations-are-ranked')).toBeVisible()
   })

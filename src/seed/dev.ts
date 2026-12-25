@@ -162,9 +162,9 @@ export const seedDev = async (payload: Payload): Promise<SeedSummary> => {
     )
 
     const pluginName = `Sample manual plugin (${status})`
-    await ensure('plugins', `plugin:${status}`, { name: { equals: pluginName } }, () =>
+    await ensure('projects', `plugin:${status}`, { name: { equals: pluginName } }, () =>
       payload.create({
-        collection: 'plugins',
+        collection: 'projects',
         context,
         data: {
           ...moderationState(status, moderator),
@@ -173,36 +173,32 @@ export const seedDev = async (payload: Payload): Promise<SeedSummary> => {
           name: pluginName,
           npmPackage: `payload-plugin-sample-${status}`,
           origin: 'manual',
+          type: 'plugin',
         },
       }),
     )
 
     const buildName = `Sample build (${status})`
-    await ensure('builds', `build:${status}`, { name: { equals: buildName } }, () =>
+    await ensure('projects', `build:${status}`, { name: { equals: buildName } }, () =>
       payload.create({
-        collection: 'builds',
+        collection: 'projects',
         context,
         data: {
           ...moderationState(status, moderator),
-          basePayloadVersion: '3.90.2',
           createdBy: author,
           description: `A ${status} sample build.`,
-          includedChanges: [
-            { title: 'Sample fix', url: 'https://github.com/payloadcms/payload/pull/1' },
-          ],
           name: buildName,
-          origin: 'community',
+          origin: 'manual',
           repositoryUrl: `https://github.com/example/payload-build-${status}`,
-          slug: slugify(buildName) ?? '',
-          tags: ['sample'],
+          type: 'build',
         },
       }),
     )
   }
 
-  await ensure('plugins', 'plugin:imported', { fullName: { equals: 'payloadcms/payload' } }, () =>
+  await ensure('projects', 'plugin:imported', { fullName: { equals: 'payloadcms/payload' } }, () =>
     payload.create({
-      collection: 'plugins',
+      collection: 'projects',
       context,
       data: {
         ...moderationState('published', moderator),
@@ -214,6 +210,7 @@ export const seedDev = async (payload: Payload): Promise<SeedSummary> => {
         repositoryUrl: 'https://github.com/payloadcms/payload',
         stars: 42,
         topics: ['payload-plugin'],
+        type: 'plugin',
       },
     }),
   )

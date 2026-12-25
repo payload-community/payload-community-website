@@ -4,8 +4,8 @@ import sharp from 'sharp'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
 import type { PostSource, User } from '@/payload-types'
-import type { GitHubClient, GitHubRepo } from '@/sync/plugins/github'
-import { syncPlugins } from '@/sync/plugins'
+import type { GitHubClient, TypedGitHubRepo } from '@/sync/projects/github'
+import { syncProjects } from '@/sync/projects'
 import { syncSource } from '@/sync/posts'
 
 import blogPage from '../fixtures/payload-blog-posts.json'
@@ -114,8 +114,8 @@ describe('post sync', () => {
   })
 })
 
-describe('plugin sync', () => {
-  const repo = (name: string, overrides: Partial<GitHubRepo> = {}): GitHubRepo => ({
+describe('project sync', () => {
+  const repo = (name: string, overrides: Partial<TypedGitHubRepo> = {}): TypedGitHubRepo => ({
     archived: false,
     created_at: '2024-01-01T00:00:00Z',
     description: `${name} description`,
@@ -130,6 +130,7 @@ describe('plugin sync', () => {
     pushed_at: '2026-10-01T00:00:00Z',
     stargazers_count: 10,
     topics: ['payload-plugin'],
+    projectType: 'plugin',
     ...overrides,
   })
 
@@ -139,15 +140,15 @@ describe('plugin sync', () => {
       : json({ downloads: 42 }),
   ) as unknown as typeof fetch
 
-  const github = (repos: GitHubRepo[], incomplete = false): GitHubClient => ({
+  const github = (repos: TypedGitHubRepo[], incomplete = false): GitHubClient => ({
     getPackageJson: async (fullName) => ({ name: fullName.split('/')[1], version: '1.0.0' }),
     getRepo: async (fullName) => repos.find((r) => r.full_name === fullName) ?? null,
-    searchPluginRepos: async () => ({ incomplete, invalid: 0, repos, totalCount: repos.length }),
+    searchProjectRepos: async () => ({ incomplete, invalid: 0, repos, totalCount: repos.length }),
   })
 
-  const plugin = async (fullName: string) => {
+  const project = async (fullName: string) => {
     const { docs } = await payload.find({
-      collection: 'plugins',
+      collection: 'projects',
       draft: true,
       where: { fullName: { equals: fullName } },
     })
@@ -158,13 +159,13 @@ describe('plugin sync', () => {
   const later = () => (now = new Date(now.getTime() + 24 * 60 * 60 * 1000))
 
   it('imports repositories with npm data and skips small forks', async () => {
-    const result = await syncPlugins(payload, {
+    const result = await syncProjects(payload, {
       fetch: npmFetch,
       github: github([repo('alpha'), repo('fork', { fork: true, stargazers_count: 1 })]),
       now,
     })
     expect(result).toMatchObject({ created: 1, skipped: 1, status: 'success' })
-    expect(await plugin('owner/alpha')).toMatchObject({
+    expect(await project('owner/alpha')).toMatchObject({
       _status: 'published',
       hidden: false,
       npmLatestVersion: '1.2.3',
@@ -172,12 +173,29 @@ describe('plugin sync', () => {
       npmWeeklyDownloads: 42,
       origin: 'imported',
       stars: 10,
+      type: 'plugin',
     })
   })
 
-  it('only refreshes GitHub and npm fields of manual plugins', async () => {
+  it('assigns type from the GitHub topic search', async () => {
+    later()
+    const result = await syncProjects(payload, {
+      fetch: npmFetch,
+      github: github([
+        repo('alpha'),
+        repo('custom-build', { projectType: 'build', topics: ['payload-build'] }),
+        repo('showcase', { projectType: 'demo', topics: ['payload-demo'] }),
+      ]),
+      now,
+    })
+    expect(result.created).toBe(2)
+    expect(await project('owner/custom-build')).toMatchObject({ type: 'build' })
+    expect(await project('owner/showcase')).toMatchObject({ type: 'demo' })
+  })
+
+  it('only refreshes GitHub and npm fields of manual projects', async () => {
     const manual = await payload.create({
-      collection: 'plugins',
+      collection: 'projects',
       data: {
         _status: 'published',
         description: 'Written by a person',
@@ -191,12 +209,17 @@ describe('plugin sync', () => {
     expect(manual.origin).not.toBe('imported')
 
     later()
-    await syncPlugins(payload, {
+    await syncProjects(payload, {
       fetch: npmFetch,
-      github: github([repo('alpha'), repo('beta', { stargazers_count: 99 })]),
+      github: github([
+        repo('alpha'),
+        repo('beta', { stargazers_count: 99 }),
+        repo('custom-build', { projectType: 'build', topics: ['payload-build'] }),
+        repo('showcase', { projectType: 'demo', topics: ['payload-demo'] }),
+      ]),
       now,
     })
-    expect(await plugin('owner/beta')).toMatchObject({
+    expect(await project('owner/beta')).toMatchObject({
       description: 'Written by a person',
       name: 'Manual beta',
       npmLatestVersion: '1.2.3',
@@ -206,10 +229,10 @@ describe('plugin sync', () => {
     })
   })
 
-  it('keeps pending edits of manual plugins as drafts while updating counters', async () => {
-    const beta = await plugin('owner/beta')
+  it('keeps pending edits of manual projects as drafts while updating counters', async () => {
+    const beta = await project('owner/beta')
     await payload.update({
-      collection: 'plugins',
+      collection: 'projects',
       data: { description: 'Pending edit' },
       draft: true,
       id: beta.id,
@@ -218,52 +241,66 @@ describe('plugin sync', () => {
     })
 
     later()
-    await syncPlugins(payload, {
+    await syncProjects(payload, {
       fetch: npmFetch,
-      github: github([repo('alpha'), repo('beta', { stargazers_count: 50 })]),
+      github: github([
+        repo('alpha'),
+        repo('beta', { stargazers_count: 50 }),
+        repo('custom-build', { projectType: 'build', topics: ['payload-build'] }),
+        repo('showcase', { projectType: 'demo', topics: ['payload-demo'] }),
+      ]),
       now,
     })
-    const latest = await plugin('owner/beta')
+    const latest = await project('owner/beta')
     expect(latest).toMatchObject({ _status: 'draft', description: 'Pending edit', stars: 50 })
-    const live = await payload.findByID({ collection: 'plugins', id: beta.id })
+    const live = await payload.findByID({ collection: 'projects', id: beta.id })
     expect(live).toMatchObject({ description: 'Written by a person', stars: 50 })
   })
 
-  it('hides imported plugins that disappear, unless the search is incomplete', async () => {
+  it('hides imported projects that disappear, unless the search is incomplete', async () => {
     later()
-    const incomplete = await syncPlugins(payload, {
+    const incomplete = await syncProjects(payload, {
       fetch: npmFetch,
       github: github([repo('beta')], true),
       now,
     })
     expect(incomplete).toMatchObject({ hidden: 0, incomplete: true, status: 'partial' })
-    expect((await plugin('owner/alpha')).hidden).toBe(false)
+    expect((await project('owner/alpha')).hidden).toBe(false)
 
     later()
-    const complete = await syncPlugins(payload, {
+    const complete = await syncProjects(payload, {
       fetch: npmFetch,
-      github: github([repo('beta')]),
+      github: github([
+        repo('beta'),
+        repo('custom-build', { projectType: 'build', topics: ['payload-build'] }),
+        repo('showcase', { projectType: 'demo', topics: ['payload-demo'] }),
+      ]),
       now,
     })
     expect(complete.hidden).toBe(1)
-    expect((await plugin('owner/alpha')).hidden).toBe(true)
+    expect((await project('owner/alpha')).hidden).toBe(true)
 
     later()
-    const back = await syncPlugins(payload, {
+    const back = await syncProjects(payload, {
       fetch: npmFetch,
-      github: github([repo('alpha'), repo('beta')]),
+      github: github([
+        repo('alpha'),
+        repo('beta'),
+        repo('custom-build', { projectType: 'build', topics: ['payload-build'] }),
+        repo('showcase', { projectType: 'demo', topics: ['payload-demo'] }),
+      ]),
       now,
     })
     expect(back.unhidden).toBe(1)
-    expect((await plugin('owner/alpha')).hidden).toBe(false)
+    expect((await project('owner/alpha')).hidden).toBe(false)
   })
 
   it('fails when the GitHub search fails', async () => {
-    const result = await syncPlugins(payload, {
+    const result = await syncProjects(payload, {
       fetch: npmFetch,
       github: {
         ...github([]),
-        searchPluginRepos: async () => {
+        searchProjectRepos: async () => {
           throw new Error('rate limited')
         },
       },

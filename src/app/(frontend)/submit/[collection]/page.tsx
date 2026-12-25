@@ -3,11 +3,11 @@ import { notFound, redirect } from 'next/navigation'
 import { isModeratedCollection } from '@/moderation/config'
 import { getCurrentUser } from '@/website/auth/session'
 
-const SUBMITTABLE = new Set(['posts', 'resources', 'plugins', 'builds', 'organizations'])
+const SUBMITTABLE = new Set(['posts', 'resources', 'projects', 'organizations'])
 
 type Args = { params: Promise<{ collection: string }> }
 
-/** `/submit/{posts,resources,plugins,builds,organizations}` → the admin create view. */
+/** `/submit/{posts,resources,projects,organizations}` → the admin create view. */
 export default async function SubmitPage({ params }: Args) {
   const { collection } = await params
   if (!SUBMITTABLE.has(collection)) notFound()

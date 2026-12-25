@@ -24,6 +24,9 @@ export async function resetTestDatabase(payload: Payload): Promise<void> {
     throw new Error('resetTestDatabase only runs against the plc_test database')
   }
 
+  // Apply renames first so leftover `plugins` / `builds` collections become the current models.
+  await payload.db.migrate({ migrations: migrations as unknown as Migration[] })
+
   const db = payload.db as unknown as MongooseAdapter
   const models = [
     ...Object.entries(db.collections)
@@ -34,7 +37,6 @@ export async function resetTestDatabase(payload: Payload): Promise<void> {
   ]
   await Promise.all(models.map((model) => model.deleteMany({})))
 
-  await payload.db.migrate({ migrations: migrations as unknown as Migration[] })
   await seed(payload)
 
   const userIds: string[] = []

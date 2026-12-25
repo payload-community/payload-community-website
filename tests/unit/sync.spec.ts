@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest'
 
-import type { GitHubRepo } from '@/sync/plugins/github'
-import { fetchNpmInfo, packageNameFrom } from '@/sync/plugins/npm'
-import { githubFields, importedFields, keepRepo } from '@/sync/plugins/mapper'
+import type { GitHubRepo } from '@/sync/projects/github'
+import { fetchNpmInfo, packageNameFrom } from '@/sync/projects/npm'
+import { githubFields, importedFields, keepRepo } from '@/sync/projects/mapper'
 import {
   excerptToSummary,
   mapPayloadBlogPost,

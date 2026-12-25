@@ -27,7 +27,7 @@ export const SyncRuns: CollectionConfig<'sync-runs'> = {
       admin: { readOnly: true },
       options: [
         { label: 'Posts', value: 'syncPosts' },
-        { label: 'Plugins', value: 'syncPlugins' },
+        { label: 'Projects', value: 'syncProjects' },
         { label: 'Contributors', value: 'syncContributors' },
       ],
       required: true,

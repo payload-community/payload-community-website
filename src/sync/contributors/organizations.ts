@@ -1,11 +1,11 @@
 import type { Payload } from 'payload'
 import { slugify } from 'payload/shared'
 
-import type { Organization, Plugin } from '@/payload-types'
+import type { Organization, Project } from '@/payload-types'
 
 import { SYNC_CONTEXT, changedFields, updateSyncedEntry } from '../write'
-import { createGitHubClient, type GitHubClient } from '../plugins/github'
-import { githubFields } from '../plugins/mapper'
+import { createGitHubClient, type GitHubClient } from '../projects/github'
+import { githubFields } from '../projects/mapper'
 
 const ownerLoginFromFullName = (fullName: string | null | undefined): string | null => {
   if (!fullName) return null
@@ -13,9 +13,9 @@ const ownerLoginFromFullName = (fullName: string | null | undefined): string | n
   return owner || null
 }
 
-async function publishedPlugins(payload: Payload): Promise<Plugin[]> {
+async function publishedProjects(payload: Payload): Promise<Project[]> {
   const { docs } = await payload.find({
-    collection: 'plugins',
+    collection: 'projects',
     depth: 0,
     draft: false,
     overrideAccess: true,
@@ -29,42 +29,42 @@ async function publishedPlugins(payload: Payload): Promise<Plugin[]> {
       ],
     },
   })
-  return docs as Plugin[]
+  return docs as Project[]
 }
 
 async function backfillOwnerFields(
   payload: Payload,
-  plugins: Plugin[],
+  projects: Project[],
   github: GitHubClient,
-): Promise<Plugin[]> {
-  const next: Plugin[] = []
-  for (const plugin of plugins) {
-    if (plugin.ownerType && plugin.ownerLogin) {
-      next.push(plugin)
+): Promise<Project[]> {
+  const next: Project[] = []
+  for (const project of projects) {
+    if (project.ownerType && project.ownerLogin) {
+      next.push(project)
       continue
     }
-    if (!plugin.fullName) {
-      next.push(plugin)
+    if (!project.fullName) {
+      next.push(project)
       continue
     }
     try {
-      const repo = await github.getRepo(plugin.fullName)
+      const repo = await github.getRepo(project.fullName)
       if (!repo) {
-        next.push(plugin)
+        next.push(project)
         continue
       }
       const fields = githubFields(repo)
-      await updateSyncedEntry(payload, 'plugins', plugin.id, {
+      await updateSyncedEntry(payload, 'projects', project.id, {
         ownerLogin: fields.ownerLogin,
         ownerType: fields.ownerType,
       })
-      next.push({ ...plugin, ownerLogin: fields.ownerLogin, ownerType: fields.ownerType })
+      next.push({ ...project, ownerLogin: fields.ownerLogin, ownerType: fields.ownerType })
     } catch (err) {
       payload.logger.error(
-        { err: err instanceof Error ? err.message : String(err), fullName: plugin.fullName },
+        { err: err instanceof Error ? err.message : String(err), fullName: project.fullName },
         'sync contributors: owner type lookup failed',
       )
-      next.push(plugin)
+      next.push(project)
     }
   }
   return next
@@ -111,18 +111,18 @@ async function upsertImportedOrganization(
 }
 
 /**
- * Create or refresh portal organizations for GitHub Organization owners of published plugins.
+ * Create or refresh portal organizations for GitHub Organization owners of published projects.
  * Returns a map of lower-case GitHub login → organization id.
  */
 export async function syncGitHubOrganizations(
   payload: Payload,
   github: GitHubClient = createGitHubClient(process.env.GITHUB_TOKEN, payload.logger),
 ): Promise<Map<string, string>> {
-  const plugins = await backfillOwnerFields(payload, await publishedPlugins(payload), github)
+  const projects = await backfillOwnerFields(payload, await publishedProjects(payload), github)
   const logins = new Set<string>()
-  for (const plugin of plugins) {
-    if (plugin.ownerType !== 'Organization') continue
-    const login = (plugin.ownerLogin || ownerLoginFromFullName(plugin.fullName))?.toLowerCase()
+  for (const project of projects) {
+    if (project.ownerType !== 'Organization') continue
+    const login = (project.ownerLogin || ownerLoginFromFullName(project.fullName))?.toLowerCase()
     if (login) logins.add(login)
   }
 
@@ -162,11 +162,11 @@ export async function syncGitHubOrganizations(
   return idByLogin
 }
 
-export const organizationIdForPlugin = (
-  plugin: Pick<Plugin, 'fullName' | 'ownerLogin' | 'ownerType'> | null | undefined,
+export const organizationIdForProject = (
+  project: Pick<Project, 'fullName' | 'ownerLogin' | 'ownerType'> | null | undefined,
   orgIds: Map<string, string>,
 ): string | null => {
-  if (!plugin || plugin.ownerType !== 'Organization') return null
-  const login = (plugin.ownerLogin || ownerLoginFromFullName(plugin.fullName))?.toLowerCase()
+  if (!project || project.ownerType !== 'Organization') return null
+  const login = (project.ownerLogin || ownerLoginFromFullName(project.fullName))?.toLowerCase()
   return login ? (orgIds.get(login) ?? null) : null
 }

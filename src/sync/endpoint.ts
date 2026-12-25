@@ -9,7 +9,7 @@ import { recoverJobsOnInit, releaseOrphanedJobs } from '@/jobs/recover'
 
 import { queueOrAdvanceSync, SYNC_TASKS } from './queue'
 
-const paramsSchema = z.object({ task: z.enum(['contributors', 'plugins', 'posts']) })
+const paramsSchema = z.object({ task: z.enum(['contributors', 'posts', 'projects']) })
 const bodySchema = z
   .object({
     full: z.boolean().optional(),
@@ -47,7 +47,7 @@ const kickJob = (req: Parameters<Endpoint['handler']>[0], jobId: number | string
 }
 
 /**
- * `POST /api/sync/:task` (`posts` | `plugins` | `contributors`, spec §9): admins or
+ * `POST /api/sync/:task` (`posts` | `projects` | `contributors`, spec §9): admins or
  * `Authorization: Bearer CRON_SECRET`. Makes the task runnable now; the worker or
  * this process (when `JOBS_AUTORUN` is on) executes it.
  */

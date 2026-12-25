@@ -102,13 +102,13 @@ src/
   access/            roles & access helpers
   auth/oauth/        github.ts, google.ts, resolveOAuthAccount.ts (pure, unit-tested)
   auth/              connectIntent.ts (signed cookie for connecting a provider from /account)
-  collections/       Users, PostSources, SyncRuns, Posts, PostMedia, Media, Resources, Plugins, Builds, Pages, Contributors, ContributionRepositories, Contributions, Organizations, OrganizationMembers
+  collections/       Users, PostSources, SyncRuns, Posts, PostMedia, Media, Resources, Projects, Pages, Contributors, ContributionRepositories, Contributions, Organizations, OrganizationMembers
   contributors/      score.ts, fields.ts, links.ts, ratings.ts, limit.ts, populateUser.ts
   moderation/        config.ts (MAX_PENDING_SUBMISSIONS), hooks, endpoint, admin components
-  jobs/              tasks (syncPosts, syncPlugins, syncContributors, sendInvitation, sendEmail), access.ts (CRON_SECRET check)
+  jobs/              tasks (syncPosts, syncProjects, syncContributors, sendInvitation, sendEmail), access.ts (CRON_SECRET check)
   sync/              github.ts (shared Octokit), write.ts, queue.ts, runs.ts, endpoint.ts (POST /api/sync/:task), components/ (Sync now buttons, /admin/sync)
   sync/posts/        types.ts, adapters/ (index.ts registry, payloadRest.ts), images.ts, index.ts (syncPosts)
-  sync/plugins/      github.ts, npm.ts, mapper.ts, index.ts (syncPlugins)
+  sync/projects/     github.ts, npm.ts, mapper.ts, index.ts (syncProjects)
   sync/contributors/ github.ts, aggregate.ts, organizations.ts, index.ts (syncContributors)
   email/             templates/*.tsx, messages.ts, render.ts
   otel/              sdk.ts, metrics.ts, withSpan.ts (M6)

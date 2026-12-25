@@ -6,6 +6,9 @@ import { emptyToNull } from '@/fields/hooks/emptyToNull'
 import { validateURL } from '@/fields/validateURL'
 import { moderatedCollection } from '@/moderation/collection'
 
+export const PROJECT_TYPES = ['plugin', 'build', 'demo'] as const
+export type ProjectType = (typeof PROJECT_TYPES)[number]
+
 /** `owner/repo` (lower-case) from a GitHub repository URL, or null. */
 export const githubFullName = (url: string | null | undefined): string | null => {
   if (!url) return null
@@ -20,7 +23,7 @@ export const githubFullName = (url: string | null | undefined): string | null =>
   }
 }
 
-/** Slugs never change after creation, so plugin URLs stay stable. */
+/** Slugs never change after creation, so project URLs stay stable. */
 const slugOnCreate: FieldHook = ({ data, operation, value }) => {
   if (operation !== 'create' || value) return value
   const fullName = data?.fullName || githubFullName(data?.repositoryUrl)
@@ -39,7 +42,7 @@ const requireRepositoryOrPackage: CollectionBeforeValidateHook = ({ data, origin
   if (merged.origin === 'imported' || merged._status !== 'published') return data
   if (!merged.repositoryUrl && !merged.npmPackage) {
     throw new ValidationError({
-      collection: 'plugins',
+      collection: 'projects',
       errors: [{ message: 'Add a repository URL or an npm package.', path: 'repositoryUrl' }],
     })
   }
@@ -48,17 +51,30 @@ const requireRepositoryOrPackage: CollectionBeforeValidateHook = ({ data, origin
 
 const syncField = { access: syncFieldAccess, admin: { position: 'sidebar' as const } }
 
-export const Plugins = moderatedCollection(
+export const Projects = moderatedCollection(
   {
-    slug: 'plugins',
+    slug: 'projects',
+    labels: { plural: 'Projects', singular: 'Project' },
     admin: {
-      components: { beforeListTable: ['@/sync/components/SyncNow#SyncPluginsNow'] },
-      defaultColumns: ['name', 'fullName', 'stars', 'origin', 'hidden', 'moderation.status'],
+      components: { beforeListTable: ['@/sync/components/SyncNow#SyncProjectsNow'] },
+      defaultColumns: ['name', 'type', 'fullName', 'stars', 'origin', 'hidden', 'moderation.status'],
       useAsTitle: 'name',
     },
     defaultSort: '-stars',
     fields: [
       { name: 'name', type: 'text', required: true },
+      {
+        name: 'type',
+        type: 'select',
+        defaultValue: 'plugin',
+        index: true,
+        options: [
+          { label: 'Plugin', value: 'plugin' },
+          { label: 'Build', value: 'build' },
+          { label: 'Demo', value: 'demo' },
+        ],
+        required: true,
+      },
       {
         name: 'slug',
         type: 'text',

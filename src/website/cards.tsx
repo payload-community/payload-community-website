@@ -5,11 +5,11 @@ import React from 'react'
 
 import { Media } from '@/components/Media'
 import { Badge } from '@/components/ui/badge'
-import type { Build, Plugin, Post, Resource } from '@/payload-types'
+import type { Post, Project, Resource } from '@/payload-types'
 import { cn } from '@/utilities/ui'
 
 import { formatCompactNumber, formatDate, hostOf } from './format'
-import { useResourceTypeLabel } from './labels'
+import { useProjectTypeLabel, useResourceTypeLabel } from './labels'
 
 const CardShell: React.FC<{
   children: React.ReactNode
@@ -160,19 +160,19 @@ export const ResourceCard: React.FC<{ resource: Resource }> = ({ resource }) => 
   )
 }
 
-export const PluginStats: React.FC<{ plugin: Plugin; showForks?: boolean }> = ({
-  plugin,
+export const ProjectStats: React.FC<{ project: Project; showForks?: boolean }> = ({
+  project,
   showForks,
 }) => {
   const { i18n } = useLingui()
-  const stars = plugin.stars ?? 0
-  const forks = plugin.forks ?? 0
-  const downloads = plugin.npmWeeklyDownloads
+  const stars = project.stars ?? 0
+  const forks = project.forks ?? 0
+  const downloads = project.npmWeeklyDownloads
   const weeklyDownloads = downloads != null ? formatCompactNumber(i18n.locale, downloads) : null
 
   return (
     <>
-      {plugin.stars != null && (
+      {project.stars != null && (
         <span className="inline-flex items-center gap-1">
           <Star aria-hidden className="size-4" />
           <span aria-hidden>{formatCompactNumber(i18n.locale, stars)}</span>
@@ -181,7 +181,7 @@ export const PluginStats: React.FC<{ plugin: Plugin; showForks?: boolean }> = ({
           </span>
         </span>
       )}
-      {showForks && plugin.forks != null && (
+      {showForks && project.forks != null && (
         <span className="inline-flex items-center gap-1">
           <GitFork aria-hidden className="size-4" />
           <span aria-hidden>{formatCompactNumber(i18n.locale, forks)}</span>
@@ -207,67 +207,43 @@ export const PluginStats: React.FC<{ plugin: Plugin; showForks?: boolean }> = ({
           </span>
         </span>
       )}
-      {plugin.npmLatestVersion && <span>v{plugin.npmLatestVersion}</span>}
+      {project.npmLatestVersion && <span>v{project.npmLatestVersion}</span>}
     </>
   )
 }
 
-export const PluginCard: React.FC<{ plugin: Plugin }> = ({ plugin }) => {
+export const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
   const { i18n } = useLingui()
-  const created = formatDate(i18n.locale, plugin.githubCreatedAt ?? plugin.createdAt)
-  const updated = formatDate(i18n.locale, plugin.lastPushedAt ?? plugin.updatedAt)
+  const typeLabel = useProjectTypeLabel(project.type)
+  const created = formatDate(i18n.locale, project.githubCreatedAt ?? project.createdAt)
+  const updated = formatDate(i18n.locale, project.lastPushedAt ?? project.updatedAt)
 
   return (
-    <CardShell testId="plugin-card">
-      <CardTitle href={`/plugins/${plugin.slug}`}>{plugin.name}</CardTitle>
-      {plugin.fullName && <p className="-mt-2 text-sm text-muted-foreground">{plugin.fullName}</p>}
-      <p className="line-clamp-3 text-sm">{plugin.description}</p>
-      <TagList tags={plugin.topics} />
+    <CardShell testId="project-card">
+      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+        <Badge variant="outline">{typeLabel}</Badge>
+        {project.fullName && <span>{project.fullName}</span>}
+      </div>
+      <CardTitle href={`/projects/${project.slug}`}>{project.name}</CardTitle>
+      <p className="line-clamp-3 text-sm">{project.description}</p>
+      <TagList tags={project.topics} />
       <Meta>
-        <PluginStats plugin={plugin} />
+        <ProjectStats project={project} />
       </Meta>
       <div className="flex flex-wrap gap-x-4 text-xs text-muted-foreground">
         {created && (
           <span>
-            <Trans comment="Plugin card: when the plugin was created">Created {created}</Trans>
+            <Trans comment="Project card: when the project was created">Created {created}</Trans>
           </span>
         )}
         {updated && (
           <span>
-            <Trans comment="Plugin card: when the plugin's code was last updated">
+            <Trans comment="Project card: when the project's code was last updated">
               Updated {updated}
             </Trans>
           </span>
         )}
       </div>
-    </CardShell>
-  )
-}
-
-export const BuildCard: React.FC<{ build: Build }> = ({ build }) => {
-  const { i18n } = useLingui()
-  const updated = formatDate(i18n.locale, build.updatedAt)
-  const version = build.basePayloadVersion
-
-  return (
-    <CardShell testId="build-card">
-      <CardTitle href={`/builds/${build.slug}`}>{build.name}</CardTitle>
-      <p className="text-sm text-muted-foreground">
-        <Trans comment="Build card: the Payload release the build is based on, e.g. 'Based on Payload 3.90.2'">
-          Based on Payload {version}
-        </Trans>
-      </p>
-      <p className="line-clamp-3 text-sm">{build.description}</p>
-      <TagList tags={build.tags} />
-      <Meta>
-        {updated && (
-          <span>
-            <Trans comment="Card footer: when the entry was last updated">
-              Updated <time dateTime={build.updatedAt}>{updated}</time>
-            </Trans>
-          </span>
-        )}
-      </Meta>
     </CardShell>
   )
 }

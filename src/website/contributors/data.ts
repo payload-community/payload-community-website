@@ -62,12 +62,12 @@ export async function findContributionsForProject(
   if (params.project) {
     const { docs } = await payload.find({
       ...PUBLIC_READ,
-      collection: 'plugins',
+      collection: 'projects',
       depth: 0,
       limit: 1,
       where: { slug: { equals: params.project } },
     })
-    if (docs[0]) and.push({ plugin: { equals: docs[0].id } })
+    if (docs[0]) and.push({ project: { equals: docs[0].id } })
     else and.push({ id: { equals: 'impossible' } })
   }
   if (params.org) {
@@ -206,13 +206,13 @@ export async function findContributorProjects(): Promise<{ label: string; value:
   const result = await payload.findDistinct({
     collection: 'contributions',
     depth: 0,
-    field: 'plugin',
+    field: 'project',
     overrideAccess: false,
     where: { scope: { equals: 'ecosystem' } },
   })
   const ids = result.values
     .map((row) => {
-      const value = (row as Record<string, unknown>).plugin
+      const value = (row as Record<string, unknown>).project
       return value !== null && typeof value === 'object'
         ? String((value as { id?: unknown }).id ?? value)
         : value
@@ -221,7 +221,7 @@ export async function findContributorProjects(): Promise<{ label: string; value:
   if (!ids.length) return []
   const { docs } = await payload.find({
     ...PUBLIC_READ,
-    collection: 'plugins',
+    collection: 'projects',
     depth: 0,
     limit: ids.length,
     pagination: false,

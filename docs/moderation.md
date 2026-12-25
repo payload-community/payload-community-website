@@ -10,11 +10,11 @@ Contributors listed on `/contributors` come from public GitHub data. To honour a
 
 ## How pre-moderation works
 
-Community members add and edit **posts, resources, plugins and builds**. Nothing they submit is public until a moderator approves it.
+Community members add and edit **posts, resources and projects**. Nothing they submit is public until a moderator approves it.
 
 - A new entry, or a change to an existing entry, is saved as a **draft** with the status **Pending**.
 - When an already published entry is edited, the **published version stays live** until you approve the change.
-- Each member can have at most **3 entries waiting for review** across all four types. They can submit more once you approve or reject one of them, or after they delete one. Moderators and admins have no limit.
+- Each member can have at most **3 entries waiting for review** across all three types. They can submit more once you approve or reject one of them, or after they delete one. Moderators and admins have no limit.
 - Members only see a **Save Draft** button. Saving submits the entry for review.
 
 Statuses (shown in the sidebar of each entry, under *Moderation*):
@@ -59,7 +59,7 @@ Notes:
 - **Save Draft** keeps the current status. A new entry you save as a draft appears in the pending queue (without emails).
 - No email is sent when you act on your own entries.
 - **Authors can unpublish their own entries** with the *Unpublish* button in the *Moderation* sidebar of the edit view. To publish an entry again, they save it, which sends it back to the pending queue. Re-publish an author-unpublished entry only if the author asks for it.
-- **Imported entries** (synchronized posts and plugins) can only be edited by admins. Moderators can still unpublish them.
+- **Imported entries** (synchronized posts and projects) can only be edited by admins. Moderators can still unpublish them.
 - **Deleting** an entry removes it and all its versions. Authors can delete their own entries.
 
 ## Emails

@@ -15,6 +15,9 @@ Open items first, then resolved ones (kept for traceability). Product questions 
 | – | `/test/login` UI language | English-only HTML, no Lingui: it is a developer/agent testing tool, not a public website page ([ADR-041](decisions/0041-test-login.md)). | Keep as proposed. |
 | – | Auto-created GitHub organizations have no portal owner; claiming is not implemented. Moderators and admins edit name, description and website. | Keep as proposed ([ADR-044](decisions/0044-github-organization-sync.md)). |
 | – | Manual organizations without a GitHub Organization login keep the member-score rating. | Keep as proposed ([ADR-044](decisions/0044-github-organization-sync.md)). |
+| – | Existing Builds documents are deleted rather than copied into Projects. Type `build` and `demo` rows appear from GitHub sync or new submissions. | Keep as proposed ([ADR-046](decisions/0046-projects-collection.md)). |
+| – | A GitHub repo found under more than one of `payload-plugin`, `payload-build` and `payload-demo` is stored once. Type priority: `plugin` > `build` > `demo`. | Keep as proposed ([ADR-046](decisions/0046-projects-collection.md)). |
+| – | Old `/plugins` and `/builds` URLs are removed with no redirects. | Keep as proposed ([ADR-046](decisions/0046-projects-collection.md)). |
 
 ## Resolved (2026-12-24)
 
@@ -96,3 +99,4 @@ Open items first, then resolved ones (kept for traceability). Product questions 
 - **P14.** Brief, Website Pages: add Contributors (`/contributors`, `/contributors/core`) and Organizations (`/organizations`, `/organizations/[slug]`); contribution rating and self-service organizations ([ADR-035](decisions/0035-contribution-rating.md), [ADR-036](decisions/0036-organizations.md)). Navigation is covered by P15.
 - **P15.** Brief, Navigation: replace the flat main menu with the two-level menu in [ADR-038](decisions/0038-nested-header-nav.md): Home, News, Organizations, Plugins, Community (submenu: Contributors, Builds, Resources), About. Community remains a link to `/community`.
 - **P16.** Brief, Sources: rename the collection heading and later references from **Sources** to **Post Sources**, so the name distinguishes these post-import sources from plugin and contributor sync. The collection slug is `post-sources`.
+- **P17.** Brief: replace the Plugins and Builds collections and website sections with **Projects** (`/projects`), with required type `plugin` | `build` | `demo`. GitHub sync searches `topic:payload-plugin`, `topic:payload-build` and `topic:payload-demo`. Navigation: Home, News, Organizations, Projects, Community (Contributors, Resources), About ([ADR-046](decisions/0046-projects-collection.md)). P15’s Plugins/Builds menu is superseded by this item.

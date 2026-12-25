@@ -42,7 +42,7 @@ describe('about and home copy migration', () => {
     const about = await pageBySlug('about')
     expect(lexicalPlaintext(home.hero?.richText)).toContain('How the catalog is built')
     expect(aboutLayoutPlaintext(about.layout)).toContain('Why this portal exists')
-    expect(aboutLayoutPlaintext(about.layout)).toContain('How plugins are collected')
+    expect(aboutLayoutPlaintext(about.layout)).toContain('How projects are collected')
     expect(aboutLayoutPlaintext(about.layout)).toContain('How contributions are rated')
     expect(aboutLayoutPlaintext(about.layout)).toContain('How organizations are ranked')
   })

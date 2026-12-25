@@ -24,7 +24,7 @@ const stateOf = (jobs: PayloadJob[], now = Date.now()): Pick<SyncTaskSummary, 'n
 }
 
 export const loadSyncSummaries = async (payload: Payload): Promise<SyncTaskSummary[]> => {
-  const tasks: SyncTaskSlug[] = ['syncPosts', 'syncPlugins', 'syncContributors']
+  const tasks: SyncTaskSlug[] = ['syncPosts', 'syncProjects', 'syncContributors']
   return Promise.all(
     tasks.map(async (task) => {
       const [jobs, last] = await Promise.all([

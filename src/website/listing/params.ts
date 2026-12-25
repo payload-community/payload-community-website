@@ -7,6 +7,7 @@ import {
   parseAsStringLiteral,
 } from 'nuqs/server'
 
+import { PROJECT_TYPES } from '@/collections/Projects'
 import type { Resource } from '@/payload-types'
 
 export const LISTING_PAGE_SIZE = 24
@@ -23,7 +24,7 @@ export const RESOURCE_TYPE_VALUES = [
   'website',
 ] as const satisfies readonly Resource['type'][]
 
-export const PLUGIN_SORTS = ['stars', 'updated'] as const
+export const PROJECT_SORTS = ['stars', 'updated'] as const
 export const ENTRY_SORTS = ['updated', 'newest'] as const
 
 const common = {
@@ -32,17 +33,12 @@ const common = {
 }
 
 export const listingParsers = {
-  builds: {
-    ...common,
-    sort: parseAsStringLiteral(ENTRY_SORTS).withDefault('updated'),
-    tag: parseAsString,
-    version: parseAsString,
-  },
   news: { ...common, source: parseAsString, tag: parseAsString },
-  plugins: {
+  projects: {
     ...common,
-    sort: parseAsStringLiteral(PLUGIN_SORTS).withDefault('stars'),
+    sort: parseAsStringLiteral(PROJECT_SORTS).withDefault('stars'),
     topic: parseAsString,
+    type: parseAsStringLiteral(PROJECT_TYPES),
   },
   resources: {
     ...common,
@@ -55,22 +51,19 @@ export const listingParsers = {
 export type ListingSection = keyof typeof listingParsers
 
 export const listingLoaders = {
-  builds: createLoader(listingParsers.builds),
   news: createLoader(listingParsers.news),
-  plugins: createLoader(listingParsers.plugins),
+  projects: createLoader(listingParsers.projects),
   resources: createLoader(listingParsers.resources),
 }
 
 export const listingSerializers = {
-  builds: createSerializer(listingParsers.builds),
   news: createSerializer(listingParsers.news),
-  plugins: createSerializer(listingParsers.plugins),
+  projects: createSerializer(listingParsers.projects),
   resources: createSerializer(listingParsers.resources),
 }
 
-export type BuildsParams = inferParserType<typeof listingParsers.builds>
 export type NewsParams = inferParserType<typeof listingParsers.news>
-export type PluginsParams = inferParserType<typeof listingParsers.plugins>
+export type ProjectsParams = inferParserType<typeof listingParsers.projects>
 export type ResourcesParams = inferParserType<typeof listingParsers.resources>
 
 /** Trimmed, length-limited search text, or `null` when empty. */
@@ -84,9 +77,8 @@ export const normalizePage = (page: number): number =>
   Number.isFinite(page) && page >= 1 ? Math.floor(page) : 1
 
 export const LISTING_PATHS: Record<ListingSection, string> = {
-  builds: '/builds',
   news: '/news',
-  plugins: '/plugins',
+  projects: '/projects',
   resources: '/resources',
 }
 

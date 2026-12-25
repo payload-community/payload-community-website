@@ -24,22 +24,25 @@ test.describe('Layout and consent', () => {
   test('header navigation and the not-affiliated footer note', async ({ page }) => {
     await page.goto('/')
     const nav = page.getByRole('navigation', { name: 'Main' })
-    for (const label of ['News', 'Organizations', 'Plugins', 'Community']) {
+    for (const label of ['News', 'Organizations', 'Projects', 'Community']) {
       await expect(nav.getByRole('link', { name: label })).toBeVisible()
     }
     await expect(nav.getByRole('link', { name: 'Resources' })).toHaveCount(0)
     await expect(nav.getByRole('link', { name: 'Builds' })).toHaveCount(0)
+    await expect(nav.getByRole('link', { name: 'Plugins' })).toHaveCount(0)
     await expect(nav.getByRole('link', { name: 'Contributors' })).toHaveCount(0)
     await nav.getByRole('link', { name: 'Community' }).hover()
-    for (const label of ['Contributors', 'Builds', 'Resources']) {
+    for (const label of ['Contributors', 'Resources']) {
       await expect(page.getByRole('menuitem', { name: label })).toBeVisible()
     }
+    await expect(page.getByRole('menuitem', { name: 'Builds' })).toHaveCount(0)
     await page.mouse.move(0, 0)
     await expect(page.getByRole('menuitem', { name: 'Contributors' })).toHaveCount(0)
     await nav.getByRole('button', { name: 'Open Community menu' }).click()
-    for (const label of ['Contributors', 'Builds', 'Resources']) {
+    for (const label of ['Contributors', 'Resources']) {
       await expect(page.getByRole('menuitem', { name: label })).toBeVisible()
     }
+    await expect(page.getByRole('menuitem', { name: 'Builds' })).toHaveCount(0)
     await page.keyboard.press('Escape')
     await nav.getByRole('link', { name: 'Community' }).click()
     await page.waitForURL('/community')
@@ -110,19 +113,26 @@ test.describe('Listings', () => {
     ).toHaveAttribute('href', fixtures.importedPost.url)
   })
 
-  test('plugins sort by stars by default', async ({ page }) => {
-    await page.goto('/plugins')
-    const cards = page.getByTestId('plugin-card')
+  test('projects sort by stars by default and filter by type', async ({ page }) => {
+    await page.goto('/projects')
+    const cards = page.getByTestId('project-card')
     await expect(cards.first()).toContainText(fixtures.importedPlugin.name)
     await expect(cards.filter({ hasText: fixtures.plugin.name })).toHaveCount(1)
-    await expect(page.getByRole('link', { name: 'How plugins are collected' })).toHaveAttribute(
+    await expect(cards.filter({ hasText: fixtures.build.name })).toHaveCount(1)
+    await expect(page.getByRole('link', { name: 'How projects are collected' })).toHaveAttribute(
       'href',
-      '/about#how-plugins-are-collected',
+      '/about#how-projects-are-collected',
     )
+
+    await page.getByLabel('Type').selectOption('build')
+    await page.getByRole('button', { name: 'Apply' }).click()
+    await page.waitForURL(/type=build/)
+    await expect(page.getByTestId('project-card')).toHaveCount(1)
+    await expect(page.getByTestId('project-card')).toContainText(fixtures.build.name)
   })
 
   test('pages past the last one are not found', async ({ page }) => {
-    const response = await page.goto('/builds?page=99')
+    const response = await page.goto('/projects?page=99')
     expect(response?.status()).toBe(404)
   })
 })
@@ -136,18 +146,18 @@ test.describe('Detail pages', () => {
     await expect(page).toHaveTitle(`${fixtures.post.title} | Payload Community`)
   })
 
-  test('resource, plugin and build', async ({ page }) => {
+  test('resource and project', async ({ page }) => {
     await page.goto(`/resources/${fixtures.resource.slug}`)
     await expect(page.getByTestId('resource-detail')).toContainText(fixtures.resource.title)
 
-    await page.goto(`/plugins/${fixtures.plugin.slug}`)
+    await page.goto(`/projects/${fixtures.plugin.slug}`)
     await expect(page.getByTestId('install-box')).toContainText(
       `pnpm add ${fixtures.plugin.npmPackage}`,
     )
-
-    await page.goto(`/builds/${fixtures.build.slug}`)
-    await expect(page.getByTestId('included-changes')).toContainText('E2E fix')
     expect(await jsonLdTypes(page)).toContain('SoftwareSourceCode')
+
+    await page.goto(`/projects/${fixtures.build.slug}`)
+    await expect(page.getByTestId('project-detail')).toContainText(fixtures.build.name)
   })
 
   test('pending entries and unknown slugs are not found', async ({ page }) => {

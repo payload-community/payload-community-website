@@ -59,7 +59,7 @@ All variables are documented in [`.env.example`](../.env.example). The most impo
 | `SMTP_HOST` / `SMTP_PORT` | `127.0.0.1` / `1025` (Mailpit) |
 | `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | See [GitHub OAuth App](#github-oauth-app) |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | See [Google OAuth client](#google-oauth-client) |
-| `GITHUB_TOKEN` | Personal access token for the plugin sync (public read access is enough) |
+| `GITHUB_TOKEN` | Personal access token for the project sync (public read access is enough) |
 | `ADMIN_GITHUB_LOGINS` / `ADMIN_EMAILS` | Comma-separated; these users get the admin role when they sign in |
 | `LOG_LEVEL` | Payload logger level: `trace`, `debug`, `info` (default), `warn`, `error`, `fatal` |
 | `LOG_PRETTY` | Set to `true` locally to pretty-print Payload logs (colors and human-readable time). Leave empty in production so logs stay JSON. |
@@ -73,7 +73,7 @@ Uploads (the `media` collection) are stored in Garage through `@payloadcms/stora
 
 ## Database, seeding and accounts
 
-- `pnpm migrate` applies the migrations in `src/migrations/` (indexes, content fixes, the two-level header menu, and the `sources` → `post-sources` collection rename). Run it after pulling new migrations. Create one with `pnpm payload migrate:create <name>`.
+- `pnpm migrate` applies the migrations in `src/migrations/` (indexes, content fixes, the two-level header menu, the `sources` → `post-sources` collection rename, and Plugins/Builds → Projects). Run it after pulling new migrations. Create one with `pnpm payload migrate:create <name>`.
 - `pnpm seed` creates the base content if it is missing: the "Payload blog" post source, the Home, Community, About and Privacy policy pages, and the header and footer menus (only while they are empty). It never changes existing documents, so it is safe in production. When the Home intro or About article still matches the previous seed text, the `about_and_home_copy` migration rewrites them during `pnpm migrate`.
 - `pnpm seed:dev` runs `pnpm seed`, then adds sample accounts and entries in every moderation status. It refuses to run with `NODE_ENV=production`.
 - Inside the published container image the same steps are `node cli.mjs migrate` and `node cli.mjs seed` ([Deployment](deployment.md)).
@@ -107,7 +107,7 @@ Other accounts:
 
 ## Jobs
 
-Background jobs send emails (invitations, moderation notifications) and run the post, plugin and contributor sync. In development they run automatically inside `pnpm dev` every 2 seconds (`JOBS_AUTORUN`, default `true`). `pnpm worker` runs a standalone worker, and `pnpm payload jobs:run --queue sync` runs queued sync jobs once. The sync needs `GITHUB_TOKEN` for plugins; see the [synchronization guide](sync.md) for schedules and manual runs.
+Background jobs send emails (invitations, moderation notifications) and run the post, project and contributor sync. In development they run automatically inside `pnpm dev` every 2 seconds (`JOBS_AUTORUN`, default `true`). `pnpm worker` runs a standalone worker, and `pnpm payload jobs:run --queue sync` runs queued sync jobs once. The sync needs `GITHUB_TOKEN` for projects; see the [synchronization guide](sync.md) for schedules and manual runs.
 
 ## Tests, lint and types
 

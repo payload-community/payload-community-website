@@ -36,18 +36,18 @@ describe('sync trigger', () => {
       input: {},
       meta: { scheduled: true },
       queue: 'sync',
-      task: 'syncPlugins',
+      task: 'syncProjects',
       waitUntil: new Date(Date.now() + 60 * 60 * 1000),
     })
 
-    const first = await queueOrAdvanceSync({ payload, task: 'syncPlugins' })
+    const first = await queueOrAdvanceSync({ payload, task: 'syncProjects' })
     expect(first).toEqual({ alreadyQueued: false, jobId: scheduled.id })
 
     const updated = await payload.findByID({ collection: 'payload-jobs', id: scheduled.id })
     expect(updated.waitUntil).toBeFalsy()
     expect(updated.meta).toMatchObject({ scheduled: true, trigger: 'manual' })
 
-    const second = await queueOrAdvanceSync({ payload, task: 'syncPlugins' })
+    const second = await queueOrAdvanceSync({ payload, task: 'syncProjects' })
     expect(second).toEqual({ alreadyQueued: false, jobId: scheduled.id })
   })
 
@@ -93,7 +93,7 @@ describe('sync trigger', () => {
         input: {},
         meta: { scheduled: true },
         queue: 'sync',
-        task: 'syncPlugins',
+        task: 'syncProjects',
       })
       await payload.update({
         collection: 'payload-jobs',
@@ -105,7 +105,7 @@ describe('sync trigger', () => {
         jobId: orphan.id,
         meta: { scheduled: true },
         payload,
-        task: 'syncPlugins',
+        task: 'syncProjects',
       })
       stopSyncRunHeartbeat(run.id)
       await backdateJob(orphan.id, 60 * 60 * 1000)
@@ -131,7 +131,7 @@ describe('sync trigger', () => {
       const live = await payload.jobs.queue({
         input: {},
         queue: 'sync',
-        task: 'syncPlugins',
+        task: 'syncProjects',
       })
       await payload.update({
         collection: 'payload-jobs',
@@ -157,7 +157,7 @@ describe('sync trigger', () => {
       const live = await payload.jobs.queue({
         input: {},
         queue: 'sync',
-        task: 'syncPlugins',
+        task: 'syncProjects',
       })
       await payload.update({
         collection: 'payload-jobs',
@@ -169,7 +169,7 @@ describe('sync trigger', () => {
         jobId: live.id,
         meta: { scheduled: true },
         payload,
-        task: 'syncPlugins',
+        task: 'syncProjects',
       })
       runId = run.id
 
@@ -227,14 +227,14 @@ describe('sync trigger', () => {
     const job = await payload.jobs.queue({
       input: {},
       queue: 'sync',
-      task: 'syncPlugins',
+      task: 'syncProjects',
     })
     const run = await startSyncRun({
       input: {},
       jobId: job.id,
       meta: { trigger: 'manual' },
       payload,
-      task: 'syncPlugins',
+      task: 'syncProjects',
     })
     expect(run.status).toBe('running')
     await finishSyncRun({
@@ -248,7 +248,7 @@ describe('sync trigger', () => {
       jobId: String(job.id),
       stats: { created: 1 },
       status: 'success',
-      task: 'syncPlugins',
+      task: 'syncProjects',
       trigger: 'manual',
     })
     expect(stored.durationMs).toBeGreaterThanOrEqual(0)

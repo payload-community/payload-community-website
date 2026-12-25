@@ -10,9 +10,9 @@ export function SyncPostsNow({ user }: ServerProps) {
   return isAdmin(user) ? <SyncNowButton task="posts" /> : null
 }
 
-/** Plugins list: "Sync now" for the GitHub/npm plugin sync (admins only). */
-export function SyncPluginsNow({ user }: ServerProps) {
-  return isAdmin(user) ? <SyncNowButton task="plugins" /> : null
+/** Projects list: "Sync now" for the GitHub/npm project sync (admins only). */
+export function SyncProjectsNow({ user }: ServerProps) {
+  return isAdmin(user) ? <SyncNowButton task="projects" /> : null
 }
 
 /** Contributors list: "Sync now" for the contributor rating sync (admins only). */

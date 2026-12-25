@@ -16,7 +16,7 @@ export const SectionsOverview: Block = {
         {
           name: 'href',
           type: 'text',
-          admin: { description: 'Relative path such as /plugins' },
+          admin: { description: 'Relative path such as /projects' },
           required: true,
         },
       ],

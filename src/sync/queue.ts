@@ -4,7 +4,7 @@ import type { PayloadJob } from '@/payload-types'
 
 export const SYNC_TASKS = {
   contributors: 'syncContributors',
-  plugins: 'syncPlugins',
+  projects: 'syncProjects',
   posts: 'syncPosts',
 } as const
 

@@ -4,7 +4,6 @@ import { buildConfig, defaultLoggerOptions } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
-import { Builds } from './collections/Builds'
 import { ContributionRepositories } from './collections/ContributionRepositories'
 import { Contributions } from './collections/Contributions'
 import { Contributors } from './collections/Contributors'
@@ -12,7 +11,7 @@ import { Media } from './collections/Media'
 import { OrganizationMembers } from './collections/OrganizationMembers'
 import { Organizations } from './collections/Organizations'
 import { Pages } from './collections/Pages'
-import { Plugins } from './collections/Plugins'
+import { Projects } from './collections/Projects'
 import { PostMedia } from './collections/PostMedia'
 import { Posts } from './collections/Posts'
 import { PostSources } from './collections/PostSources'
@@ -77,8 +76,7 @@ export default buildConfig({
   collections: [
     Posts,
     Resources,
-    Plugins,
-    Builds,
+    Projects,
     PostMedia,
     Media,
     Pages,

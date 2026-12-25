@@ -36,16 +36,16 @@ const formatDuration = (durationMs: number, t: T) => {
   return t('plc:syncDurationMinutes', { minutes, seconds })
 }
 
-const TASK_KEYS: Record<SyncTaskSlug, 'contributors' | 'plugins' | 'posts'> = {
+const TASK_KEYS: Record<SyncTaskSlug, 'contributors' | 'posts' | 'projects'> = {
   syncContributors: 'contributors',
-  syncPlugins: 'plugins',
   syncPosts: 'posts',
+  syncProjects: 'projects',
 }
 
 const TASK_LABEL: Record<SyncTaskSlug, string> = {
   syncContributors: 'plc:syncStatusContributors',
-  syncPlugins: 'plc:syncStatusPlugins',
   syncPosts: 'plc:syncStatusPosts',
+  syncProjects: 'plc:syncStatusProjects',
 }
 
 const STATE_LABEL = {

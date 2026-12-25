@@ -210,8 +210,8 @@ export default async function AccountPage({ searchParams }: Args) {
         >
           <Notice testId="delete-account-warning" tone="error">
             <Trans>
-              Deleting your account cannot be undone. Your published news, resources, plugins and
-              builds stay on the site and are shown as submitted by a former member.
+              Deleting your account cannot be undone. Your published news, resources and projects
+              stay on the site and are shown as submitted by a former member.
             </Trans>
           </Notice>
           <form

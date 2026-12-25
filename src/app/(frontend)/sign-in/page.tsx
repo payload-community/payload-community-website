@@ -20,7 +20,7 @@ const TITLE = msg({ comment: 'Page title of the sign-in page', message: 'Sign in
 export function generateMetadata(): Metadata {
   const i18n = initLingui()
   return pageMetadata({
-    description: i18n._(msg`Sign in to submit news, resources, plugins and builds.`),
+    description: i18n._(msg`Sign in to submit news, resources and projects.`),
     noIndex: true,
     path: '/sign-in',
     title: i18n._(TITLE),

@@ -3,13 +3,13 @@ import type { CollectionConfig, Where } from 'payload'
 import { isAdmin, isModerator, ownedBy, publishedOnly, signedIn } from '@/access'
 
 type Options = {
-  /** Plugins: hidden imported repositories are never public. */
+  /** Projects: hidden imported repositories are never public. */
   hiddenField?: string
   /** `origin` value of synchronized entries; only admins may edit those. */
   importedOrigin?: string
 }
 
-/** Access rules shared by Posts, Resources, Plugins and Builds (spec §5). */
+/** Access rules shared by Posts, Resources and Projects (spec §5). */
 export const moderatedAccess = ({
   hiddenField,
   importedOrigin,

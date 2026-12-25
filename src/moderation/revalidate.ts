@@ -5,8 +5,7 @@ import { safeRevalidate } from '@/website/revalidate'
 type Doc = { _status?: string | null; origin?: string | null; slug?: string | null }
 
 const SECTIONS: Record<string, { detail: (doc: Doc) => string | null; sitemapTag: string }> = {
-  builds: { detail: (doc) => `/builds/${doc.slug}`, sitemapTag: 'builds-sitemap' },
-  plugins: { detail: (doc) => `/plugins/${doc.slug}`, sitemapTag: 'plugins-sitemap' },
+  projects: { detail: (doc) => `/projects/${doc.slug}`, sitemapTag: 'projects-sitemap' },
   posts: {
     detail: (doc) => (doc.origin === 'imported' ? null : `/news/${doc.slug}`),
     sitemapTag: 'news-sitemap',

@@ -138,7 +138,7 @@ describe('moderated collections', () => {
 
   it('derives fullName and a stable slug for manual plugins and drops sync fields', async () => {
     const plugin = await payload.create({
-      collection: 'plugins',
+      collection: 'projects',
       data: {
         description: 'A plugin',
         name: 'My Plugin',
@@ -154,7 +154,7 @@ describe('moderated collections', () => {
     expect(plugin.origin).toBe('manual')
 
     const renamed = await payload.update({
-      collection: 'plugins',
+      collection: 'projects',
       data: { name: 'Renamed' },
       draft: true,
       id: plugin.id,
@@ -165,7 +165,7 @@ describe('moderated collections', () => {
 
   it('does not let moderators edit imported plugins', async () => {
     const imported = await payload.create({
-      collection: 'plugins',
+      collection: 'projects',
       context: { system: true },
       data: {
         _status: 'published',
@@ -176,11 +176,12 @@ describe('moderated collections', () => {
         origin: 'imported',
         repositoryUrl: 'https://github.com/acme/imported',
         slug: 'acme-imported',
+        type: 'plugin',
       },
     })
     await expect(
       payload.update({
-        collection: 'plugins',
+        collection: 'projects',
         data: { name: 'changed' },
         id: imported.id,
         ...asUser(users.moderator),
@@ -194,20 +195,20 @@ describe('moderated collections', () => {
       data: { _verified: true, email: 'leaving@example.com', name: 'Leaving' },
     })
     const build = await payload.create({
-      collection: 'builds',
+      collection: 'projects',
       data: {
-        basePayloadVersion: '3.90.2',
         description: 'A build',
         name: 'Leaving build',
         repositoryUrl: 'https://github.com/example/leaving',
         slug: 'leaving-build',
+        type: 'build',
       },
       draft: true,
       ...asUser(author),
     })
     await payload.delete({ collection: 'users', id: author.id })
 
-    const after = await payload.findByID({ collection: 'builds', draft: true, id: build.id })
+    const after = await payload.findByID({ collection: 'projects', draft: true, id: build.id })
     expect(after.createdBy ?? null).toBeNull()
   })
 })

@@ -21,7 +21,7 @@ export function generateMetadata(): Metadata {
   const i18n = initLingui()
   return pageMetadata({
     description: i18n._(
-      msg`Join with GitHub, Google or email to submit news, resources, plugins and builds.`,
+      msg`Join with GitHub, Google or email to submit news, resources and projects.`,
     ),
     path: '/sign-up',
     title: i18n._(TITLE),
@@ -40,7 +40,7 @@ export default async function SignUpPage({ searchParams }: Args) {
     <AuthLayout
       description={
         <Trans>
-          Join the community to submit news, resources, plugins and builds. Moderators review every
+          Join the community to submit news, resources and projects. Moderators review every
           submission before it is published.
         </Trans>
       }

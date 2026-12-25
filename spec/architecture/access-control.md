@@ -16,11 +16,11 @@ A request is a **system** request when it runs from a job, seed or migration (`r
 
 ## 5. Access-control matrix (content collections)
 
-Legend: ✔ allowed, ✘ denied, **own** = `createdBy == user.id`, **pub** = `_status == published` (plus `hidden != true` for plugins).
+Legend: ✔ allowed, ✘ denied, **own** = `createdBy == user.id`, **pub** = `_status == published` (plus `hidden != true` for projects).
 
 | Collection / operation | Anonymous | Regular user | Moderator | Admin | System (jobs/seed) |
 |---|---|---|---|---|---|
-| Posts/Resources/Plugins/Builds — read | pub | pub ∪ own (all versions/statuses) | all | all | all |
+| Posts/Resources/Projects — read | pub | pub ∪ own (all versions/statuses) | all | all | all |
 | — readVersions | ✘ | own | all | all | all |
 | — create | ✘ | ✔ (forced draft → `pending`) | ✔ (published) | ✔ (published) | ✔ |
 | — update | ✘ | own, not imported (forced draft → `pending`) | all except imported content fields | all | ✔ |
@@ -38,6 +38,6 @@ Legend: ✔ allowed, ✘ denied, **own** = `createdBy == user.id`, **pub** = `_s
 | Jobs / manual sync trigger | ✘ | ✘ | ✘ | ✔ | `CRON_SECRET` |
 | Sync runs | ✘ | ✘ | ✘ | ✔ | ✔ |
 
-Admin-panel visibility (`admin.hidden`): Users, Post Sources, Sync runs, Jobs, Redirects, Header, Footer, Pages hidden for regular users; Users/Post Sources/Sync runs/Jobs/Redirects/Header/Footer hidden for moderators. Regular users see Posts, Resources, Plugins, Builds, Post Media, and their account.
+Admin-panel visibility (`admin.hidden`): Users, Post Sources, Sync runs, Jobs, Redirects, Header, Footer, Pages hidden for regular users; Users/Post Sources/Sync runs/Jobs/Redirects/Header/Footer hidden for moderators. Regular users see Posts, Resources, Projects, Post Media, and their account.
 
 Website server code: public pages use the Local API with `draft: false`, `overrideAccess: false` and **no user** (anonymous access rules) — the website never shows drafts outside live preview.

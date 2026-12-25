@@ -186,7 +186,7 @@ export const Organizations: CollectionConfig<'organizations'> = {
       type: 'checkbox',
       access: systemOnly,
       admin: {
-        description: 'Imported organization whose GitHub owner no longer has a published plugin.',
+        description: 'Imported organization whose GitHub owner no longer has a published project.',
         position: 'sidebar',
         readOnly: true,
       },

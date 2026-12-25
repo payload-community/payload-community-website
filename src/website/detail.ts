@@ -2,12 +2,12 @@ import { draftMode, headers } from 'next/headers'
 import { cache } from 'react'
 import type { Where } from 'payload'
 
-import type { Build, Plugin, Post, Resource } from '@/payload-types'
+import type { Post, Project, Resource } from '@/payload-types'
 
 import { getPayloadClient, PUBLIC_READ, type WebsiteCollection } from './queries'
 import { isProductionBuild } from './staticParams'
 
-type DocBySlug = { builds: Build; plugins: Plugin; posts: Post; resources: Resource }
+type DocBySlug = { posts: Post; projects: Project; resources: Resource }
 
 /** Imported posts link to their source site; only community posts have a page here. */
 const DETAIL_FILTER: Partial<Record<WebsiteCollection, Where>> = {
