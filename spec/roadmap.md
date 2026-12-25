@@ -132,7 +132,18 @@ Independent of M6/M7. Design: [ADR-035](decisions/0035-contribution-rating.md), 
 - [x] Auto-create GitHub organizations from plugin owners; repository-based ratings and contributor links ([ADR-044](decisions/0044-github-organization-sync.md))
 - [x] Navigation seed + migration, privacy paragraph, sitemaps
 - [x] Unit, integration and E2E tests; docs and changelog
-- [x] Public profile pages at `/u/{handle}` for users and contributors ([ADR-048](decisions/0048-user-profile-pages.md))
+- [x] Public profile pages at `/u/{handle}` for users and contributors ([ADR-049](decisions/0049-user-profile-pages.md))
+
+---
+
+## F2 – Marketplace
+
+Independent of M6/M7. Design: [ADR-048](decisions/0048-marketplace-section.md). First iteration only: explanatory page and navigation. A developer directory is out of scope.
+
+- [x] CMS page `/marketplace` with purpose copy and links to Discord Payload Jobs, Discord Self Promo, and Contributors
+- [x] Header: Marketplace between News and Projects; Organizations moves to the Marketplace submenu and keeps `/organizations`
+- [x] Seed + migration for existing environments; home sections overview and About mention
+- [x] Unit, integration and E2E tests; architecture and ADR
 
 ---
 

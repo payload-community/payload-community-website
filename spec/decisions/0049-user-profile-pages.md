@@ -1,4 +1,4 @@
-# ADR-048: Public profile pages for users and contributors
+# ADR-049: Public profile pages for users and contributors
 
 - Status: Proposed
 - Proposed: 2026-12-25

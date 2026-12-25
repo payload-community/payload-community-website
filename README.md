@@ -13,19 +13,21 @@ A community portal for [Payload CMS](https://payloadcms.com): news, resources an
 
 ## Running it
 
-Local development runs in [DDEV](https://ddev.com/):
+From source, with MongoDB, an S3-compatible bucket and SMTP:
 
 ```bash
 pnpm install
 pnpm migrate && pnpm seed:dev
-pnpm dev            # https://plc.ddev.site (website) and /admin
+pnpm dev            # website at NEXT_PUBLIC_SERVER_URL, admin at /admin
 ```
 
-Details, environment variables and test accounts: [Getting started](docs/getting-started.md). Outside DDEV the alpha runs from source with `pnpm build && pnpm start` (web, `JOBS_AUTORUN=false`) and `pnpm worker` (jobs), given MongoDB, an S3-compatible bucket and SMTP. MongoDB must be reachable during `pnpm build` too (pages are prerendered from the database). The published container image runs migrations and seed with `node cli.mjs migrate` and `node cli.mjs seed`; see [Deployment](docs/deployment.md).
+Set `NEXT_PUBLIC_SERVER_URL` to the public URL of this environment (no trailing slash). Details, environment variables and test accounts: [Getting started](docs/getting-started.md). The project's DDEV containers and default service URLs are in [Local setup with DDEV](docs/ddev.md).
+
+A production-style run from source is `pnpm build && pnpm start` (web, `JOBS_AUTORUN=false`) and `pnpm worker` (jobs). MongoDB must be reachable during `pnpm build` too (pages are prerendered from the database). The published container image runs migrations and seed with `node cli.mjs migrate` and `node cli.mjs seed`; see [Deployment](docs/deployment.md).
 
 ## Documentation
 
-- [Docs index](docs/README.md): getting started, website development, moderation guide, synchronization guide, releases and deployment.
+- [Docs index](docs/README.md): getting started, DDEV local setup, website development, moderation guide, synchronization guide, releases and deployment.
 - [Specification](spec/README.md): brief, architecture, decisions (ADRs), open questions and the [roadmap](spec/roadmap.md).
 - [AGENTS.md](AGENTS.md): rules and commands for coding agents and contributors.
 

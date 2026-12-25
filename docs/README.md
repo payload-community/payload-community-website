@@ -1,6 +1,7 @@
 # Documentation
 
-- [Getting started](getting-started.md): local setup, database, seeding, test accounts and `/test/login`.
+- [Getting started](getting-started.md): local setup from source, database, seeding, test accounts and `/test/login`. The public site URL is `NEXT_PUBLIC_SERVER_URL`.
+- [Local setup with DDEV](ddev.md): DDEV containers, add-ons, default service URLs and DDEV-specific troubleshooting.
 - [Website development](development.md): translations, data access, caching, SEO and tests for the public website.
 - [Moderation guide](moderation.md): the moderation queue, actions and emails, for moderators and admins.
 - [Synchronization guide](sync.md): post and plugin sync schedules, manual runs and troubleshooting.

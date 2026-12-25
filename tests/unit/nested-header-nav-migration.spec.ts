@@ -58,7 +58,7 @@ describe('nestedHeaderNavItems', () => {
     expect(items.map((item) => item.link.url)).toEqual([
       '/',
       '/news',
-      '/organizations',
+      '/marketplace',
       '/projects',
       '/community',
       '/about',

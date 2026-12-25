@@ -10,6 +10,27 @@ export const PAYLOAD_BLOG_SOURCE = {
 export const HEADER_NAV = [
   { label: 'Home', url: '/' },
   { label: 'News', url: '/news' },
+  {
+    children: [{ label: 'Organizations', url: '/organizations' }],
+    label: 'Marketplace',
+    url: '/marketplace',
+  },
+  { label: 'Projects', url: '/projects' },
+  {
+    children: [
+      { label: 'Contributors', url: '/contributors' },
+      { label: 'Resources', url: '/resources' },
+    ],
+    label: 'Community',
+    url: '/community',
+  },
+  { label: 'About', url: '/about' },
+] as const
+
+/** Nested header seeded before Marketplace (Organizations was a top-level item). */
+export const PREVIOUS_HEADER_NAV = [
+  { label: 'Home', url: '/' },
+  { label: 'News', url: '/news' },
   { label: 'Organizations', url: '/organizations' },
   { label: 'Projects', url: '/projects' },
   {
@@ -52,6 +73,11 @@ export const SECTIONS = [
     href: '/news',
   },
   {
+    title: 'Marketplace',
+    description: 'Find Payload developers and companies, or job offers and tasks.',
+    href: '/marketplace',
+  },
+  {
     title: 'Resources',
     description: 'Tutorials, videos, courses, tools and other useful links.',
     href: '/resources',
@@ -74,6 +100,9 @@ export const SECTIONS = [
     href: '/organizations',
   },
 ] as const
+
+/** Home sections overview seeded before Marketplace. */
+export const PREVIOUS_SECTIONS = SECTIONS.filter((section) => section.href !== '/marketplace')
 
 export const HOME_CTA = {
   appearance: 'default',
@@ -105,6 +134,18 @@ export const COMMUNITY_MARKDOWN = `## Where to find the community
 
 Sign in with GitHub or Google to submit posts, resources and projects. Moderators review every submission before it is published.`
 
+export const MARKETPLACE_MARKDOWN = `Marketplace is where people who need Payload CMS work can find companies and independent developers with that experience, and where developers can find job offers and tasks.
+
+This first version points to places where that matching already happens. A directory of developers and companies will come later.
+
+## Where to look
+
+- [Payload Jobs on Discord](https://discord.com/channels/967097582721572934/1189653601145077781) — job offers and tasks posted in the official Payload Discord. You need to be a member of that Discord server to open the channel.
+- [Self Promo on Discord](https://discord.com/channels/967097582721572934/1243183800901697637) — developers and companies introducing their Payload experience. Discord membership is required.
+- [Contributors](/contributors) — people ranked by public GitHub activity on Payload project repositories. This is a recognition list, not a hiring directory, but it shows who is active in the ecosystem.
+
+Companies and groups are listed under [Organizations](/organizations).`
+
 /** Seeded About article before the catalog explanation (migration matcher). */
 export const PREVIOUS_ABOUT_MARKDOWN = `The Payload Community is a community project that collects news, learning resources, plugins and builds for Payload in one place.
 
@@ -112,7 +153,11 @@ It is not affiliated with or endorsed by Payload.
 
 The source code is on [GitHub](${REPOSITORY_URL}). Ideas and contributions are welcome.`
 
-export const ABOUT_MARKDOWN = `Payload Community is an independent catalog and recognition site for people who build with [Payload](https://payloadcms.com). It gathers news, learning resources, projects, contributor rankings and organizations in one place.
+/** Seeded About article before Marketplace (migration matcher). */
+export const PREVIOUS_ABOUT_MARKETPLACE_MARKER =
+  'It gathers news, learning resources, projects, contributor rankings and organizations in one place.'
+
+export const ABOUT_MARKDOWN = `Payload Community is an independent catalog and recognition site for people who build with [Payload](https://payloadcms.com). It gathers news, learning resources, projects, contributor rankings, organizations and a Marketplace for finding Payload developers in one place.
 
 ## Why this portal exists
 
@@ -127,6 +172,7 @@ This portal exists to fill that gap. It collects public information about the Pa
 - **Projects** discovered on GitHub and npm, plus projects added by hand. Each project is a plugin, a build or a demo.
 - **Contributors** ranked by public GitHub activity on project repositories.
 - **Organizations** created from GitHub organizations that publish projects, plus community groups created here.
+- **Marketplace** pointing to Payload job channels and the Contributors ranking, so people can find developers or work.
 
 ## How projects are collected
 

@@ -81,4 +81,5 @@ ADR-001 to ADR-022 were written as a single log during M0 and keep their origina
 | [045](0045-about-and-home-catalog-copy.md) | About and Home pages explain the catalog | Proposed | 2026-12-24 |
 | [046](0046-projects-collection.md) | Projects collection replaces Plugins and Builds | Proposed | 2026-12-24 |
 | [047](0047-ci-dependency-and-browser-caches.md) | CI caches Next.js builds and Playwright browsers | Proposed | 2026-12-25 |
-| [048](0048-user-profile-pages.md) | Public profile pages for users and contributors | Proposed | 2026-12-25 |
+| [048](0048-marketplace-section.md) | Marketplace section for finding Payload developers | Proposed | 2026-12-25 |
+| [049](0049-user-profile-pages.md) | Public profile pages for users and contributors | Proposed | 2026-12-25 |

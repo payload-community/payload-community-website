@@ -9,6 +9,7 @@ import {
   FOOTER_NAV,
   HOME_CTA,
   HOME_INTRO,
+  MARKETPLACE_MARKDOWN,
   PAYLOAD_BLOG_SOURCE,
   PRIVACY_MARKDOWN,
   SECTIONS,
@@ -30,7 +31,10 @@ export const contentBlock = async (payload: Payload, markdown: string): Promise<
   columns: [{ richText: await markdownToLexical(payload, markdown), size: 'full' }],
 })
 
-const pageData = async (payload: Payload, slug: string): Promise<Omit<Page, 'createdAt' | 'id' | 'updatedAt'>> => {
+export const pageData = async (
+  payload: Payload,
+  slug: string,
+): Promise<Omit<Page, 'createdAt' | 'id' | 'updatedAt'>> => {
   const lowImpact = async (markdown: string): Promise<Page['hero']> => ({
     richText: await markdownToLexical(payload, markdown),
     type: 'lowImpact',
@@ -72,6 +76,14 @@ const pageData = async (payload: Payload, slug: string): Promise<Omit<Page, 'cre
         ],
         slug,
         title: 'Home',
+      }
+    case 'marketplace':
+      return {
+        _status: 'published',
+        hero: await lowImpact('# Marketplace'),
+        layout: [await contentBlock(payload, MARKETPLACE_MARKDOWN)],
+        slug,
+        title: 'Marketplace',
       }
     case 'community':
       return {
@@ -122,7 +134,7 @@ export const seed = async (payload: Payload): Promise<SeedSummary> => {
   }
   summary['source:payload-blog'] = postSources === 0 ? 'created' : 'exists'
 
-  for (const slug of ['home', 'community', 'about', 'privacy']) {
+  for (const slug of ['home', 'marketplace', 'community', 'about', 'privacy']) {
     const { totalDocs } = await payload.count({
       collection: 'pages',
       where: { slug: { equals: slug } },
