@@ -1,4 +1,5 @@
 // @vitest-environment node
+import type { MongooseAdapter } from '@payloadcms/db-mongodb'
 import type { Payload } from 'payload'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
@@ -92,5 +93,55 @@ describe('about and home copy migration', () => {
     expect(aboutLayoutPlaintext((await pageBySlug('about')).layout)).toContain(
       'A custom about article.',
     )
+  })
+
+  it('rewrites previous home copy when collection lists still use Plugins and Builds', async () => {
+    const home = await pageBySlug('home')
+    await payload.update({
+      collection: 'pages',
+      context: SEED_CONTEXT,
+      data: {
+        hero: {
+          ...home.hero,
+          richText: await markdownToLexical(payload, PREVIOUS_HOME_INTRO),
+        },
+      },
+      draft: false,
+      id: home.id,
+      overrideAccess: true,
+    })
+
+    const db = payload.db as unknown as MongooseAdapter
+    await db.collections.pages.collection.updateOne(
+      { slug: 'home' },
+      {
+        $set: {
+          'layout.2.relationTo': 'plugins',
+          'layout.2.link.href': '/plugins',
+          'layout.3.relationTo': 'builds',
+          'layout.3.link.href': '/builds',
+        },
+        $unset: { 'layout.2.projectType': '', 'layout.3.projectType': '' },
+      },
+    )
+    await db.versions.pages.collection.updateMany(
+      { 'version.slug': 'home' },
+      {
+        $set: {
+          'version.layout.2.relationTo': 'plugins',
+          'version.layout.2.link.href': '/plugins',
+          'version.layout.3.relationTo': 'builds',
+          'version.layout.3.link.href': '/builds',
+        },
+        $unset: { 'version.layout.2.projectType': '', 'version.layout.3.projectType': '' },
+      },
+    )
+
+    await up({ payload } as Parameters<typeof up>[0])
+
+    const updatedHome = await pageBySlug('home')
+    expect(lexicalPlaintext(updatedHome.hero?.richText)).toContain('How the catalog is built')
+    const lists = (updatedHome.layout ?? []).filter((block) => block.blockType === 'collectionList')
+    expect(lists.map((block) => block.relationTo)).toEqual(['posts', 'projects', 'projects'])
   })
 })
