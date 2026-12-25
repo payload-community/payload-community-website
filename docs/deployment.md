@@ -1,6 +1,6 @@
 # Deployment
 
-How to run the published container image. Image tags and the release workflow are in [Releases](releases.md). Local DDEV setup is in [Getting started](getting-started.md). The Helm chart is still on the [roadmap](../spec/roadmap.md).
+How to run the published container image. Image tags and the release workflow are in [Releases](releases.md). Local setup from source is in [Getting started](getting-started.md); the DDEV stack is in [Local setup with DDEV](ddev.md). The Helm chart is still on the [roadmap](../spec/roadmap.md).
 
 The image is `ghcr.io/payload-community/payload-community-website`. Working directory inside the container is `/app`. The default command starts the website (`node server.js`). The same image also runs the jobs worker and the database setup commands.
 
@@ -34,7 +34,7 @@ Replace `<tag>` with a release version, `dev`, or a `sha-<hash>` tag from [Relea
 - `migrate` applies the Payload migrations bundled in the image (indexes and content fixes).
 - `seed` creates missing base content: the Payload blog source, the Home, Community, About and Privacy policy pages, and the header and footer menus while they are empty. It leaves existing documents unchanged.
 
-`seed-dev` is for local DDEV only. The image sets `NODE_ENV=production`, and that command refuses to run.
+`seed-dev` is for local development only. The image sets `NODE_ENV=production`, and that command refuses to run.
 
 Do not set `TEST_LOGIN` or `TEST_LOGIN_SECRET` in production. A non-production cluster may set both to enable `/test/login` ([getting started](getting-started.md#database-seeding-and-accounts)).
 
