@@ -24,13 +24,21 @@ test.describe('Layout and consent', () => {
   test('header navigation and the not-affiliated footer note', async ({ page }) => {
     await page.goto('/')
     const nav = page.getByRole('navigation', { name: 'Main' })
-    for (const label of ['News', 'Organizations', 'Projects', 'Community']) {
+    for (const label of ['News', 'Marketplace', 'Projects', 'Community']) {
       await expect(nav.getByRole('link', { name: label })).toBeVisible()
     }
+    await expect(nav.getByRole('link', { name: 'Organizations' })).toHaveCount(0)
     await expect(nav.getByRole('link', { name: 'Resources' })).toHaveCount(0)
     await expect(nav.getByRole('link', { name: 'Builds' })).toHaveCount(0)
     await expect(nav.getByRole('link', { name: 'Plugins' })).toHaveCount(0)
     await expect(nav.getByRole('link', { name: 'Contributors' })).toHaveCount(0)
+    await nav.getByRole('link', { name: 'Marketplace' }).hover()
+    await expect(page.getByRole('menuitem', { name: 'Organizations' })).toBeVisible()
+    await page.mouse.move(0, 0)
+    await expect(page.getByRole('menuitem', { name: 'Organizations' })).toHaveCount(0)
+    await nav.getByRole('button', { name: 'Open Marketplace menu' }).click()
+    await expect(page.getByRole('menuitem', { name: 'Organizations' })).toBeVisible()
+    await page.keyboard.press('Escape')
     await nav.getByRole('link', { name: 'Community' }).hover()
     for (const label of ['Contributors', 'Resources']) {
       await expect(page.getByRole('menuitem', { name: label })).toBeVisible()

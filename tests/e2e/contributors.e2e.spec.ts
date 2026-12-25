@@ -110,8 +110,12 @@ test.describe('Contributors and organizations', () => {
   test('navigation includes Contributors and Organizations', async ({ page }) => {
     await page.goto('/')
     const nav = page.getByRole('navigation', { name: 'Main' })
-    await expect(nav.getByRole('link', { name: 'Organizations' })).toBeVisible()
+    await expect(nav.getByRole('link', { name: 'Marketplace' })).toBeVisible()
+    await expect(nav.getByRole('link', { name: 'Organizations' })).toHaveCount(0)
     await expect(nav.getByRole('link', { name: 'Contributors' })).toHaveCount(0)
+    await nav.getByRole('button', { name: 'Open Marketplace menu' }).click()
+    await expect(page.getByRole('menuitem', { name: 'Organizations' })).toBeVisible()
+    await page.keyboard.press('Escape')
     await nav.getByRole('button', { name: 'Open Community menu' }).click()
     await expect(page.getByRole('menuitem', { name: 'Contributors' })).toBeVisible()
   })

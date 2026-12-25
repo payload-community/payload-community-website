@@ -7,6 +7,7 @@ import * as migration_20261224_organization_github_login from './20261224_organi
 import * as migration_20261224_210000_about_and_home_copy from './20261224_210000_about_and_home_copy';
 import * as migration_20261225_plugins_to_projects from './20261225_plugins_to_projects';
 import * as migration_20261225_projects_page_copy from './20261225_projects_page_copy';
+import * as migration_20261225_marketplace_section from './20261225_marketplace_section';
 
 export const migrations = [
   {
@@ -53,5 +54,10 @@ export const migrations = [
     up: migration_20261225_projects_page_copy.up,
     down: migration_20261225_projects_page_copy.down,
     name: '20261225_projects_page_copy'
+  },
+  {
+    up: migration_20261225_marketplace_section.up,
+    down: migration_20261225_marketplace_section.down,
+    name: '20261225_marketplace_section'
   },
 ];

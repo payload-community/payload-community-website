@@ -20,7 +20,10 @@ async function getGlobal<T extends Global>(slug: T, depth = 0): Promise<DataFrom
 }
 
 /**
- * Returns a unstable_cache function mapped with the cache tag for the slug
+ * Returns a unstable_cache function mapped with the cache tag for the slug.
+ * `next dev` keeps the fetch cache under `.next/dev/cache` across restarts, and
+ * migrations update globals with `disableRevalidate`, so development reads the
+ * current document on every request.
  */
 export const getCachedGlobal = <T extends Global>(slug: T, depth = 0) => {
   const cached = unstable_cache(async () => getGlobal<T>(slug, depth), [slug], {
@@ -28,6 +31,9 @@ export const getCachedGlobal = <T extends Global>(slug: T, depth = 0) => {
   })
   return async () => {
     await postponeBuildPrerender()
+    if (process.env.NODE_ENV === 'development') {
+      return getGlobal<T>(slug, depth)
+    }
     return cached()
   }
 }
