@@ -19,6 +19,7 @@ concurrency:
 
 env:
   CI: true
+  NEXT_TELEMETRY_DISABLED: "1"
   DATABASE_URI: mongodb://db:db@127.0.0.1:27017/plc?authSource=admin
   PAYLOAD_SECRET: ci-payload-secret-not-for-production
   CRON_SECRET: ci-cron-secret-not-for-production
@@ -51,6 +52,13 @@ jobs:
           node-version: 24
           cache: pnpm
 
+      - uses: actions/cache@v6
+        with:
+          path: ${{ github.workspace }}/.next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**', 'next.config.ts', 'package.json', 'lingui.config.ts', 'postcss.config.js', 'tailwind.config.mjs') }}
+          restore-keys: |
+            nextjs-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm i18n:extract
@@ -71,9 +79,9 @@ jobs:
           - 27017:27017
         options: >-
           --health-cmd "mongosh --quiet -u db -p db --authenticationDatabase admin --eval \"db.adminCommand('ping')\""
-          --health-interval 10s
+          --health-interval 2s
           --health-timeout 5s
-          --health-retries 12
+          --health-retries 30
     steps:
       - uses: actions/checkout@v5
 
@@ -101,9 +109,9 @@ jobs:
           - 27017:27017
         options: >-
           --health-cmd "mongosh --quiet -u db -p db --authenticationDatabase admin --eval \"db.adminCommand('ping')\""
-          --health-interval 10s
+          --health-interval 2s
           --health-timeout 5s
-          --health-retries 12
+          --health-retries 30
       mailpit:
         image: axllent/mailpit:latest
         ports:
@@ -118,6 +126,18 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+
+      - name: Read Playwright version
+        id: playwright
+        run: |
+          version="$(node -p "require('./package.json').devDependencies['@playwright/test']")"
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
 
       - run: pnpm install --frozen-lockfile
 
