@@ -4,16 +4,16 @@ Guidance for AI agents and developers working in this repository. Read `spec/REA
 
 ## Environment
 
-- Work happens **inside the DDEV web container** (`plc-web`), project root `/app`. Do not run `ddev` commands from inside; ask the user to run host commands such as `ddev restart`.
 - Node.js 24, **pnpm only** (corepack). Never commit `package-lock.json` or `yarn.lock`.
-- MongoDB: DDEV service `mongo` (`db`/`db`); app database `plc`, E2E database `plc_test`.
-- S3: Garage at `http://garage:3900` (region `garage`, bucket `garage`, path-style); public URL `https://garage.plc.ddev.site:3902`. Tests use a separate key prefix.
-- Email: Mailpit SMTP `127.0.0.1:1025`; API `http://127.0.0.1:8025/api/v1/`; UI `https://plc.ddev.site:8026`.
-- Playwright browsers are installed; run headless (`DISPLAY=:0` exists for headed debugging).
-- Helm v4 is installed but there is **no cluster**: only `helm lint` / `helm template`. Never deploy.
+- The public site URL is `NEXT_PUBLIC_SERVER_URL` (no trailing slash). Use that value for links, OAuth callbacks and browser checks. Do not hardcode a hostname.
+- MongoDB: connection string in `DATABASE_URI`. App database `plc`, E2E database `plc_test`.
+- S3: Garage (or another S3-compatible store) from `S3_ENDPOINT`, `S3_BUCKET` and `S3_PUBLIC_URL`. Tests use a separate key prefix.
+- Email: SMTP from `SMTP_*`. Local setups often use Mailpit (`SMTP_HOST` / `SMTP_PORT`; API typically `http://127.0.0.1:8025/api/v1/`).
+- Playwright: run headless. If a browser is missing, run `pnpm exec playwright install chromium`.
+- Helm: only `helm lint` / `helm template` unless a cluster is actually available. Never deploy.
 - `.env` holds real secrets: never overwrite it or print its values. Add new variables to `.env` with empty values and document them in `.env.example`. If a required value is empty, tell the user.
 - **Test login** (`/test/login`): signs the browser in as any verified user without OAuth or a password. Enabled only when `TEST_LOGIN=true` and `TEST_LOGIN_SECRET` are set. Run `pnpm test-login` (optional email and return path) and open the printed URL. Never print `TEST_LOGIN_SECRET` itself or dump `.env`. If either value is empty, ask the user to set them and restart `pnpm dev`. Details below.
-- Never edit files marked `#ddev-generated` in `.ddev/`. DDEV config is local only (`/.ddev` is gitignored); `.ddev/config.generic-app.yaml` (add-on) exposes Next.js port 3000 as `https://plc.ddev.site`.
+- DDEV is optional and documented in [`docs/ddev.md`](docs/ddev.md). When this checkout is the DDEV web container, follow that page: do not run `ddev` commands from inside, and never edit files marked `#ddev-generated` in `.ddev/`.
 
 ## Engineering rules
 
@@ -82,7 +82,7 @@ Available from M1 on (scripts defined in `package.json`):
 spec/            README.md (index), BRIEF.md (read-only), bootstrap-prompt.md (read-only), roadmap.md, open-questions.md, ideas.md
   architecture/  README.md (stack, overview, layout), access-control, data-model, moderation, auth, sync, frontend, operations
   decisions/     README.md (index + template), NNNN-short-title.md (one ADR per file)
-docs/            README.md (index), getting-started.md, development.md, moderation.md, sync.md; deployment.md, observability.md, runbooks/ (M6/M7)
+docs/            README.md (index), getting-started.md, ddev.md, development.md, moderation.md, sync.md; deployment.md, observability.md, runbooks/ (M6/M7)
 src/
   access/        role and access helpers
   auth/          test login helper (`testLogin.ts`) and OAuth (`oauth/`)
@@ -103,7 +103,7 @@ tests/           e2e (Playwright), unit and int (Vitest), helpers, fixtures
 deploy/          helm/payload-cms-community-portal, grafana dashboards (M6)
 .apm/            APM instructions; `apm install` deploys them to each harness
 packages/lint-typecheck-hooks/  APM Stop hook: generate:types, i18n:extract, lint, typecheck
-.ddev/           DDEV config (local only, not committed)
+.ddev/           DDEV config (local only, not committed); see docs/ddev.md
 ```
 
 ## Milestones

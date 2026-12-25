@@ -1,22 +1,17 @@
 # Getting started
 
-Local development runs entirely inside the DDEV `web` container. The project root inside the container is `/app`.
+Run the portal from source with Node.js, MongoDB, S3-compatible storage and SMTP. The public URL of the site is always `NEXT_PUBLIC_SERVER_URL` (no trailing slash). Use that value for browser links, CORS and OAuth callbacks; do not hardcode a hostname.
+
+For the project's DDEV-based local stack, see [Local setup with DDEV](ddev.md).
 
 ## Prerequisites
 
-- [DDEV](https://ddev.com/) with the project's add-ons (MongoDB, Garage S3, Mailpit, Playwright) already configured in `.ddev/`.
-- Node.js 24 and pnpm are provided by the container (corepack). Use **pnpm only**.
+- Node.js 24 and **pnpm only** (corepack). Never commit `package-lock.json` or `yarn.lock`.
+- MongoDB reachable at `DATABASE_URI`. The app database is `plc`; tests use `plc_test`.
+- S3-compatible storage (Garage in this project) with the variables in [`.env.example`](../.env.example).
+- SMTP for outgoing email. Local setups often use Mailpit.
 
 ## First-time setup
-
-On the host:
-
-```bash
-ddev start
-ddev ssh            # or attach your editor to the web container
-```
-
-Inside the container:
 
 ```bash
 cp .env.example .env   # only if .env does not exist yet; then fill in the secrets
@@ -32,31 +27,28 @@ Open:
 
 | What | URL |
 | --- | --- |
-| Website | https://plc.ddev.site |
-| Admin panel | https://plc.ddev.site/admin |
-| Uploaded files (Garage web endpoint) | https://garage.plc.ddev.site:3902/media/... |
-| Mailpit (outgoing email) | https://plc.ddev.site:8026 |
+| Website | `NEXT_PUBLIC_SERVER_URL` |
+| Admin panel | `${NEXT_PUBLIC_SERVER_URL}/admin` |
+| Uploaded files | `${S3_PUBLIC_URL}/media/...` |
 
-The Next.js dev server listens on port 3000 inside the container. The DDEV add-on config `.ddev/config.generic-app.yaml` exposes it through the DDEV router as `https://plc.ddev.site`. DDEV configuration is kept locally and is not committed (`/.ddev` is gitignored). After changing files in `.ddev/`, run `ddev restart` on the host.
-
-Inside the container the server is also reachable at `http://localhost:3000`.
+The Next.js dev server listens on port 3000 (`http://localhost:3000`). Set `NEXT_PUBLIC_SERVER_URL` to the URL browsers actually use, including any reverse proxy or local HTTPS hostname.
 
 ## Environment variables
 
-All variables are documented in [`.env.example`](../.env.example). The most important ones for local development:
+All variables are documented in [`.env.example`](../.env.example). The most important ones:
 
-| Variable | Local value / notes |
+| Variable | Notes |
 | --- | --- |
-| `DATABASE_URI` | `mongodb://db:db@mongo:27017/plc?authSource=admin` |
+| `DATABASE_URI` | MongoDB connection string for the `plc` database |
 | `PAYLOAD_SECRET`, `CRON_SECRET`, `PREVIEW_SECRET` | Random strings, e.g. `openssl rand -hex 32` |
-| `NEXT_PUBLIC_SERVER_URL` | `https://plc.ddev.site` (no trailing slash). Also the base of the OAuth callback URLs. |
-| `S3_ENDPOINT` | `http://garage:3900` (S3 API, inside the DDEV network) |
-| `S3_REGION` / `S3_BUCKET` | `garage` / `garage` |
-| `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | Garage key created by the DDEV add-on |
-| `S3_FORCE_PATH_STYLE` | `true` |
-| `S3_PUBLIC_URL` | `https://garage.plc.ddev.site:3902` (Garage web endpoint, serves files publicly) |
-| `S3_KEY_PREFIX` | Empty locally. Tests set it to `e2e`. |
-| `SMTP_HOST` / `SMTP_PORT` | `127.0.0.1` / `1025` (Mailpit) |
+| `NEXT_PUBLIC_SERVER_URL` | Public URL of the site, no trailing slash. Also the base of the OAuth callback URLs. |
+| `S3_ENDPOINT` | S3 API endpoint |
+| `S3_REGION` / `S3_BUCKET` | Bucket region and name |
+| `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | Storage credentials |
+| `S3_FORCE_PATH_STYLE` | `true` for Garage |
+| `S3_PUBLIC_URL` | Public base URL that serves bucket objects, no trailing slash |
+| `S3_KEY_PREFIX` | Empty in normal use. Tests set it to `e2e`. |
+| `SMTP_HOST` / `SMTP_PORT` | SMTP server used to send mail |
 | `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | See [GitHub OAuth App](#github-oauth-app) |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | See [Google OAuth client](#google-oauth-client) |
 | `GITHUB_TOKEN` | Personal access token for the project sync (public read access is enough) |
@@ -67,9 +59,11 @@ All variables are documented in [`.env.example`](../.env.example). The most impo
 
 Never commit `.env`. When you add a variable, add it to `.env.example` with a comment as well.
 
+DDEV default values for these variables are listed in [Local setup with DDEV](ddev.md#environment-variables).
+
 ## Uploads and images
 
-Uploads (the `media` collection) are stored in Garage through `@payloadcms/storage-s3` under the `media/` key prefix. Payload saves the public URL (`${S3_PUBLIC_URL}/media/...`). `next/image` sends that absolute URL to `/media-image`, which resizes it only when the host matches the current `S3_PUBLIC_URL` or `NEXT_PUBLIC_SERVER_URL`. Relative URLs still go through `/_next/image`. In DDEV, Garage's hostname is a private IP; `/media-image` fetches it because it is the configured file host. The built-in optimizer's private-IP guard stays on outside development.
+Uploads (the `media` collection) are stored in Garage through `@payloadcms/storage-s3` under the `media/` key prefix. Payload saves the public URL (`${S3_PUBLIC_URL}/media/...`). `next/image` sends that absolute URL to `/media-image`, which resizes it only when the host matches the current `S3_PUBLIC_URL` or `NEXT_PUBLIC_SERVER_URL`. Relative URLs still go through `/_next/image`. `/media-image` fetches the configured file host even when that host resolves to a private IP. The built-in optimizer's private-IP guard stays on outside development.
 
 ## Database, seeding and accounts
 
@@ -103,7 +97,7 @@ Other accounts:
 
 - **Admin-created users** (Admin panel → Users → Create) get an email with a link to set their password, valid for 7 days. The email is sent by a background job within a minute.
 - **Self-registration** (the website's `/sign-up` page, or `POST /api/users`) sends an activation link. The account can sign in after activation; `POST /api/users/resend-activation` sends a new link.
-- All emails end up in Mailpit locally.
+- Local SMTP catchers such as Mailpit keep those emails instead of delivering them.
 
 ## Jobs
 
@@ -120,7 +114,7 @@ pnpm test          # both
 # GitHub Actions runs the same suite on every pull request. See docs/ci.md.
 ```
 
-Tests never touch development data. `tests/helpers/testEnv.ts` switches them to the `plc_test` database and the `e2e` S3 key prefix. The integration tests and Playwright's global setup reset `plc_test` (empty collections, migrations, `seed`, the three sample accounts and a few published website entries from `tests/helpers/websiteFixtures.ts`). The test server gets a dummy Google Analytics ID so the cookie banner appears; tests intercept requests to Google. Playwright starts its own dev server on port 3100 (build directory `.next-e2e`, jobs triggered by the tests), so it can run next to `pnpm dev`. The E2E email tests read Mailpit's API at `http://127.0.0.1:8025`. Browsers are installed by the DDEV Playwright add-on. If Playwright reports a missing browser, run `pnpm exec playwright install chromium`.
+Tests never touch development data. `tests/helpers/testEnv.ts` switches them to the `plc_test` database and the `e2e` S3 key prefix. The integration tests and Playwright's global setup reset `plc_test` (empty collections, migrations, `seed`, the three sample accounts and a few published website entries from `tests/helpers/websiteFixtures.ts`). The test server gets a dummy Google Analytics ID so the cookie banner appears; tests intercept requests to Google. Playwright starts its own dev server on port 3100 (build directory `.next-e2e`, jobs triggered by the tests), so it can run next to `pnpm dev`. The E2E email tests read Mailpit's API at `http://127.0.0.1:8025`. If Playwright reports a missing browser, run `pnpm exec playwright install chromium`.
 
 After changing collections or globals, regenerate `src/payload-types.ts` (`pnpm generate:types`; agent turns do this through the Stop hook). After changing admin components, also run `pnpm generate:importmap`. Commit the generated files.
 
@@ -128,20 +122,20 @@ After changing collections or globals, regenerate `src/payload-types.ts` (`pnpm 
 
 Sign-in with GitHub and Google uses these callback URLs, built from `NEXT_PUBLIC_SERVER_URL`:
 
-| Provider | Callback URL (local) |
+| Provider | Callback URL |
 | --- | --- |
-| GitHub | `https://plc.ddev.site/api/users/oauth/github/callback` |
-| Google | `https://plc.ddev.site/api/users/oauth/google/callback` |
+| GitHub | `${NEXT_PUBLIC_SERVER_URL}/api/users/oauth/github/callback` |
+| Google | `${NEXT_PUBLIC_SERVER_URL}/api/users/oauth/google/callback` |
 
-In production, replace `https://plc.ddev.site` with the production `NEXT_PUBLIC_SERVER_URL`. Create separate OAuth apps for local development and for each deployed environment.
+Create separate OAuth apps for local development and for each deployed environment. Substitute the environment's `NEXT_PUBLIC_SERVER_URL` in the provider consoles.
 
 ### GitHub OAuth App
 
 1. Open GitHub **Settings → Developer settings → OAuth Apps → New OAuth App** (or the same page in your organization's settings).
 2. Fill in:
    - **Application name:** `Payload Community (local)`
-   - **Homepage URL:** `https://plc.ddev.site`
-   - **Authorization callback URL:** `https://plc.ddev.site/api/users/oauth/github/callback`
+   - **Homepage URL:** the environment's `NEXT_PUBLIC_SERVER_URL`
+   - **Authorization callback URL:** `${NEXT_PUBLIC_SERVER_URL}/api/users/oauth/github/callback`
    - Leave **Enable Device Flow** unchecked.
 3. Click **Register application**, then **Generate a new client secret**.
 4. Put the values into `.env` as `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
@@ -155,14 +149,14 @@ The portal requests the `read:user` and `user:email` scopes when users sign in; 
 3. **APIs & Services → Credentials → Create credentials → OAuth client ID**:
    - **Application type:** Web application
    - **Name:** `Payload Community (local)`
-   - **Authorized JavaScript origins:** `https://plc.ddev.site`
-   - **Authorized redirect URIs:** `https://plc.ddev.site/api/users/oauth/google/callback`
+   - **Authorized JavaScript origins:** the environment's `NEXT_PUBLIC_SERVER_URL`
+   - **Authorized redirect URIs:** `${NEXT_PUBLIC_SERVER_URL}/api/users/oauth/google/callback`
 4. Click **Create** and put the values into `.env` as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
 
 A single Google client can list several redirect URIs, but separate clients per environment keep secrets isolated.
 
 ## Troubleshooting
 
-- **`https://plc.ddev.site` shows a DDEV 502 page:** the dev server is not running. Start `pnpm dev` inside the container.
-- **Uploads fail with `getaddrinfo ... garage`, or Garage URLs return 502:** the Garage container is not running. Check `ddev describe` on the host and run `ddev restart`.
-- **Port 3000 is already in use:** another `next dev` is running in the container. Stop it, or use the running one.
+- **The site URL does not load, or a reverse proxy returns 502:** the dev server is not running. Start `pnpm dev`. Confirm `NEXT_PUBLIC_SERVER_URL` matches the URL you open.
+- **Uploads fail because the S3 host cannot be resolved:** `S3_ENDPOINT` or the storage service is unreachable from this process.
+- **Port 3000 is already in use:** another `next dev` is running. Stop it, or use the running one.

@@ -22,7 +22,7 @@ Plugin: `payload-oauth2` 1.0.21, two instances ([ADR-001](../decisions/0001-oaut
 | PKCE | enabled (S256) | enabled (S256) |
 | enabled when | `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` set | `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` set |
 
-Local dev: `NEXT_PUBLIC_SERVER_URL=https://plc.ddev.site` (the DDEV add-on routes it to the Next.js server on port 3000) → callbacks e.g. `https://plc.ddev.site/api/users/oauth/github/callback`.
+Callbacks are `{NEXT_PUBLIC_SERVER_URL}/api/users/oauth/{github|google}/callback`. Set `NEXT_PUBLIC_SERVER_URL` to the public URL of the environment (no trailing slash). DDEV default hosts are in [`docs/ddev.md`](../../docs/ddev.md).
 
 Implementation status: M2 shipped the admin side (login page with provider buttons, invitations, registration and activation through the REST API, resend endpoint). M4 added the website pages `/sign-in`, `/sign-up`, `/account` and the connect flow of [§12.3](#123-connect-another-provider-while-signed-in-approved-idea-i1) (`src/website/auth/`, `src/auth/connectIntent.ts`).
 
