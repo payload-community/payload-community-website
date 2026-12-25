@@ -137,6 +137,13 @@ msgstr "Blog"
 msgid "Build"
 msgstr "Build"
 
+#. Page title: listing of Payload builds
+#. Project type plural: community Payload builds
+#: src/website/labels.ts
+#: src/website/listing/copy.ts
+msgid "Builds"
+msgstr "Builds"
+
 #. Card footer of a community post: who wrote it
 #. News post byline
 #: src/app/(frontend)/news/[slug]/page.tsx
@@ -180,6 +187,15 @@ msgstr "Community"
 msgctxt "Site wordmark"
 msgid "Community"
 msgstr "Community"
+
+#: src/website/listing/copy.ts
+msgid "Community builds of Payload CMS: forks and distributions with extra features, patches or merged changes on top of the official releases."
+msgstr "Community builds of Payload CMS: forks and distributions with extra features, patches or merged changes on top of the official releases."
+
+#. Short description on the Projects page card that links to the builds listing
+#: src/website/listing/ProjectTypeCards.tsx
+msgid "Community distributions of Payload with extra features, patches or merged changes."
+msgstr "Community distributions of Payload with extra features, patches or merged changes."
 
 #: src/website/contributors/labels.ts
 msgid "Companies and groups in the Payload community. GitHub organizations are ranked by contributions to their project repositories; community groups are ranked by their members."
@@ -323,11 +339,6 @@ msgstr "Delete my account"
 msgid "Deleting your account cannot be undone. Your published news, resources and projects stay on the site and are shown as submitted by a former member."
 msgstr "Deleting your account cannot be undone. Your published news, resources and projects stay on the site and are shown as submitted by a former member."
 
-#. Project type: a Payload demo
-#: src/website/labels.ts
-msgid "Demo"
-msgstr "Demo"
-
 #. Button: unlink a GitHub/Google account, e.g. 'Disconnect GitHub'
 #: src/app/(frontend)/account/page.tsx
 msgid "Disconnect {providerName}"
@@ -375,6 +386,27 @@ msgstr "Enter your email address."
 #: src/website/auth/SignUpForm.tsx
 msgid "Enter your name."
 msgstr "Enter your name."
+
+#. Project type: a Payload example project
+#: src/website/labels.ts
+msgid "Example"
+msgstr "Example"
+
+#: src/website/listing/copy.ts
+msgid "Example Payload projects and starter apps that show how to build with Payload. Search, filter by topic, and sort by stars or last update."
+msgstr "Example Payload projects and starter apps that show how to build with Payload. Search, filter by topic, and sort by stars or last update."
+
+#. Page title: listing of Payload example projects
+#. Project type plural: Payload example projects
+#: src/website/labels.ts
+#: src/website/listing/copy.ts
+msgid "Examples"
+msgstr "Examples"
+
+#. Short description on the Projects page card that links to the plugins listing
+#: src/website/listing/ProjectTypeCards.tsx
+msgid "Extensions that add features to a Payload app."
+msgstr "Extensions that add features to a Payload app."
 
 #. Accessible name of the filter form on listing pages
 #: src/website/listing/components.tsx
@@ -428,6 +460,9 @@ msgstr "How contributions are rated"
 msgid "How organizations are ranked"
 msgstr "How organizations are ranked"
 
+#. Link from the builds listing to the About page section
+#. Link from the examples listing to the About page section
+#. Link from the plugins listing to the About page section
 #. Link from the projects listing to the About page section
 #: src/website/listing/copy.ts
 msgid "How projects are collected"
@@ -693,8 +728,12 @@ msgid "Payload core"
 msgstr "Payload core"
 
 #: src/website/listing/copy.ts
-msgid "Payload plugins, builds and demos found on GitHub and npm, with stars, versions and weekly downloads."
-msgstr "Payload plugins, builds and demos found on GitHub and npm, with stars, versions and weekly downloads."
+msgid "Payload plugins found on GitHub and npm, plus plugins added by the community. Search, filter by topic, and sort by stars or last update."
+msgstr "Payload plugins found on GitHub and npm, plus plugins added by the community. Search, filter by topic, and sort by stars or last update."
+
+#: src/website/listing/copy.ts
+msgid "Payload plugins, builds and examples found on GitHub and npm, with stars, versions and weekly downloads."
+msgstr "Payload plugins, builds and examples found on GitHub and npm, with stars, versions and weekly downloads."
 
 #: src/website/contributors/labels.ts
 msgid "People who contribute to Payload project repositories on GitHub, ranked by commits, merged pull requests and reviews."
@@ -717,6 +756,13 @@ msgstr "Please confirm that you have read the privacy policy."
 #: src/website/labels.ts
 msgid "Plugin"
 msgstr "Plugin"
+
+#. Page title: listing of Payload plugins
+#. Project type plural: Payload plugins
+#: src/website/labels.ts
+#: src/website/listing/copy.ts
+msgid "Plugins"
+msgstr "Plugins"
 
 #. Admin bar: used in "New post" / "Edit post"
 #: src/components/AdminBar/index.tsx
@@ -828,10 +874,20 @@ msgstr "Save settings"
 msgid "Score"
 msgstr "Score"
 
+#. Search field label on the builds listing
+#: src/website/listing/copy.ts
+msgid "Search builds"
+msgstr "Search builds"
+
 #. Search field on contributors
 #: src/website/contributors/labels.ts
 msgid "Search by GitHub login"
 msgstr "Search by GitHub login"
+
+#. Search field label on the examples listing
+#: src/website/listing/copy.ts
+msgid "Search examples"
+msgstr "Search examples"
 
 #. Search field label on the news listing
 #: src/website/listing/copy.ts
@@ -842,6 +898,11 @@ msgstr "Search news"
 #: src/website/contributors/labels.ts
 msgid "Search organizations"
 msgstr "Search organizations"
+
+#. Search field label on the plugins listing
+#: src/website/listing/copy.ts
+msgid "Search plugins"
+msgstr "Search plugins"
 
 #. Search field label on the projects listing
 #: src/website/listing/copy.ts
@@ -930,10 +991,18 @@ msgstr "Sort by"
 msgid "Source"
 msgstr "Source"
 
+#. Short description on the Projects page card that links to the examples listing
+#: src/website/listing/ProjectTypeCards.tsx
+msgid "Starter apps and sample projects that show how to build with Payload."
+msgstr "Starter apps and sample projects that show how to build with Payload."
+
 #: src/app/(frontend)/account/page.tsx
 msgid "Submissions are created and edited in the admin panel. Moderators review them before they are published."
 msgstr "Submissions are created and edited in the admin panel. Moderators review them before they are published."
 
+#. Button on the builds listing
+#. Button on the examples listing
+#. Button on the plugins listing
 #. Button on the projects listing
 #: src/website/listing/copy.ts
 msgid "Submit a project"
@@ -977,8 +1046,20 @@ msgid "The email or password is incorrect. After 5 failed attempts the account i
 msgstr "The email or password is incorrect. After 5 failed attempts the account is locked for 10 minutes."
 
 #: src/website/listing/copy.ts
-msgid "The list is collected from GitHub repositories tagged payload-plugin, payload-build or payload-demo and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a project by hand."
-msgstr "The list is collected from GitHub repositories tagged payload-plugin, payload-build or payload-demo and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a project by hand."
+msgid "The list is collected from GitHub repositories tagged payload-build and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a build by hand."
+msgstr "The list is collected from GitHub repositories tagged payload-build and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a build by hand."
+
+#: src/website/listing/copy.ts
+msgid "The list is collected from GitHub repositories tagged payload-example and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add an example by hand."
+msgstr "The list is collected from GitHub repositories tagged payload-example and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add an example by hand."
+
+#: src/website/listing/copy.ts
+msgid "The list is collected from GitHub repositories tagged payload-plugin and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a plugin by hand."
+msgstr "The list is collected from GitHub repositories tagged payload-plugin and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a plugin by hand."
+
+#: src/website/listing/copy.ts
+msgid "The list is collected from GitHub repositories tagged payload-plugin, payload-build or payload-example and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a project by hand."
+msgstr "The list is collected from GitHub repositories tagged payload-plugin, payload-build or payload-example and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a project by hand."
 
 #: src/website/auth/SignUpForm.tsx
 msgid "The passwords do not match."

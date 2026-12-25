@@ -33,7 +33,7 @@ export const CollectionList: Block = {
       options: [
         { label: 'Plugin', value: 'plugin' },
         { label: 'Build', value: 'build' },
-        { label: 'Demo', value: 'demo' },
+        { label: 'Example', value: 'example' },
       ],
     },
     {

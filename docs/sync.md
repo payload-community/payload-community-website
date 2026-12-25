@@ -3,7 +3,7 @@
 The portal imports community content from three places:
 
 - **Posts** from the sources listed under *Synchronization → Post Sources* (today the Payload blog), every 6 hours.
-- **Projects** from GitHub repositories with the `payload-plugin`, `payload-build` or `payload-demo` topic, enriched with npm data, daily at 03:00 UTC.
+- **Projects** from GitHub repositories with the `payload-plugin`, `payload-build` or `payload-example` topic (stored as plugin, build or example), enriched with npm data, daily at 03:00 UTC.
 - **Contributors** from those project repositories plus `payloadcms/payload`, daily at 04:00 UTC ([ADR-035](../spec/decisions/0035-contribution-rating.md)). The same run creates portal organizations for GitHub Organization owners of published projects and ranks those organizations by contributions to their project repositories ([ADR-044](../spec/decisions/0044-github-organization-sync.md)).
 
 All three run as background jobs on the `sync` queue. The design is in [spec §11](../spec/architecture/sync.md).

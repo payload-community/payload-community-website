@@ -8,6 +8,8 @@ import * as migration_20261224_210000_about_and_home_copy from './20261224_21000
 import * as migration_20261225_plugins_to_projects from './20261225_plugins_to_projects';
 import * as migration_20261225_projects_page_copy from './20261225_projects_page_copy';
 import * as migration_20261225_marketplace_section from './20261225_marketplace_section';
+import * as migration_20261225_project_type_pages from './20261225_project_type_pages';
+import * as migration_20261225_payload_example_topic from './20261225_payload_example_topic';
 
 export const migrations = [
   {
@@ -59,5 +61,15 @@ export const migrations = [
     up: migration_20261225_marketplace_section.up,
     down: migration_20261225_marketplace_section.down,
     name: '20261225_marketplace_section'
+  },
+  {
+    up: migration_20261225_project_type_pages.up,
+    down: migration_20261225_project_type_pages.down,
+    name: '20261225_project_type_pages'
+  },
+  {
+    up: migration_20261225_payload_example_topic.up,
+    down: migration_20261225_payload_example_topic.down,
+    name: '20261225_payload_example_topic'
   },
 ];

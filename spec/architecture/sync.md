@@ -51,7 +51,7 @@ Upsert: find post by `url`; create when missing; update only when a mapped field
 
 All calls use `@octokit/rest` with `GITHUB_TOKEN`, `@octokit/plugin-throttling` + `@octokit/plugin-retry` (rate limits) — validated with `zod`.
 
-1. **Search**: three queries, `topic:payload-plugin fork:true`, `topic:payload-build fork:true`, `topic:payload-demo fork:true` (`GET /search/repositories?q=…&sort=updated&per_page=100&page=n`, `octokit.paginate`). A repository found under more than one topic is stored once; type priority is `plugin` > `build` > `demo`. GitHub returns at most 1,000 results per search; no date slicing in v1 (T4). If any search has `total_count > 1000` or `incomplete_results`, or any search fails, the run imports what it got, **skips hiding** (step 5), logs a warning and records `partial` in the job summary so the cap is noticed before it matters.
+1. **Search**: three queries, `topic:payload-plugin fork:true`, `topic:payload-build fork:true`, `topic:payload-example fork:true` (`GET /search/repositories?q=…&sort=updated&per_page=100&page=n`, `octokit.paginate`). A repository found under more than one topic is stored once; type priority is `plugin` > `build` > `example`. A winning `payload-example` topic stores `type: example`. GitHub returns at most 1,000 results per search; no date slicing in v1 (T4). If any search has `total_count > 1000` or `incomplete_results`, or any search fails, the run imports what it got, **skips hiding** (step 5), logs a warning and records `partial` in the job summary so the cap is noticed before it matters.
 2. **Filter**: keep `fork == false`, or `fork == true && stargazers_count > 2`.
 3. **npm enrichment** for each kept repo (concurrency 4 via `p-limit`):
    - `GET /repos/{owner}/{repo}/contents/package.json` (root only). Missing file, invalid JSON, `private: true`, missing `name`, or `workspaces` present with no publishable root package → npm fields empty (monorepo case).
@@ -114,7 +114,7 @@ Daily at 04:00 UTC on the `sync` queue. Builds the repository set from published
 |---|---|---|---|
 | Payload blog | `GET https://payloadcms.com/api/posts?depth=1&sort=-publishedOn&limit=50&page=N&where[_status][equals]=published` | none | syncPosts |
 | Blog images | `image.url` (currently `*.public.blob.vercel-storage.com`) | none | syncPosts |
-| GitHub search | `GET https://api.github.com/search/repositories?q=topic:payload-plugin+fork:true&per_page=100&page=N` (same for `payload-build` and `payload-demo`) | `GITHUB_TOKEN` | syncProjects |
+| GitHub search | `GET https://api.github.com/search/repositories?q=topic:payload-plugin+fork:true&per_page=100&page=N` (same for `payload-build` and `payload-example`) | `GITHUB_TOKEN` | syncProjects |
 | GitHub repo | `GET https://api.github.com/repos/{owner}/{repo}` | `GITHUB_TOKEN` | syncProjects (manual) |
 | GitHub contents | `GET https://api.github.com/repos/{owner}/{repo}/contents/package.json` | `GITHUB_TOKEN` | syncProjects |
 | npm registry | `GET https://registry.npmjs.org/{name}` (abbreviated metadata not used: needs `time`) | none | syncProjects |

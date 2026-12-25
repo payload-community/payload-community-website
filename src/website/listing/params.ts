@@ -32,12 +32,19 @@ const common = {
   q: parseAsString.withDefault(''),
 }
 
+const projectTypeListing = {
+  ...common,
+  sort: parseAsStringLiteral(PROJECT_SORTS).withDefault('stars'),
+  topic: parseAsString,
+}
+
 export const listingParsers = {
+  builds: projectTypeListing,
+  examples: projectTypeListing,
   news: { ...common, source: parseAsString, tag: parseAsString },
+  plugins: projectTypeListing,
   projects: {
-    ...common,
-    sort: parseAsStringLiteral(PROJECT_SORTS).withDefault('stars'),
-    topic: parseAsString,
+    ...projectTypeListing,
     type: parseAsStringLiteral(PROJECT_TYPES),
   },
   resources: {
@@ -51,20 +58,36 @@ export const listingParsers = {
 export type ListingSection = keyof typeof listingParsers
 
 export const listingLoaders = {
+  builds: createLoader(listingParsers.builds),
+  examples: createLoader(listingParsers.examples),
   news: createLoader(listingParsers.news),
+  plugins: createLoader(listingParsers.plugins),
   projects: createLoader(listingParsers.projects),
   resources: createLoader(listingParsers.resources),
 }
 
 export const listingSerializers = {
+  builds: createSerializer(listingParsers.builds),
+  examples: createSerializer(listingParsers.examples),
   news: createSerializer(listingParsers.news),
+  plugins: createSerializer(listingParsers.plugins),
   projects: createSerializer(listingParsers.projects),
   resources: createSerializer(listingParsers.resources),
 }
 
 export type NewsParams = inferParserType<typeof listingParsers.news>
 export type ProjectsParams = inferParserType<typeof listingParsers.projects>
+export type ProjectTypeListingParams = inferParserType<typeof listingParsers.plugins>
 export type ResourcesParams = inferParserType<typeof listingParsers.resources>
+
+export const PROJECT_TYPE_LISTINGS = {
+  build: { path: '/projects/builds', section: 'builds' },
+  example: { path: '/projects/examples', section: 'examples' },
+  plugin: { path: '/projects/plugins', section: 'plugins' },
+} as const satisfies Record<
+  (typeof PROJECT_TYPES)[number],
+  { path: string; section: 'builds' | 'examples' | 'plugins' }
+>
 
 /** Trimmed, length-limited search text, or `null` when empty. */
 export const normalizeQuery = (q: string): string | null => {
@@ -77,7 +100,10 @@ export const normalizePage = (page: number): number =>
   Number.isFinite(page) && page >= 1 ? Math.floor(page) : 1
 
 export const LISTING_PATHS: Record<ListingSection, string> = {
+  builds: '/projects/builds',
+  examples: '/projects/examples',
   news: '/news',
+  plugins: '/projects/plugins',
   projects: '/projects',
   resources: '/resources',
 }
