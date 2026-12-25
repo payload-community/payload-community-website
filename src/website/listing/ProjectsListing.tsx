@@ -25,6 +25,8 @@ import {
   listingHref,
   listingLoaders,
   LISTING_PATHS,
+  type ProjectsParams,
+  type ProjectTypeListingParams,
 } from './params'
 import { ProjectTypeCards } from './ProjectTypeCards'
 import { projectsQuery } from './where'
@@ -45,12 +47,16 @@ export async function ProjectsListing({
   section: ProjectsListingSection
 }) {
   const i18n = initLingui()
-  const lockedType: ProjectType | undefined =
-    section === 'projects' ? undefined : TYPE_LISTING_SECTIONS[section]
-  const params =
+  const loaded:
+    | { lockedType: undefined; params: ProjectsParams }
+    | { lockedType: ProjectType; params: ProjectTypeListingParams } =
     section === 'projects'
-      ? await listingLoaders.projects(searchParams)
-      : await listingLoaders[section](searchParams)
+      ? { lockedType: undefined, params: await listingLoaders.projects(searchParams) }
+      : {
+          lockedType: TYPE_LISTING_SECTIONS[section],
+          params: await listingLoaders[section](searchParams),
+        }
+  const { lockedType, params } = loaded
   const copy = LISTING_COPY[section]
   const path = LISTING_PATHS[section]
   const filtered = hasActiveFilters(section, params)
