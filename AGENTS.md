@@ -96,7 +96,7 @@ src/
   cli/           CLI entry point (migrate, seed, seed-dev, worker); bundled into cli.mjs with self-test in M6
   migrations/    Payload migrations (incl. partial unique indexes)
   app/           Next.js routes: (frontend) website, (payload) admin + API; api/health (M6)
-  website/       website data access, listings, detail and auth components, consent, metadata
+  website/       website data access, listings, detail, profiles and auth components, consent, metadata
   lingui/        Lingui server/client wiring
   locales/       Lingui catalogs
 tests/           e2e (Playwright), unit and int (Vitest), helpers, fixtures

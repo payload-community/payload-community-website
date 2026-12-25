@@ -80,3 +80,4 @@ ADR-001 to ADR-022 were written as a single log during M0 and keep their origina
 | [044](0044-github-organization-sync.md) | Auto-create GitHub organizations from project owners | Proposed | 2026-12-24 |
 | [045](0045-about-and-home-catalog-copy.md) | About and Home pages explain the catalog | Proposed | 2026-12-24 |
 | [046](0046-projects-collection.md) | Projects collection replaces Plugins and Builds | Proposed | 2026-12-24 |
+| [047](0047-user-profile-pages.md) | Public profile pages for users and contributors | Proposed | 2026-12-25 |

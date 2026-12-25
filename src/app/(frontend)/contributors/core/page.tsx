@@ -20,6 +20,7 @@ import { MethodNote } from '@/website/listing/MethodNote'
 import { pageMetadata } from '@/website/metadata'
 import { findContributors, findOrganizationOptions } from '@/website/contributors/data'
 import { CONTRIBUTORS_COPY, PERIOD_LABELS } from '@/website/contributors/labels'
+import { profilePath } from '@/users/username'
 import {
   contributorLoaders,
   contributorSerializers,
@@ -124,14 +125,12 @@ export default async function CoreContributorsPage({ searchParams }: Args) {
                   width={40}
                 />
                 <div className="min-w-0 flex-1">
-                  <a
+                  <Link
                     className="font-medium hover:underline"
-                    href={`https://github.com/${contributor.login}`}
-                    rel="noopener noreferrer"
-                    target="_blank"
+                    href={profilePath({ id: contributor.id, login: contributor.login })}
                   >
                     {contributor.login}
-                  </a>
+                  </Link>
                   <div className="mt-1 flex flex-wrap gap-2 text-sm text-muted-foreground">
                     {contributor.isMember && (
                       <span className="rounded bg-success/15 px-1.5 text-success">

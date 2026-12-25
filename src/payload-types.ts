@@ -290,6 +290,39 @@ export interface PostMedia {
 export interface User {
   id: string;
   name?: string | null;
+  /**
+   * Public profile URL: /u/{username}. Leave empty to use your GitHub login or account id.
+   */
+  username?: string | null;
+  /**
+   * Free-form text shown on your public profile.
+   */
+  bio?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * GitHub, GitLab, social networks and websites shown on your profile.
+   */
+  links?:
+    | {
+        type: 'github' | 'gitlab' | 'website' | 'x' | 'linkedin' | 'mastodon' | 'other';
+        url: string;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   roles?: ('admin' | 'moderator')[] | null;
   notifications?: {
     /**
@@ -985,6 +1018,7 @@ export interface OrganizationMember {
     name?: string | null;
     avatarUrl?: string | null;
     githubLogin?: string | null;
+    username?: string | null;
   };
   updatedAt: string;
   createdAt: string;
@@ -2052,6 +2086,7 @@ export interface OrganizationMembersSelect<T extends boolean = true> {
         name?: T;
         avatarUrl?: T;
         githubLogin?: T;
+        username?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -2062,6 +2097,16 @@ export interface OrganizationMembersSelect<T extends boolean = true> {
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  username?: T;
+  bio?: T;
+  links?:
+    | T
+    | {
+        type?: T;
+        url?: T;
+        label?: T;
+        id?: T;
+      };
   roles?: T;
   notifications?:
     | T

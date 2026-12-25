@@ -34,7 +34,7 @@ Legend: ✔ allowed, ✘ denied, **own** = `createdBy == user.id`, **pub** = `_s
 | Header/Footer globals | read | read | read | update | ✔ |
 | Redirects | read (plugin default) | ✘ write | ✘ write | all | ✔ |
 | Post Sources | read | read | read | all | ✔ |
-| Users | create = registration only | self | read (no emails), self update | all | ✔ |
+| Users | create = registration only; read verified public fields | read public fields; update self | read (no emails), self update | all | ✔ |
 | Jobs / manual sync trigger | ✘ | ✘ | ✘ | ✔ | `CRON_SECRET` |
 | Sync runs | ✘ | ✘ | ✘ | ✔ | ✔ |
 

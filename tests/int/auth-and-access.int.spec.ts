@@ -34,9 +34,11 @@ afterAll(async () => {
 })
 
 describe('users', () => {
-  it('lets a regular user read only their own account', async () => {
+  it('lets a regular user read public profiles and only their own email', async () => {
     const { docs } = await payload.find({ collection: 'users', ...asUser(users.user) })
-    expect(docs.map((u) => u.email)).toEqual([testUsers.user.email])
+    expect(docs.length).toBeGreaterThan(1)
+    expect(docs.find((u) => u.id === users.user.id)?.email).toBe(testUsers.user.email)
+    expect(docs.find((u) => u.id === users.admin.id)?.email).toBeUndefined()
   })
 
   it('ignores roles a regular user tries to give themselves', async () => {

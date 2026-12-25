@@ -8,7 +8,7 @@ Part of the [architecture](README.md). Section numbers are global across the arc
 
 All collections have `createdAt` / `updatedAt`. Admin groups: **Content** (Posts, Resources, Projects), **Media** (Media, Post Media), **Website** (Pages, Header, Footer, Redirects), **Synchronization** (Post Sources, Sync runs, Contributors, Contribution repositories, Contributions, Organizations), **Administration** (Users, Jobs).
 
-**Unique-when-set fields** (`users.githubId`, `users.googleId`, `posts.url`, `post-media.originalUrl`, `projects.fullName`, `organizations.githubLogin`) — [ADR-024](../decisions/0024-unique-optional-fields-partial-indexes.md):
+**Unique-when-set fields** (`users.githubId`, `users.googleId`, `users.username`, `posts.url`, `post-media.originalUrl`, `projects.fullName`, `organizations.githubLogin`) — [ADR-024](../decisions/0024-unique-optional-fields-partial-indexes.md):
 - The field config has `index: true` but **not** `unique: true`. Payload's `unique` on an optional field creates a *sparse* unique index (checked in `@payloadcms/db-mongodb` 3.90.2 `buildSchema`), and MongoDB sparse indexes still index explicit `null`, so two documents with a cleared value would collide.
 - A Payload migration (`src/migrations/*_unique_optional_fields.ts`) creates partial unique indexes: `createIndex({ <field>: 1 }, { name: 'uniq_<field>', unique: true, partialFilterExpression: { <field>: { $type: 'string' } } })`. Missing and `null` values are excluded.
 - A shared field hook `emptyToNull` (in `beforeValidate`) turns `''` and whitespace into `null`, so an empty string never reaches the index.
@@ -40,6 +40,9 @@ Plus a custom sidebar UI field `moderationActions` (Approve / Reject / Unpublish
 | `email` | email (auth built-in), unique | Set on create (registration form, admin, or OAuth); update: admin only. |
 | `_verified` | built-in (auth `verify`) | `true` for OAuth users (provider-verified email) and admin-created users; self-registered users get `true` after clicking the activation link. |
 | `name` | text | Self + admin can update. From provider on first sign-in; not overwritten later if edited. |
+| `username` | text, unique when set ([ADR-024](../decisions/0024-unique-optional-fields-partial-indexes.md)) | Public profile handle. Self + admin can update. Empty values become `null`. Defaults to the GitHub login when that handle is free ([ADR-047](../decisions/0047-user-profile-pages.md)). |
+| `bio` | rich text (Lexical) | Public profile description. Self + admin can update. |
+| `links` | array of `type`, `url`, optional `label` | Public links (GitHub, GitLab, social networks, websites). Self + admin can update. |
 | `avatarUrl` | text | Read-only; refreshed from provider on each OAuth sign-in. |
 | `githubId` | text, index, unique when set ([ADR-024](../decisions/0024-unique-optional-fields-partial-indexes.md)) | Read-only; set by OAuth. |
 | `githubLogin` | text | Read-only; refreshed on each GitHub sign-in. |
@@ -56,7 +59,7 @@ Collection access:
 | admin panel (`access.admin`) | – | ✔ (verified) | ✔ | ✔ |
 | create (REST/GraphQL) | ✔ registration only (`name`, `email`, `password`) | ✘ | ✘ | ✔ |
 | create (admin panel) | – | ✘ | ✘ | ✔ |
-| read | ✘ | self | all (email field: self/admin only) | all |
+| read | verified users, public fields only | all verified users; private fields: self | all (email field: self/admin only) | all |
 | update | ✘ | self (not roles/email/provider IDs) | self | all |
 | delete | ✘ | self | self | all |
 
@@ -65,7 +68,8 @@ Collection access:
 - **Admin-created users** are created with `_verified: true`, a random password, and an invitation email ([§10](operations.md#10-email), [ADR-002](../decisions/0002-admin-created-accounts-invitation.md)).
 - **No first-user registration screen**: the `beforeOperation` guard also rejects `/api/users/first-register` (it would bypass verification); first admins come from `ADMIN_GITHUB_LOGINS` / `ADMIN_EMAILS` (OAuth, or a verified password account whose email is listed) or `pnpm seed:dev` locally ([ADR-004](../decisions/0004-first-admin-and-first-register.md)).
 - **Password requirement**: the `beforeOperation` hook on create sets a random 32-byte password for admin-created users and for trusted creates (`overrideAccess` with `_verified: true`, e.g. OAuth and seeds) that pass none. The admin create view requires password inputs, so a UI field pre-fills and hides them (T1). Minimum length 10 for passwords chosen by users.
-- **Populating**: relationships to users return only `name`, `avatarUrl` and `githubLogin` (`defaultPopulate`).
+- **Populating**: relationships to users return only `name`, `avatarUrl`, `githubLogin` and `username` (`defaultPopulate`).
+- **Public profiles** ([ADR-047](../decisions/0047-user-profile-pages.md)): anonymous readers can read verified users. Field access hides `email`, `roles`, provider IDs, notification settings and invitation data.
 - **Deletion** (self or admin): `beforeDelete` anonymizes **all** the user's content ([ADR-011](../decisions/0011-account-deletion-anonymizes-content.md)): `createdBy` → `null` on Posts/Resources/Projects/Post Media, in every status; entries are shown as "Former member". Pending entries stay in the moderation queue; no author notifications are sent for anonymized entries. The latest version of each entry is cleared too (so the moderation queue shows no author); older versions keep the ID of the deleted user (no personal data beyond the ID).
 
 ### 4.3 `post-sources`

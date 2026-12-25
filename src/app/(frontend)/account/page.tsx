@@ -16,6 +16,9 @@ import { getCurrentUser } from '@/website/auth/session'
 import { SignOutButton } from '@/website/auth/SignOutButton'
 import { Avatar, DetailSection } from '@/website/detail-components'
 import { pageMetadata } from '@/website/metadata'
+import { ProfileForm } from '@/website/profiles/ProfileForm'
+import { lexicalPlaintext } from '@/seed/pageCopy'
+import { profilePath } from '@/users/username'
 
 type Args = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 
@@ -68,6 +71,26 @@ export default async function AccountPage({ searchParams }: Args) {
             params.disconnected ? 'disconnected' : null,
           ]}
         />
+
+        <DetailSection
+          title={i18n._(msg({ comment: 'Account page section heading', message: 'Public profile' }))}
+        >
+          <p className="text-sm text-muted-foreground">
+            <Trans>Your public profile shows your name, description, links and organizations.</Trans>{' '}
+            <Link className="underline" href={profilePath(user)}>
+              <Trans comment="Link from account settings to the public profile">View profile</Trans>
+            </Link>
+          </p>
+          <ProfileForm
+            bio={user.bio ? lexicalPlaintext(user.bio) : ''}
+            links={(user.links ?? []).map((link) => ({
+              label: link.label,
+              type: link.type,
+              url: link.url,
+            }))}
+            username={user.username ?? ''}
+          />
+        </DetailSection>
 
         <DetailSection
           title={i18n._(msg({ comment: 'Account page section heading', message: 'Your content' }))}

@@ -59,7 +59,8 @@ Sign-in methods (website and admin): GitHub, Google, email + password. Sign-up m
 - Account pre-hijacking via an unverified registration is neutralized as described in [§12.1](#121-oauth-sign-in--sign-up).
 - Login CSRF is mitigated by PKCE (the plugin does not verify `state`); connecting a provider additionally requires the signed intent cookie set by a POST.
 - Rate limiting on `/api/users` (create), `/api/users/login`, `/forgot-password`, `/resend-activation`, OAuth endpoints — at the ingress, since Payload has none built in.
-- Relationships to users (`createdBy`, `moderatedBy`) populate only `name`, `avatarUrl` and `githubLogin` (`defaultPopulate`), never email or sessions.
+- Relationships to users (`createdBy`, `moderatedBy`) populate only `name`, `avatarUrl`, `githubLogin` and `username` (`defaultPopulate`), never email or sessions.
+- Public profile pages read verified users through access control. Private fields stay hidden ([ADR-047](../decisions/0047-user-profile-pages.md)).
 - Payload sessions (`useSessions`) store all sessions in an array on the user document; two logins of the same user at the same moment can drop one session (seen in parallel E2E tests). Harmless in practice (the user signs in again); E2E runs with one worker.
 
 ### 12.5 Test login (manual and agent testing)
