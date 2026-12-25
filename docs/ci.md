@@ -4,6 +4,8 @@ Every pull request, and every push to `develop` or `main`, runs [`.github/workfl
 
 Title every GitHub pull request and merge request with a Conventional Commit (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, and the other types listed in [`AGENTS.md`](../AGENTS.md)). A squash merge copies that title onto the target branch, and [releases](releases.md) build the changelog from those commits.
 
+Name feature request branches `feat/<short-description>` and bugfix branches `fix/<short-description>`, following the same Conventional Commit types. Use lowercase kebab-case after the slash, for example `feat/project-type-filter` or `fix/login-redirect`.
+
 | Job | Command |
 |---|---|
 | `checks` | `pnpm lint`, `pnpm i18n:extract` (no catalog diff), `pnpm typecheck`, `pnpm build` |

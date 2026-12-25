@@ -22,6 +22,7 @@ What the portal must do, how it is designed, and why. Developer, moderator and o
 
 - File names: lowercase kebab-case; uppercase only for conventional entry files (`README.md`, `BRIEF.md`, `AGENTS.md`, `CHANGELOG.md`).
 - Commits, GitHub pull request titles, and merge request titles use Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`).
+- Feature request branches are named `feat/<short-description>` and bugfix branches are named `fix/<short-description>`, following the same Conventional Commit types. Use lowercase kebab-case after the slash, for example `feat/project-type-filter` or `fix/login-redirect`.
 - ADRs: `decisions/NNNN-short-title.md`, referenced in text as `ADR-NNN`.
 - Architecture section numbers (`§6.3`) are global across `architecture/` files and stay stable.
 - Open questions: `Q<n>` (product), `T<n>` (technical), `P<n>` (proposed changes to read-only documents); numbers are never reused.
