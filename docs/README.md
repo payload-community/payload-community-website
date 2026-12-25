@@ -3,8 +3,8 @@
 - [Getting started](getting-started.md): local setup, database, seeding, test accounts and `/test/login`.
 - [Website development](development.md): translations, data access, caching, SEO and tests for the public website.
 - [Moderation guide](moderation.md): the moderation queue, actions and emails, for moderators and admins.
-- [Synchronization guide](sync.md): post and project sync schedules, manual runs and troubleshooting.
-- [Continuous integration](ci.md): pull request checks, Conventional Commit titles for pull requests and merge requests, and the `ci` status to require before merge.
+- [Synchronization guide](sync.md): post and plugin sync schedules, manual runs and troubleshooting.
+- [Continuous integration](ci.md): pull request checks, Conventional Commit titles for pull requests and merge requests, `feat/*` and `fix/*` branch names, and the `ci` status to require before merge.
 - [Releases](releases.md): cutting a version, the generated changelog, develop-branch images, and the container image on GHCR.
 - [Deployment](deployment.md): running the container image, including migrations and seed (`node cli.mjs migrate`, `node cli.mjs seed`).
 
