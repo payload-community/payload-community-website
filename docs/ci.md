@@ -10,11 +10,11 @@ Name feature request branches `feat/<short-description>` and bugfix branches `fi
 |---|---|
 | `checks` | `pnpm lint`, `pnpm i18n:extract` (no catalog diff), `pnpm typecheck`, `pnpm build` |
 | `test` | `pnpm test:unit` with MongoDB and Garage |
-| `e2e` | `pnpm test:e2e` with MongoDB, Garage and Mailpit. Garage is the same S3 store the app uses locally and in production (`dxflrs/garage`). Playwright waits for `/sign-in`, which returns 200 before the home page is seeded. Chromium comes from the Playwright browser cache when the `@playwright/test` version matches; OS libraries still install on every run. |
+| `e2e` | `pnpm test:e2e` with MongoDB, Garage and Mailpit. Garage is the same S3 store the app uses locally and in production (`dxflrs/garage`). Playwright waits for `/sign-in`, which returns 200 before the home page is seeded. Chromium comes from the Playwright browser cache when the `@playwright/test` version matches. CI installs the browser without `--with-deps`, because `ubuntu-latest` already has Chromium's shared libraries. |
 | `image` | Production `Dockerfile` build, no registry push |
 | `ci` | Passes only when the jobs above pass |
 
-The `checks` job restores `.next/cache` so a later `pnpm build` can reuse the Next.js compiler cache. The pnpm store and the Docker image layers were already cached. Playwright runs on the Ubuntu runner so the job can start Garage with host Docker ([ADR-047](../spec/decisions/0047-ci-dependency-and-browser-caches.md)).
+The `checks` job restores `.next/cache` so a later `pnpm build` can reuse the Next.js compiler cache. The pnpm store and the Docker image layers were already cached. Playwright runs on the Ubuntu runner so the job can start Garage with host Docker, and it skips the Playwright container image for that reason ([ADR-047](../spec/decisions/0047-ci-dependency-and-browser-caches.md)).
 
 Require the **`ci`** check on `develop` and `main` so a pull request cannot merge until those jobs succeed. That setting lives in the repository rules; the workflow file does not turn it on.
 

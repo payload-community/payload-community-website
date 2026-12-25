@@ -144,7 +144,9 @@ jobs:
       - name: Start Garage
         run: bash .github/scripts/start-garage.sh
 
-      - run: pnpm exec playwright install --with-deps chromium
+      # ubuntu-latest already has Chrome and Chromium's shared libraries.
+      # --with-deps only apt-installs extra fonts on every run, and apt cannot be cached.
+      - run: pnpm exec playwright install chromium
       - run: pnpm test:e2e
 
   image:
