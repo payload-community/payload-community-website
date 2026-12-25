@@ -132,7 +132,7 @@ Independent of M6/M7. Design: [ADR-035](decisions/0035-contribution-rating.md), 
 - [x] Auto-create GitHub organizations from plugin owners; repository-based ratings and contributor links ([ADR-044](decisions/0044-github-organization-sync.md))
 - [x] Navigation seed + migration, privacy paragraph, sitemaps
 - [x] Unit, integration and E2E tests; docs and changelog
-- [x] Public profile pages at `/u/{handle}` for users and contributors ([ADR-047](decisions/0047-user-profile-pages.md))
+- [x] Public profile pages at `/u/{handle}` for users and contributors ([ADR-048](decisions/0048-user-profile-pages.md))
 
 ---
 

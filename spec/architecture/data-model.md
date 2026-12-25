@@ -40,7 +40,7 @@ Plus a custom sidebar UI field `moderationActions` (Approve / Reject / Unpublish
 | `email` | email (auth built-in), unique | Set on create (registration form, admin, or OAuth); update: admin only. |
 | `_verified` | built-in (auth `verify`) | `true` for OAuth users (provider-verified email) and admin-created users; self-registered users get `true` after clicking the activation link. |
 | `name` | text | Self + admin can update. From provider on first sign-in; not overwritten later if edited. |
-| `username` | text, unique when set ([ADR-024](../decisions/0024-unique-optional-fields-partial-indexes.md)) | Public profile handle. Self + admin can update. Empty values become `null`. Defaults to the GitHub login when that handle is free ([ADR-047](../decisions/0047-user-profile-pages.md)). |
+| `username` | text, unique when set ([ADR-024](../decisions/0024-unique-optional-fields-partial-indexes.md)) | Public profile handle. Self + admin can update. Empty values become `null`. Defaults to the GitHub login when that handle is free ([ADR-048](../decisions/0048-user-profile-pages.md)). |
 | `bio` | rich text (Lexical) | Public profile description. Self + admin can update. |
 | `links` | array of `type`, `url`, optional `label` | Public links (GitHub, GitLab, social networks, websites). Self + admin can update. |
 | `avatarUrl` | text | Read-only; refreshed from provider on each OAuth sign-in. |
@@ -69,7 +69,7 @@ Collection access:
 - **No first-user registration screen**: the `beforeOperation` guard also rejects `/api/users/first-register` (it would bypass verification); first admins come from `ADMIN_GITHUB_LOGINS` / `ADMIN_EMAILS` (OAuth, or a verified password account whose email is listed) or `pnpm seed:dev` locally ([ADR-004](../decisions/0004-first-admin-and-first-register.md)).
 - **Password requirement**: the `beforeOperation` hook on create sets a random 32-byte password for admin-created users and for trusted creates (`overrideAccess` with `_verified: true`, e.g. OAuth and seeds) that pass none. The admin create view requires password inputs, so a UI field pre-fills and hides them (T1). Minimum length 10 for passwords chosen by users.
 - **Populating**: relationships to users return only `name`, `avatarUrl`, `githubLogin` and `username` (`defaultPopulate`).
-- **Public profiles** ([ADR-047](../decisions/0047-user-profile-pages.md)): anonymous readers can read verified users. Field access hides `email`, `roles`, provider IDs, notification settings and invitation data.
+- **Public profiles** ([ADR-048](../decisions/0048-user-profile-pages.md)): anonymous readers can read verified users. Field access hides `email`, `roles`, provider IDs, notification settings and invitation data.
 - **Deletion** (self or admin): `beforeDelete` anonymizes **all** the user's content ([ADR-011](../decisions/0011-account-deletion-anonymizes-content.md)): `createdBy` → `null` on Posts/Resources/Projects/Post Media, in every status; entries are shown as "Former member". Pending entries stay in the moderation queue; no author notifications are sent for anonymized entries. The latest version of each entry is cleared too (so the moderation queue shows no author); older versions keep the ID of the deleted user (no personal data beyond the ID).
 
 ### 4.3 `post-sources`
