@@ -135,6 +135,17 @@ Independent of M6/M7. Design: [ADR-035](decisions/0035-contribution-rating.md), 
 
 ---
 
+## F2 – Marketplace
+
+Independent of M6/M7. Design: [ADR-048](decisions/0048-marketplace-section.md). First iteration only: explanatory page and navigation. A developer directory is out of scope.
+
+- [x] CMS page `/marketplace` with purpose copy and links to Discord Payload Jobs, Discord Self Promo, and Contributors
+- [x] Header: Marketplace between News and Projects; Organizations moves to the Marketplace submenu and keeps `/organizations`
+- [x] Seed + migration for existing environments; home sections overview and About mention
+- [x] Unit, integration and E2E tests; architecture and ADR
+
+---
+
 ## Carry-over items (any milestone)
 
 - [ ] **Manual check before tagging a release**: full OAuth round trip with real GitHub and Google apps, and signing in with both providers using the same verified email leads to one user (bootstrap §6; only the linking logic is automated).
