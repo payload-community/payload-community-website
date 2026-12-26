@@ -5,6 +5,7 @@ type PublicUser = {
   githubLogin: string | null
   id: string
   name: string | null
+  username: string | null
 }
 
 export const populatedUserField: Field = {
@@ -16,6 +17,7 @@ export const populatedUserField: Field = {
     { name: 'name', type: 'text' },
     { name: 'avatarUrl', type: 'text' },
     { name: 'githubLogin', type: 'text' },
+    { name: 'username', type: 'text' },
   ],
   virtual: true,
 }
@@ -40,7 +42,7 @@ export const populateMemberUser: CollectionAfterReadHook = async ({ doc, req }) 
           id: userId,
           overrideAccess: true,
           req,
-          select: { avatarUrl: true, githubLogin: true, name: true },
+          select: { avatarUrl: true, githubLogin: true, name: true, username: true },
         })
         .then((user) =>
           user
@@ -49,6 +51,7 @@ export const populateMemberUser: CollectionAfterReadHook = async ({ doc, req }) 
                 githubLogin: user.githubLogin ?? null,
                 id: String(user.id),
                 name: user.name ?? null,
+                username: user.username ?? null,
               }
             : null,
         ),

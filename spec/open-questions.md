@@ -21,6 +21,8 @@ Open items first, then resolved ones (kept for traceability). Product questions 
 | – | Existing Builds documents are deleted rather than copied into Projects. Type `build` and `example` rows appear from GitHub sync or new submissions. | Keep as proposed ([ADR-046](decisions/0046-projects-collection.md), [ADR-049](decisions/0049-project-example-type-and-type-pages.md)). |
 | – | A GitHub repo found under more than one of `payload-plugin`, `payload-build` and `payload-example` is stored once. Type priority: `plugin` > `build` > `example`. | Keep as proposed ([ADR-046](decisions/0046-projects-collection.md), [ADR-049](decisions/0049-project-example-type-and-type-pages.md)). |
 | – | Old `/plugins` and `/builds` URLs are removed with no redirects. | Keep as proposed ([ADR-046](decisions/0046-projects-collection.md)). |
+| – | Profile URL when username is empty | Use the GitHub login when present, otherwise the document id. `/u/{login}` stays valid after a user sets a different username ([ADR-050](decisions/0050-user-profile-pages.md)). | Keep as proposed. |
+| – | Existing privacy pages are not rewritten for public profile fields; only the seed text is updated. | Accept for v1, same as contributor privacy copy. |
 
 ## Resolved (2026-12-24)
 

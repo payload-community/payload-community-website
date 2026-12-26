@@ -52,6 +52,11 @@ msgstr "Added"
 msgid "After disconnecting, sign in with your email and password. If you never set a password, use \"Forgot password?\" on the sign-in page."
 msgstr "After disconnecting, sign in with your email and password. If you never set a password, use \"Forgot password?\" on the sign-in page."
 
+#. Back link on a profile page
+#: src/app/(frontend)/u/[handle]/page.tsx
+msgid "All contributors"
+msgstr "All contributors"
+
 #. Back link on a news post
 #: src/app/(frontend)/news/[slug]/page.tsx
 msgid "All news"
@@ -230,6 +235,10 @@ msgstr "Connected as {githubLogin}"
 msgid "Continue with {name}"
 msgstr "Continue with {name}"
 
+#: src/app/(frontend)/u/[handle]/page.tsx
+msgid "Contributions"
+msgstr "Contributions"
+
 #. Page title
 #: src/website/contributors/labels.ts
 msgid "Contributions to Payload core"
@@ -339,6 +348,11 @@ msgstr "Delete my account"
 msgid "Deleting your account cannot be undone. Your published news, resources and projects stay on the site and are shown as submitted by a former member."
 msgstr "Deleting your account cannot be undone. Your published news, resources and projects stay on the site and are shown as submitted by a former member."
 
+#. Public profile description field
+#: src/website/profiles/ProfileForm.tsx
+msgid "Description"
+msgstr "Description"
+
 #. Button: unlink a GitHub/Google account, e.g. 'Disconnect GitHub'
 #: src/app/(frontend)/account/page.tsx
 msgid "Disconnect {providerName}"
@@ -362,6 +376,10 @@ msgstr "Draft preview: this version is not published."
 #: src/website/contributors/labels.ts
 msgid "Ecosystem"
 msgstr "Ecosystem"
+
+#: src/app/(frontend)/u/[handle]/page.tsx
+msgid "Ecosystem, last year"
+msgstr "Ecosystem, last year"
 
 #. Link to edit the organization in the admin
 #: src/app/(frontend)/organizations/[slug]/MembershipButton.tsx
@@ -548,14 +566,25 @@ msgstr "License"
 msgid "Light"
 msgstr "Light"
 
+#. Public profile links fieldset
+#: src/app/(frontend)/u/[handle]/page.tsx
+#: src/website/profiles/ProfileForm.tsx
+msgid "Links"
+msgstr "Links"
+
 #. Accessible name of the main navigation
 #: src/Header/Nav/index.tsx
 msgid "Main"
 msgstr "Main"
 
+#: src/website/profiles/ProfileForm.tsx
+msgid "Markdown is supported. You can also edit richer formatting in the admin panel."
+msgstr "Markdown is supported. You can also edit richer formatting in the admin panel."
+
 #. Badge for a registered portal member
 #: src/app/(frontend)/contributors/core/page.tsx
 #: src/app/(frontend)/contributors/page.tsx
+#: src/app/(frontend)/u/[handle]/page.tsx
 #: src/website/contributors/labels.ts
 msgid "Member"
 msgstr "Member"
@@ -670,6 +699,7 @@ msgid "Organization"
 msgstr "Organization"
 
 #. Page title
+#: src/app/(frontend)/u/[handle]/page.tsx
 #: src/website/contributors/labels.ts
 msgid "Organizations"
 msgstr "Organizations"
@@ -727,6 +757,10 @@ msgstr "Payload Community, home"
 msgid "Payload core"
 msgstr "Payload core"
 
+#: src/app/(frontend)/u/[handle]/page.tsx
+msgid "Payload core, last year"
+msgstr "Payload core, last year"
+
 #: src/website/listing/copy.ts
 msgid "Payload plugins found on GitHub and npm, plus plugins added by the community. Search, filter by topic, and sort by stars or last update."
 msgstr "Payload plugins found on GitHub and npm, plus plugins added by the community. Search, filter by topic, and sort by stars or last update."
@@ -770,6 +804,7 @@ msgid "post"
 msgstr "post"
 
 #. Admin bar: collection name of news posts
+#: src/app/(frontend)/u/[handle]/page.tsx
 #: src/components/AdminBar/index.tsx
 msgid "Posts"
 msgstr "Posts"
@@ -788,6 +823,10 @@ msgstr "Previous"
 msgid "Profile and notifications"
 msgstr "Profile and notifications"
 
+#: src/website/profiles/ProfileForm.tsx
+msgid "Profile saved."
+msgstr "Profile saved."
+
 #. Admin bar: used in "New project" / "Edit project"
 #: src/components/AdminBar/index.tsx
 msgid "project"
@@ -801,11 +840,17 @@ msgstr "Project"
 #. Admin bar: collection name
 #. Contribution stat label
 #. Page title: listing of Payload projects
+#: src/app/(frontend)/u/[handle]/page.tsx
 #: src/components/AdminBar/index.tsx
 #: src/website/contributors/labels.ts
 #: src/website/listing/copy.ts
 msgid "Projects"
 msgstr "Projects"
+
+#. Account page section heading
+#: src/app/(frontend)/account/page.tsx
+msgid "Public profile"
+msgstr "Public profile"
 
 #. Contribution stat label
 #: src/website/contributors/labels.ts
@@ -854,6 +899,7 @@ msgstr "resource"
 
 #. Admin bar: collection name
 #. Page title: listing of learning resources
+#: src/app/(frontend)/u/[handle]/page.tsx
 #: src/components/AdminBar/index.tsx
 #: src/website/listing/copy.ts
 msgid "Resources"
@@ -863,6 +909,11 @@ msgstr "Resources"
 #: src/website/contributors/labels.ts
 msgid "Reviews"
 msgstr "Reviews"
+
+#. Save public profile button
+#: src/website/profiles/ProfileForm.tsx
+msgid "Save profile"
+msgstr "Save profile"
 
 #. Cookie settings dialog button
 #: src/website/consent/ConsentProvider.tsx
@@ -1131,6 +1182,11 @@ msgstr "Use at least {MIN_PASSWORD_LENGTH} characters."
 msgid "Use at most 100 characters."
 msgstr "Use at most 100 characters."
 
+#. Public profile username field
+#: src/website/profiles/ProfileForm.tsx
+msgid "Username"
+msgstr "Username"
+
 #. Resource type
 #: src/website/labels.ts
 msgid "Video"
@@ -1144,6 +1200,11 @@ msgstr "View contributors"
 #: src/app/(frontend)/projects/[slug]/page.tsx
 msgid "View on npm"
 msgstr "View on npm"
+
+#. Link from account settings to the public profile
+#: src/app/(frontend)/account/page.tsx
+msgid "View profile"
+msgstr "View profile"
 
 #. Main button on a project page
 #: src/app/(frontend)/projects/[slug]/page.tsx
@@ -1199,3 +1260,12 @@ msgstr "Your GitHub or Google account has no verified email address. Verify it t
 #: src/app/(frontend)/account/page.tsx
 msgid "Your profile, connected accounts and account settings."
 msgstr "Your profile, connected accounts and account settings."
+
+#: src/app/(frontend)/account/page.tsx
+msgid "Your public profile shows your name, description, links and organizations."
+msgstr "Your public profile shows your name, description, links and organizations."
+
+#. Username field placeholder
+#: src/website/profiles/ProfileForm.tsx
+msgid "your-name"
+msgstr "your-name"

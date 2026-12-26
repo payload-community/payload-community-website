@@ -14,6 +14,7 @@ import {
 } from '@/website/contributors/data'
 import { ORGANIZATIONS_COPY, PERIOD_LABELS } from '@/website/contributors/labels'
 import { getPayloadClient, PUBLIC_READ } from '@/website/queries'
+import { profilePath } from '@/users/username'
 
 import { MembershipButton } from './MembershipButton'
 
@@ -160,14 +161,12 @@ export default async function OrganizationDetailPage({ params }: Args) {
                       <div className="size-8 rounded-full bg-muted" />
                     )}
                     <div className="min-w-0 flex-1">
-                      <a
+                      <Link
                         className="font-medium hover:underline"
-                        href={`https://github.com/${person.login}`}
-                        rel="noopener noreferrer"
-                        target="_blank"
+                        href={profilePath({ id: person.id, login: person.login })}
                       >
                         {person.login}
-                      </a>
+                      </Link>
                     </div>
                     <div className="text-sm tabular-nums text-muted-foreground">
                       {i18n._(ORGANIZATIONS_COPY.rating)}:{' '}
@@ -209,9 +208,22 @@ export default async function OrganizationDetailPage({ params }: Args) {
                   <div className="size-8 rounded-full bg-muted" />
                 )}
                 <div className="min-w-0 flex-1">
-                  <div className="font-medium">
-                    {person?.name || person?.githubLogin || i18n._(ORGANIZATIONS_COPY.members)}
-                  </div>
+                  {person?.id ? (
+                    <Link
+                      className="font-medium hover:underline"
+                      href={profilePath({
+                        githubLogin: person.githubLogin,
+                        id: person.id,
+                        username: person.username,
+                      })}
+                    >
+                      {person.name || person.githubLogin || i18n._(ORGANIZATIONS_COPY.members)}
+                    </Link>
+                  ) : (
+                    <div className="font-medium">
+                      {person?.name || person?.githubLogin || i18n._(ORGANIZATIONS_COPY.members)}
+                    </div>
+                  )}
                   {person?.githubLogin && (
                     <a
                       className="text-sm text-muted-foreground hover:underline"

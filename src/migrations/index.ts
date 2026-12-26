@@ -10,6 +10,7 @@ import * as migration_20261225_projects_page_copy from './20261225_projects_page
 import * as migration_20261225_marketplace_section from './20261225_marketplace_section';
 import * as migration_20261225_project_type_pages from './20261225_project_type_pages';
 import * as migration_20261225_payload_example_topic from './20261225_payload_example_topic';
+import * as migration_20261225_user_profiles from './20261225_user_profiles';
 
 export const migrations = [
   {
@@ -71,5 +72,10 @@ export const migrations = [
     up: migration_20261225_payload_example_topic.up,
     down: migration_20261225_payload_example_topic.down,
     name: '20261225_payload_example_topic'
+  },
+  {
+    up: migration_20261225_user_profiles.up,
+    down: migration_20261225_user_profiles.down,
+    name: '20261225_user_profiles'
   },
 ];

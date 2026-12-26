@@ -27,7 +27,10 @@ test.describe('Contributors and organizations', () => {
       '/about#how-contributions-are-rated',
     )
     const list = page.getByTestId('contributors-list')
-    await expect(list.getByText(fixtures.contributor.login)).toBeVisible()
+    await expect(list.getByRole('link', { name: fixtures.contributor.login })).toHaveAttribute(
+      'href',
+      `/u/${fixtures.contributor.login}`,
+    )
 
     await page.getByLabel('Period').selectOption('1w')
     await page.getByRole('button', { name: 'Apply' }).click()
@@ -47,6 +50,40 @@ test.describe('Contributors and organizations', () => {
     await page.getByRole('button', { name: 'Apply' }).click()
     await page.waitForURL(new RegExp(`org=${fixtures.organizationGithub.slug}`))
     await expect(page.getByTestId('contributors-list').getByText(fixtures.contributor.login)).toBeVisible()
+  })
+
+  test('contributor names open the public profile page', async ({ page }) => {
+    await page.goto('/contributors')
+    await page.getByTestId('contributors-list').getByRole('link', { name: fixtures.contributor.login }).click()
+    await page.waitForURL(`/u/${fixtures.contributor.login}`)
+    await expect(page.getByTestId('profile-page')).toBeVisible()
+    await expect(page.getByRole('heading', { name: fixtures.contributor.login })).toBeVisible()
+    await expect(page.getByTestId('profile-links').getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      `https://github.com/${fixtures.contributor.login}`,
+    )
+  })
+
+  test('registered users have a profile page and can edit it', async ({ page, request }) => {
+    const users = await (await request.get('/api/users?limit=10&depth=0')).json()
+    const uma = users.docs.find((doc: { name?: string }) => doc.name === 'Uma User')
+    expect(uma?.id).toBeTruthy()
+    expect(uma?.email).toBeUndefined()
+
+    await page.goto(`/u/${uma.id}`)
+    await expect(page.getByTestId('profile-page')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Uma User' })).toBeVisible()
+
+    await signInWebsite(page, testUsers.user, '/account')
+    await expect(page.getByTestId('profile-form')).toBeVisible()
+    await page.getByTestId('profile-form').getByLabel('Username').fill('uma-user')
+    await page.getByTestId('profile-form').getByLabel('Description').fill('Hello from the profile form.')
+    await page.getByTestId('profile-form').getByRole('button', { name: 'Save profile' }).click()
+    await expect(page.getByTestId('profile-form-saved')).toBeVisible()
+
+    await page.goto('/u/uma-user')
+    await expect(page.getByRole('heading', { name: 'Uma User' })).toBeVisible()
+    await expect(page.getByTestId('profile-bio')).toContainText('Hello from the profile form.')
   })
 
   test('core contributors page and tabs', async ({ page }) => {

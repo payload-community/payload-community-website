@@ -83,3 +83,4 @@ ADR-001 to ADR-022 were written as a single log during M0 and keep their origina
 | [047](0047-ci-dependency-and-browser-caches.md) | CI caches Next.js builds and Playwright browsers | Proposed | 2026-12-25 |
 | [048](0048-marketplace-section.md) | Marketplace section for finding Payload developers | Proposed | 2026-12-25 |
 | [049](0049-project-example-type-and-type-pages.md) | Project type Example and type listing pages | Proposed | 2026-12-25 |
+| [050](0050-user-profile-pages.md) | Public profile pages for users and contributors | Proposed | 2026-12-25 |

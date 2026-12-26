@@ -254,6 +254,7 @@ export const PRIVACY_MARKDOWN = `This policy explains which personal data the Pa
 
 - **Sign-in with GitHub or Google:** your provider user ID, name, email address and avatar URL, and for GitHub your login name. We use them to create and identify your account.
 - **Registration with email and password:** your name, email address and a hashed password.
+- **Public profile:** username, display name, avatar, description, links and organization memberships. These appear on /u/{username} (or the account id when no username is set).
 - **Content you submit:** posts, resources and projects, linked to your account.
 - **Notification settings:** whether you want emails about moderation and about your own entries.
 

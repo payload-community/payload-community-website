@@ -15,6 +15,7 @@ export const SITEMAP_PATHS = [
   '/resources-sitemap.xml',
   '/projects-sitemap.xml',
   '/organizations-sitemap.xml',
+  '/profiles-sitemap.xml',
 ] as const
 
 /** Published entries of a collection, cached until the moderation hooks revalidate `tag`. */

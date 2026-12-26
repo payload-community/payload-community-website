@@ -1,8 +1,15 @@
 import type { Access, CollectionConfig, FieldAccess, TextField } from 'payload'
+import {
+  FixedToolbarFeature,
+  InlineToolbarFeature,
+  lexicalEditor,
+  LinkFeature,
+} from '@payloadcms/richtext-lexical'
 
 import { adminFieldOnly, isAdmin, isModerator, noOne, ROLES } from '@/access'
 import { renderEmail } from '@/email/render'
 import { emptyToNull } from '@/fields/hooks/emptyToNull'
+import { LINK_TYPES, usernameProblem, normalizeUsername } from '@/users/username'
 import { getServerSideURL } from '@/utilities/getURL'
 
 import { resendActivationEndpoint, verifyURL } from './endpoints/resendActivation'
@@ -13,7 +20,9 @@ import {
   queueInvitation,
 } from './hooks/authHooks'
 import { usersBeforeOperation } from './hooks/beforeOperation'
+import { assignAndGuardUsername, normalizeUsernameField } from './hooks/profile'
 import { relinkContributor } from './hooks/relinkContributor'
+import { revalidateProfile, revalidateProfileAfterDelete } from './hooks/revalidateProfile'
 
 const self: Access = ({ req: { user } }) => {
   if (!user) return false
@@ -21,8 +30,17 @@ const self: Access = ({ req: { user } }) => {
   return { id: { equals: user.id } }
 }
 
+/** Verified accounts are public profiles; private fields stay behind field access. */
+const readUsers: Access = ({ req: { user } }) => {
+  if (isModerator(user) || user) return true
+  return { _verified: { equals: true } }
+}
+
 const selfOrAdminField: FieldAccess = ({ doc, req: { user } }) =>
   isAdmin(user) || (Boolean(user) && String(doc?.id) === String(user?.id))
+
+const selfOrModeratorField: FieldAccess = ({ doc, req: { user } }) =>
+  isModerator(user) || (Boolean(user) && String(doc?.id) === String(user?.id))
 
 const providerField = (name: 'githubId' | 'googleId'): TextField => ({
   name,
@@ -39,7 +57,7 @@ export const Users: CollectionConfig<'users'> = {
     admin: ({ req: { user } }) => Boolean(user),
     create: ({ req: { user } }) => !user || isAdmin(user),
     delete: self,
-    read: (args) => (isModerator(args.req.user) ? true : self(args)),
+    read: readUsers,
     unlock: ({ req: { user } }) => isAdmin(user),
     update: self,
   },
@@ -47,6 +65,7 @@ export const Users: CollectionConfig<'users'> = {
     avatarUrl: true,
     githubLogin: true,
     name: true,
+    username: true,
   },
   admin: {
     defaultColumns: ['name', 'email', 'roles', 'createdAt'],
@@ -88,6 +107,70 @@ export const Users: CollectionConfig<'users'> = {
     },
     { name: 'name', type: 'text' },
     {
+      name: 'username',
+      type: 'text',
+      admin: {
+        description:
+          'Public profile URL: /u/{username}. Leave empty to use your GitHub login or account id.',
+      },
+      hooks: { beforeValidate: [emptyToNull] },
+      index: true,
+      unique: false,
+      validate: (value: unknown) => {
+        const username = normalizeUsername(value)
+        if (!username) return true
+        return usernameProblem(username) ?? true
+      },
+    },
+    {
+      name: 'bio',
+      type: 'richText',
+      admin: { description: 'Free-form text shown on your public profile.' },
+      editor: lexicalEditor({
+        features: ({ rootFeatures }) => [
+          ...rootFeatures,
+          LinkFeature(),
+          FixedToolbarFeature(),
+          InlineToolbarFeature(),
+        ],
+      }),
+    },
+    {
+      name: 'links',
+      type: 'array',
+      admin: { description: 'GitHub, GitLab, social networks and websites shown on your profile.' },
+      fields: [
+        {
+          name: 'type',
+          type: 'select',
+          options: LINK_TYPES.map((value) => ({
+            label: value === 'x' ? 'X' : value[0].toUpperCase() + value.slice(1),
+            value,
+          })),
+          required: true,
+        },
+        {
+          name: 'url',
+          type: 'text',
+          required: true,
+          validate: (value: unknown) => {
+            if (typeof value !== 'string' || !value.trim()) return 'Enter a URL.'
+            try {
+              const url = new URL(value.trim())
+              return url.protocol === 'http:' || url.protocol === 'https:'
+                ? true
+                : 'Use an http or https URL.'
+            } catch {
+              return 'Enter a valid URL.'
+            }
+          },
+        },
+        { name: 'label', type: 'text' },
+      ],
+      labels: { plural: 'Links', singular: 'Link' },
+      maxRows: 10,
+    },
+    {
       name: 'roles',
       type: 'select',
       access: { create: adminFieldOnly, read: selfOrAdminField, update: adminFieldOnly },
@@ -99,6 +182,7 @@ export const Users: CollectionConfig<'users'> = {
     {
       name: 'notifications',
       type: 'group',
+      access: { read: selfOrModeratorField },
       fields: [
         {
           name: 'moderation',
@@ -131,14 +215,22 @@ export const Users: CollectionConfig<'users'> = {
       admin: { position: 'sidebar', readOnly: true },
     },
     providerField('googleId'),
-    { name: 'invitedAt', type: 'date', admin: { hidden: true } },
+    {
+      name: 'invitedAt',
+      type: 'date',
+      access: { read: selfOrAdminField },
+      admin: { hidden: true },
+    },
   ],
   hooks: {
-    afterChange: [queueInvitation, relinkContributor],
+    afterChange: [queueInvitation, relinkContributor, revalidateProfile],
+    afterDelete: [revalidateProfileAfterDelete],
     afterOperation: [markVerifiedAfterReset],
+    beforeChange: [assignAndGuardUsername],
     beforeDelete: [anonymizeContent],
     beforeLogin: [grantConfiguredAdminRole],
     beforeOperation: [usersBeforeOperation],
+    beforeValidate: [normalizeUsernameField],
   },
   timestamps: true,
 }
