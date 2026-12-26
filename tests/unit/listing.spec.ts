@@ -49,7 +49,11 @@ describe('listing params', () => {
       hasActiveFilters('projects', listingLoaders.projects('?q=&topic=&sort=stars&page=4')),
     ).toBe(false)
     expect(hasActiveFilters('projects', listingLoaders.projects('?sort=updated'))).toBe(true)
-    expect(hasActiveFilters('projects', listingLoaders.projects('?type=demo'))).toBe(true)
+    expect(hasActiveFilters('projects', listingLoaders.projects('?type=example'))).toBe(true)
+    expect(hasActiveFilters('plugins', listingLoaders.plugins('?topic=seo'))).toBe(true)
+    expect(listingHref('plugins', listingLoaders.plugins('?topic=seo&page=2'), 1)).toBe(
+      '/projects/plugins?topic=seo',
+    )
     expect(hasActiveFilters('news', listingLoaders.news('?q=release'))).toBe(true)
   })
 

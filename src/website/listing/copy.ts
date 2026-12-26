@@ -42,8 +42,8 @@ export const LISTING_COPY: Record<
     title: msg({ comment: 'Page title: listing of news posts', message: 'News' }),
   },
   projects: {
-    description: msg`Payload plugins, builds and demos found on GitHub and npm, with stars, versions and weekly downloads.`,
-    method: msg`The list is collected from GitHub repositories tagged payload-plugin, payload-build or payload-demo and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a project by hand.`,
+    description: msg`Payload plugins, builds and examples found on GitHub and npm, with stars, versions and weekly downloads.`,
+    method: msg`The list is collected from GitHub repositories tagged payload-plugin, payload-build or payload-example and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a project by hand.`,
     methodLink: msg({
       comment: 'Link from the projects listing to the About page section',
       message: 'How projects are collected',
@@ -54,6 +54,48 @@ export const LISTING_COPY: Record<
     }),
     submit: msg({ comment: 'Button on the projects listing', message: 'Submit a project' }),
     title: msg({ comment: 'Page title: listing of Payload projects', message: 'Projects' }),
+  },
+  plugins: {
+    description: msg`Payload plugins found on GitHub and npm, plus plugins added by the community. Search, filter by topic, and sort by stars or last update.`,
+    method: msg`The list is collected from GitHub repositories tagged payload-plugin and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a plugin by hand.`,
+    methodLink: msg({
+      comment: 'Link from the plugins listing to the About page section',
+      message: 'How projects are collected',
+    }),
+    search: msg({
+      comment: 'Search field label on the plugins listing',
+      message: 'Search plugins',
+    }),
+    submit: msg({ comment: 'Button on the plugins listing', message: 'Submit a project' }),
+    title: msg({ comment: 'Page title: listing of Payload plugins', message: 'Plugins' }),
+  },
+  builds: {
+    description: msg`Community builds of Payload CMS: forks and distributions with extra features, patches or merged changes on top of the official releases.`,
+    method: msg`The list is collected from GitHub repositories tagged payload-build and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add a build by hand.`,
+    methodLink: msg({
+      comment: 'Link from the builds listing to the About page section',
+      message: 'How projects are collected',
+    }),
+    search: msg({
+      comment: 'Search field label on the builds listing',
+      message: 'Search builds',
+    }),
+    submit: msg({ comment: 'Button on the builds listing', message: 'Submit a project' }),
+    title: msg({ comment: 'Page title: listing of Payload builds', message: 'Builds' }),
+  },
+  examples: {
+    description: msg`Example Payload projects and starter apps that show how to build with Payload. Search, filter by topic, and sort by stars or last update.`,
+    method: msg`The list is collected from GitHub repositories tagged payload-example and refreshed every day. Stars, topics and last update come from GitHub; the latest version and weekly downloads come from npm. Community members can also add an example by hand.`,
+    methodLink: msg({
+      comment: 'Link from the examples listing to the About page section',
+      message: 'How projects are collected',
+    }),
+    search: msg({
+      comment: 'Search field label on the examples listing',
+      message: 'Search examples',
+    }),
+    submit: msg({ comment: 'Button on the examples listing', message: 'Submit a project' }),
+    title: msg({ comment: 'Page title: listing of Payload example projects', message: 'Examples' }),
   },
   resources: {
     description: msg`Docs, courses, videos, tools and other resources for learning and building with Payload.`,

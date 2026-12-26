@@ -9,7 +9,7 @@ A community portal for [Payload CMS](https://payloadcms.com): news, resources an
 - **Website**: news (imported from the Payload blog plus community posts), resources and projects, with search, filters, sorting and detail pages; light and dark theme; SEO metadata, sitemaps and a consent-gated Google Analytics.
 - **Accounts**: GitHub and Google sign-in, email/password registration with activation, admin invitations, self-service account deletion.
 - **Community submissions with pre-moderation**: users submit in the Payload admin panel; moderators approve, reject or unpublish from a moderation dashboard; authors and moderators get email notifications; at most 3 pending submissions per user.
-- **Synchronization jobs**: blog posts every 6 hours, GitHub projects (plugins, builds and demos, with npm data) daily, plus manual "Sync now" for admins.
+- **Synchronization jobs**: blog posts every 6 hours, GitHub projects (plugins, builds and examples, with npm data) daily, plus manual "Sync now" for admins.
 
 ## Running it
 

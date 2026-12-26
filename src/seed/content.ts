@@ -15,6 +15,35 @@ export const HEADER_NAV = [
     label: 'Marketplace',
     url: '/marketplace',
   },
+  {
+    children: [
+      { label: 'Plugins', url: '/projects/plugins' },
+      { label: 'Builds', url: '/projects/builds' },
+      { label: 'Examples', url: '/projects/examples' },
+    ],
+    label: 'Projects',
+    url: '/projects',
+  },
+  {
+    children: [
+      { label: 'Contributors', url: '/contributors' },
+      { label: 'Resources', url: '/resources' },
+    ],
+    label: 'Community',
+    url: '/community',
+  },
+  { label: 'About', url: '/about' },
+] as const
+
+/** Nested header seeded after Marketplace, before Projects type submenus. */
+export const PREVIOUS_HEADER_NAV_WITH_MARKETPLACE = [
+  { label: 'Home', url: '/' },
+  { label: 'News', url: '/news' },
+  {
+    children: [{ label: 'Organizations', url: '/organizations' }],
+    label: 'Marketplace',
+    url: '/marketplace',
+  },
   { label: 'Projects', url: '/projects' },
   {
     children: [
@@ -85,7 +114,7 @@ export const SECTIONS = [
   {
     title: 'Projects',
     description:
-      'Payload plugins, builds and demos from GitHub and npm, plus projects added by the community.',
+      'Payload plugins, builds and examples from GitHub and npm, plus projects added by the community.',
     href: '/projects',
   },
   {
@@ -169,14 +198,14 @@ This portal exists to fill that gap. It collects public information about the Pa
 
 - **News** from the Payload blog and articles written on this site.
 - **Resources** such as tutorials, videos, courses and tools, submitted by the community and reviewed by moderators.
-- **Projects** discovered on GitHub and npm, plus projects added by hand. Each project is a plugin, a build or a demo.
+- **Projects** discovered on GitHub and npm, plus projects added by hand. Each project is a plugin, a build or an example.
 - **Contributors** ranked by public GitHub activity on project repositories.
 - **Organizations** created from GitHub organizations that publish projects, plus community groups created here.
 - **Marketplace** pointing to Payload job channels and the Contributors ranking, so people can find developers or work.
 
 ## How projects are collected
 
-Once a day the portal searches GitHub for repositories tagged with the topics payload-plugin, payload-build and payload-demo. Original repositories are imported regardless of star count. Forks are imported only when they have more than two stars. Each repository is then enriched with npm data when a published package can be found: the latest version, weekly downloads and the last publish date.
+Once a day the portal searches GitHub for repositories tagged with the topics payload-plugin, payload-build and payload-example. Original repositories are imported regardless of star count. Forks are imported only when they have more than two stars. Each repository is then enriched with npm data when a published package can be found: the latest version, weekly downloads and the last publish date.
 
 Community members can also submit a project by hand, for example when a repository is missing the topic or is not hosted on GitHub. If the same repository later appears in the GitHub search, the existing entry is updated rather than duplicated. Fields filled by the synchronization stay read-only for regular users.
 

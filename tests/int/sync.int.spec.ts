@@ -184,13 +184,13 @@ describe('project sync', () => {
       github: github([
         repo('alpha'),
         repo('custom-build', { projectType: 'build', topics: ['payload-build'] }),
-        repo('showcase', { projectType: 'demo', topics: ['payload-demo'] }),
+        repo('showcase', { projectType: 'example', topics: ['payload-example'] }),
       ]),
       now,
     })
     expect(result.created).toBe(2)
     expect(await project('owner/custom-build')).toMatchObject({ type: 'build' })
-    expect(await project('owner/showcase')).toMatchObject({ type: 'demo' })
+    expect(await project('owner/showcase')).toMatchObject({ type: 'example' })
   })
 
   it('only refreshes GitHub and npm fields of manual projects', async () => {
@@ -215,7 +215,7 @@ describe('project sync', () => {
         repo('alpha'),
         repo('beta', { stargazers_count: 99 }),
         repo('custom-build', { projectType: 'build', topics: ['payload-build'] }),
-        repo('showcase', { projectType: 'demo', topics: ['payload-demo'] }),
+        repo('showcase', { projectType: 'example', topics: ['payload-example'] }),
       ]),
       now,
     })
@@ -247,7 +247,7 @@ describe('project sync', () => {
         repo('alpha'),
         repo('beta', { stargazers_count: 50 }),
         repo('custom-build', { projectType: 'build', topics: ['payload-build'] }),
-        repo('showcase', { projectType: 'demo', topics: ['payload-demo'] }),
+        repo('showcase', { projectType: 'example', topics: ['payload-example'] }),
       ]),
       now,
     })
@@ -273,7 +273,7 @@ describe('project sync', () => {
       github: github([
         repo('beta'),
         repo('custom-build', { projectType: 'build', topics: ['payload-build'] }),
-        repo('showcase', { projectType: 'demo', topics: ['payload-demo'] }),
+        repo('showcase', { projectType: 'example', topics: ['payload-example'] }),
       ]),
       now,
     })
@@ -287,7 +287,7 @@ describe('project sync', () => {
         repo('alpha'),
         repo('beta'),
         repo('custom-build', { projectType: 'build', topics: ['payload-build'] }),
-        repo('showcase', { projectType: 'demo', topics: ['payload-demo'] }),
+        repo('showcase', { projectType: 'example', topics: ['payload-example'] }),
       ]),
       now,
     })

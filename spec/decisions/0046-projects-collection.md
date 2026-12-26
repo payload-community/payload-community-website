@@ -2,6 +2,7 @@
 
 - Status: Proposed
 - Proposed: 2026-12-24
+- Revised: 2026-12-25 — type `demo` renamed to `example`; type listing pages added; GitHub topic renamed to `payload-example` ([ADR-049](0049-project-example-type-and-type-pages.md)).
 
 ## Context
 

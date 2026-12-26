@@ -25,8 +25,14 @@ export const useResourceTypeLabel = (type: Resource['type']): string => {
 
 export const PROJECT_TYPE_LABELS: Record<Project['type'], MessageDescriptor> = {
   build: msg({ comment: 'Project type: a community Payload build', message: 'Build' }),
-  demo: msg({ comment: 'Project type: a Payload demo', message: 'Demo' }),
+  example: msg({ comment: 'Project type: a Payload example project', message: 'Example' }),
   plugin: msg({ comment: 'Project type: a Payload plugin', message: 'Plugin' }),
+}
+
+export const PROJECT_TYPE_PLURAL_LABELS: Record<Project['type'], MessageDescriptor> = {
+  build: msg({ comment: 'Project type plural: community Payload builds', message: 'Builds' }),
+  example: msg({ comment: 'Project type plural: Payload example projects', message: 'Examples' }),
+  plugin: msg({ comment: 'Project type plural: Payload plugins', message: 'Plugins' }),
 }
 
 export const useProjectTypeLabel = (type: Project['type']): string => {

@@ -46,6 +46,8 @@ const toNavItems = (data: HeaderType): NavItem[] =>
 const isActive = (pathname: string, href: string): boolean =>
   href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
 
+const isCurrentPage = (pathname: string, href: string): boolean => pathname === href
+
 const isSectionActive = (pathname: string, item: NavItem): boolean =>
   isActive(pathname, item.href) || item.children.some((child) => isActive(pathname, child.href))
 
@@ -62,10 +64,9 @@ const HOVER_CLOSE_MS = 150
 
 const NavParentItem: React.FC<{
   item: NavItem
-  pageActive: boolean
   pathname: string
   sectionActive: boolean
-}> = ({ item, pageActive, pathname, sectionActive }) => {
+}> = ({ item, pathname, sectionActive }) => {
   const { t } = useLingui()
   const [open, setOpen] = useState(false)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -115,7 +116,7 @@ const NavParentItem: React.FC<{
       ref={itemRef}
     >
       <Link
-        aria-current={pageActive ? 'page' : undefined}
+        aria-current={isCurrentPage(pathname, item.href) ? 'page' : undefined}
         className={linkClassName(sectionActive)}
         href={item.href}
         {...newTabProps(item)}
@@ -187,13 +188,12 @@ export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
         className="hidden items-center gap-5 lg:flex"
       >
         {items.map((item) => {
-          const pageActive = isActive(pathname, item.href)
           const sectionActive = isSectionActive(pathname, item)
           if (item.children.length === 0) {
             return (
               <Link
-                aria-current={pageActive ? 'page' : undefined}
-                className={linkClassName(pageActive)}
+                aria-current={isCurrentPage(pathname, item.href) ? 'page' : undefined}
+                className={linkClassName(sectionActive)}
                 href={item.href}
                 key={item.href}
                 {...newTabProps(item)}
@@ -207,7 +207,6 @@ export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
             <NavParentItem
               item={item}
               key={item.href}
-              pageActive={pageActive}
               pathname={pathname}
               sectionActive={sectionActive}
             />
@@ -233,7 +232,7 @@ export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
             <React.Fragment key={item.href}>
               <DropdownMenuItem asChild>
                 <Link
-                  aria-current={isActive(pathname, item.href) ? 'page' : undefined}
+                  aria-current={isCurrentPage(pathname, item.href) ? 'page' : undefined}
                   href={item.href}
                   {...newTabProps(item)}
                 >

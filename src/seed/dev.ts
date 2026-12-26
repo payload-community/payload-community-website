@@ -194,6 +194,23 @@ export const seedDev = async (payload: Payload): Promise<SeedSummary> => {
         },
       }),
     )
+
+    const exampleName = `Sample example (${status})`
+    await ensure('projects', `example:${status}`, { name: { equals: exampleName } }, () =>
+      payload.create({
+        collection: 'projects',
+        context,
+        data: {
+          ...moderationState(status, moderator),
+          createdBy: author,
+          description: `A ${status} sample example project.`,
+          name: exampleName,
+          origin: 'manual',
+          repositoryUrl: `https://github.com/example/payload-example-${status}`,
+          type: 'example',
+        },
+      }),
+    )
   }
 
   await ensure('projects', 'plugin:imported', { fullName: { equals: 'payloadcms/payload' } }, () =>
